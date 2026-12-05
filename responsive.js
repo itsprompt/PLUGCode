@@ -316,3 +316,15 @@
 
   applyToolboxIcons();
 })();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => {
+        console.info("[PLUGcode] Service worker registered.");
+      })
+      .catch((error) => {
+        console.error("[PLUGcode] Service worker failed:", error);
+      });
+  });
+}
