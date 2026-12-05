@@ -643,6 +643,9 @@
       helpUrl: "",
     },
   ]);
+  const touchLayout = window.matchMedia(
+    "(max-width: 900px), (max-width: 1366px) and (pointer: coarse)",
+  );
   const workspace = Blockly.inject("blocklyEditor", {
     toolbox,
     theme: plugTheme,
@@ -666,10 +669,11 @@
     zoom: {
       controls: true,
       wheel: true,
-      startScale: 1,
-      maxScale: 2.5,
+      pinch: true,
+      startScale: touchLayout.matches ? 1.15 : 1,
+      maxScale: 3,
       minScale: 0.4,
-      scaleSpeed: 1.1,
+      scaleSpeed: 1.15,
     },
 
     move: {
@@ -695,6 +699,69 @@
   resizeObserver.observe(document.getElementById("blocklyEditor"));
 
   Blockly.svgResize(workspace);
+
+  // ==========================================
+  // TOUCH TOOLBOX CONTROLLER
+  // ==========================================
+
+  const blocklyContainer = document.getElementById("blocklyEditor");
+
+  const toolboxToggle = document.createElement("button");
+
+  toolboxToggle.type = "button";
+  toolboxToggle.className = "blockly-toolbox-toggle";
+  toolboxToggle.title = "Toggle toolbox";
+
+  toolboxToggle.setAttribute("aria-label", "Toggle toolbox");
+  toolboxToggle.setAttribute("aria-expanded", "true");
+
+  toolboxToggle.innerHTML = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="3"/>
+    <path d="M10 3v18"/>
+    <path d="M6 8h1"/>
+    <path d="M6 12h1"/>
+    <path d="M6 16h1"/>
+  </svg>
+`;
+
+  blocklyContainer.appendChild(toolboxToggle);
+
+  let toolboxVisible = true;
+
+  function setToolboxVisibility(visible) {
+    const toolbox = workspace.getToolbox();
+
+    if (!toolbox) return;
+
+    toolboxVisible = visible;
+
+    if (!visible) {
+      toolbox.clearSelection();
+    }
+
+    toolbox.setVisible(visible);
+
+    toolboxToggle.setAttribute("aria-expanded", String(visible));
+
+    toolboxToggle.title = visible ? "Hide toolbox" : "Show toolbox";
+
+    requestAnimationFrame(() => {
+      Blockly.svgResize(workspace);
+    });
+  }
+
+  toolboxToggle.addEventListener("click", () => {
+    setToolboxVisibility(!toolboxVisible);
+  });
+
+  touchLayout.addEventListener("change", () => {
+    if (!touchLayout.matches) {
+      setToolboxVisibility(true);
+    }
+
+    Blockly.svgResize(workspace);
+  });
 
   // ==================================================
   // GENERATE PYTHON

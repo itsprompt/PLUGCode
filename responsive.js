@@ -1,0 +1,318 @@
+// PLUGcode Responsive Controller
+
+(() => {
+  const compact = window.matchMedia(
+    "(max-width: 900px), (max-width: 1366px) and (pointer: coarse)",
+  );
+
+  const connect = document.getElementById("connect");
+  const popout = document.getElementById("outputWindow");
+
+  let view = "editor";
+  let desktopOutputOpen = false;
+  let wasCompact = false;
+
+  // Create bottom navigation
+
+  const nav = document.createElement("nav");
+
+  nav.className = "mobile-nav";
+  nav.setAttribute("aria-label", "Workspace navigation");
+
+  const items = [
+    {
+      id: "editor",
+      label: "Editor",
+      icon: `
+        <path d="m8 6-6 6 6 6"/>
+        <path d="m16 6 6 6-6 6"/>
+        <path d="m14 4-4 16"/>
+      `,
+    },
+    {
+      id: "simu",
+      label: "Simu",
+      icon: `
+        <rect x="3" y="6" width="18" height="15" rx="3"/>
+        <path d="M12 2v4"/>
+        <path d="M1 12h2"/>
+        <path d="M21 12h2"/>
+        <circle cx="8" cy="12" r="1"/>
+        <circle cx="16" cy="12" r="1"/>
+        <path d="M8 17h8"/>
+      `,
+    },
+    {
+      id: "console",
+      label: "Console",
+      icon: `
+        <rect x="2" y="3" width="20" height="18" rx="3"/>
+        <path d="m6 8 4 4-4 4"/>
+        <path d="M13 16h5"/>
+      `,
+    },
+  ];
+
+  items.forEach((item) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.dataset.view = item.id;
+    button.title = item.label;
+
+    button.setAttribute("aria-label", item.label);
+    button.setAttribute("aria-pressed", String(item.id === view));
+
+    button.innerHTML = `
+      <span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          ${item.icon}
+        </svg>
+      </span>
+    `;
+
+    nav.appendChild(button);
+  });
+
+  document.body.appendChild(nav);
+
+  const buttons = [...nav.querySelectorAll("button")];
+
+  // Synchronize connection icon
+
+  function syncConnect() {
+    const label = connect.textContent.trim();
+
+    connect.setAttribute("aria-label", label);
+    connect.title = label;
+
+    connect.dataset.connected = String(label === "Disconnect");
+  }
+
+  const connectObserver = new MutationObserver(syncConnect);
+
+  connectObserver.observe(connect, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  });
+
+  syncConnect();
+
+  // Accessible toolbar labels
+
+  for (const id of ["run", "stop"]) {
+    const button = document.getElementById(id);
+
+    if (!button) continue;
+
+    const label = button.textContent.trim();
+
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  // Resize Monaco and Blockly
+
+  function resizeEditors() {
+    requestAnimationFrame(() => {
+      if (typeof editor !== "undefined" && editor) {
+        editor.layout();
+      }
+
+      if (typeof Blockly !== "undefined") {
+        const workspace = Blockly.getMainWorkspace();
+
+        if (workspace) {
+          Blockly.svgResize(workspace);
+        }
+      }
+    });
+  }
+
+  // Apply responsive workspace
+
+  function applyLayout() {
+    if (compact.matches) {
+      if (!wasCompact && popout) {
+        desktopOutputOpen = !popout.hidden;
+      }
+
+      document.body.dataset.view = view;
+
+      if (popout) {
+        popout.hidden = view !== "console";
+      }
+
+      buttons.forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.view === view),
+        );
+      });
+    } else {
+      delete document.body.dataset.view;
+
+      if (wasCompact && popout) {
+        popout.hidden = !desktopOutputOpen;
+      }
+    }
+
+    wasCompact = compact.matches;
+
+    resizeEditors();
+  }
+
+  // Navigation events
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      view = button.dataset.view;
+
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+
+      applyLayout();
+    });
+  });
+
+  // Responsive events
+
+  compact.addEventListener("change", applyLayout);
+
+  window.addEventListener("resize", resizeEditors);
+  // Automatically switch to Console on mobile and tablet
+
+  function openMobileConsole() {
+    if (!compact.matches) return;
+
+    view = "console";
+    applyLayout();
+  }
+
+  document
+    .getElementById("connect")
+    .addEventListener("click", openMobileConsole);
+
+  document.getElementById("run").addEventListener("click", openMobileConsole);
+  // Initialize
+
+  applyLayout();
+})();
+// Mobile Blockly toolbox SVG icons
+
+(() => {
+  const icons = {
+    Events: `
+      <path d="m13 2-9 12h7l-1 8 10-12h-7z"/>
+    `,
+    Motors: `
+        <rect x="4" y="5" width="14" height="14" rx="3"/>
+        <path d="M18 10h4v4h-4"/>
+        <path d="M8 8v8M11 8v8M14 8v8"/>
+        <path d="M2 9h2M2 15h2"/>
+    `,
+    LEDs: `
+      <path d="M9 18h6M10 22h4"/>
+      <path d="M9 15a7 7 0 1 1 6 0v3H9z"/>
+    `,
+    Serial: `
+      <rect x="3" y="4" width="18" height="16" rx="3"/>
+      <path d="m7 9 3 3-3 3M13 15h4"/>
+    `,
+    Control: `
+      <path d="m17 2 4 4-4 4"/>
+      <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+      <path d="m7 22-4-4 4-4"/>
+      <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+    `,
+    Logic: `
+      <path d="m12 2 10 10-10 10L2 12z"/>
+      <path d="m8 12 3 3 5-6"/>
+    `,
+    Math: `
+      <path d="M3 7h8M7 3v8"/>
+      <path d="M15 7h6"/>
+      <path d="m4 15 6 6m0-6-6 6"/>
+      <path d="M15 16h6M15 20h6"/>
+    `,
+    Text: `
+      <path d="M4 5h16M12 5v14M8 19h8"/>
+    `,
+    Variables: `
+      <path d="m6 6 12 12M18 6 6 18"/>
+      <circle cx="12" cy="12" r="10"/>
+    `,
+    Functions: `
+      <path d="M17 3h-3c-2 0-3 2-3 4L8 18c0 2-1 3-3 3"/>
+      <path d="M6 10h10"/>
+    `,
+    Metadata: `
+      <path d="M14 2H5v20h14V7z"/>
+      <path d="M14 2v5h5M8 12h8M8 16h8"/>
+    `,
+  };
+  const categoryColors = {
+    Events: "#FFBF00",
+    Motors: "#4285F4",
+    LEDs: "#16B884",
+    Serial: "#A855F7",
+    Control: "#F59E0B",
+    Logic: "#14B8A6",
+    Math: "#EC4899",
+    Text: "#8B5CF6",
+    Variables: "#F97316",
+    Functions: "#F43F5E",
+    Metadata: "#94A3B8",
+  };
+
+  function applyToolboxIcons() {
+    document.querySelectorAll(".blocklyTreeRow").forEach((row) => {
+      const label = row.querySelector(".blocklyTreeLabel");
+
+      if (!label) return;
+
+      const name = label.textContent.trim();
+
+      if (!icons[name]) return;
+      if (row.querySelector(".mobile-category-icon")) return;
+
+      const icon = document.createElement("span");
+
+      icon.className = "mobile-category-icon";
+      icon.style.color = categoryColors[name];
+
+      icon.innerHTML = `
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            ${icons[name]}
+          </svg>
+        `;
+
+      row.appendChild(icon);
+      row.setAttribute("aria-label", name);
+      row.title = name;
+    });
+  }
+
+  const container = document.getElementById("blocklyEditor");
+
+  if (!container) return;
+
+  const observer = new MutationObserver(applyToolboxIcons);
+
+  observer.observe(container, {
+    childList: true,
+    subtree: true,
+  });
+
+  applyToolboxIcons();
+})();
