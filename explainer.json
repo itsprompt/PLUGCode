@@ -1,0 +1,138 @@
+{
+  "python": {
+    "NameError": "Python found a name it does not know. Maybe you spelled a word incorrectly, forgot to create a variable, or forgot to import a command.\n\nCheck your spelling carefully! Python treats capital and lowercase letters differently.\n\nAvailable PLUG commands:\n\nCreate a motor or LED:\n- motor = Motor(1)\n- led = LED(2)\n\nControl your devices:\n- motor.spin(100)\n- motor.stop()\n- led.on()\n- led.off()\n\nOther commands:\n- Serial('Hello world!')\n- wait(2)\n\nWhat is a variable?\nA variable is a name you give to something so you can use it again later. The equals sign (=) gives that name a value.\n\nCan you find the name that Python does not recognize?\n\nIt's okay to make mistakes! Even experienced programmers get errors. If you're feeling stuck, take a deep breath, have a little break, or go for a short walk. You can always come back and try again when you're ready.",
+    "UnboundLocalError": "Your program is trying to use a variable inside a function before giving it a value.\n\nThink of a variable as a labelled box. Before you can take something out of the box, you need to put something inside it.\n\nCheck where your variable first receives its value.\n\nTake your time. Understanding variables takes practice!",
+    "SyntaxError": "Python found something it cannot understand in your code. Just like sentences have grammar rules, Python has writing rules too.\n\nLook carefully for missing brackets, quotation marks, colons or other symbols.\n\nDon't worry if you cannot find the mistake immediately. Sometimes a tiny symbol is all that is missing. Take a short break if you need one.",
+    "IndentationError": "Python uses spaces at the beginning of lines to understand which instructions belong together.\n\nLook at the spaces before your instructions. Are the instructions that belong together lined up correctly?\n\nIndentation can be tricky, even for experienced programmers. Take your time and check one line at a time.",
+    "TabError": "Your program uses tabs and spaces in a way that confuses Python.\n\nTabs and spaces can look similar, but Python may treat them differently.\n\nTry checking the spacing at the beginning of your lines.\n\nIt's okay! This is a common programming mistake.",
+    "TypeError": "Your program is trying to use the wrong kind of information.\n\nFor example, a motor needs a number for its speed, not a piece of text.\n\nThink about what kind of information your command expects. Is it a number, text or something else?\n\nYou don't have to figure everything out immediately. Give yourself some time to think.",
+    "ValueError": "Your program received a value that it cannot use.\n\nThe kind of information might be correct, but the actual value is not suitable.\n\nCheck the numbers or text you gave to your command.\n\nMistakes like this help you discover how commands work. Keep experimenting!",
+    "ZeroDivisionError": "Your program is trying to divide a number by zero.\n\nIn Python, dividing by zero is not possible.\n\nLook at your calculations. Can you find the number that became zero?\n\nTake your time. Maths and programming both get easier with practice.",
+    "IndexError": "Your program is trying to find an item in a list, but that position does not exist.\n\nImagine a shelf with three books. You cannot take the fourth book because there are only three.\n\nRemember that Python starts counting list positions from zero.\n\nCheck how many items your list contains. You can work through this one step at a time.",
+    "KeyError": "Your program is looking for a key that does not exist in a dictionary.\n\nA Python dictionary stores information using names called keys. It is a little like looking up a word in a real dictionary.\n\nCheck whether the key exists and whether you spelled it correctly.\n\nDon't worry. Learning how dictionaries work takes practice.",
+    "AttributeError": "Your program is asking an object to do something it does not know how to do.\n\nFor example, a motor can spin, but an LED cannot spin.\n\nCheck which device or object you are using and what commands it supports.\n\nEvery mistake helps you understand your devices a little better!",
+    "ModuleNotFoundError": "Python cannot find the module you asked it to import.\n\nA module is like a toolbox containing extra programming commands.\n\nCheck the module's name and whether it is available in PLUGcode.\n\nIf you're unsure, ask your teacher for help. Asking questions is part of learning.",
+    "ImportError": "Python could not bring a command or other information into your program.\n\nCheck the name of the module and the command you are trying to import.\n\nSome Python modules may not be available in PLUGcode.\n\nIt's okay to ask for help when you encounter something unfamiliar.",
+    "RuntimeError": "Something went wrong while your program was running.\n\nYour program may have started correctly but encountered a problem along the way.\n\nRead the original error message and think about what your program was doing when it stopped.\n\nFeeling stuck? Take a deep breath or have a short break. You can always try again later.",
+    "RecursionError": "A function has called itself too many times.\n\nImagine someone asking the same question again and again without ever stopping.\n\nCheck whether your function has a condition that tells it when to stop calling itself.\n\nThis is a more advanced programming idea. Don't worry if it takes a while to understand.",
+    "OverflowError": "A calculation produced a number that is too large for Python to handle in this operation.\n\nLook at the numbers in your calculation. Did something become much bigger than you expected?\n\nTry thinking about the calculation in smaller steps.\n\nYou don't need to solve everything at once.",
+    "MemoryError": "Your program needs more memory than is currently available.\n\nComputer memory is like a desk where your program keeps the things it is working with. Sometimes the desk becomes too full.\n\nCheck whether your program is creating a very large amount of information.\n\nTake a break if you need one. You can come back and investigate later.",
+    "AssertionError": "Your program checked something that it expected to be true, but the result was false.\n\nAn assertion is like asking your program to double-check something.\n\nLook at the condition your program was checking. What did you expect to happen?\n\nUnexpected results are useful because they help us learn.",
+    "FileNotFoundError": "Python is looking for a file that it cannot find.\n\nImagine looking for a book that is not on the shelf where you expected it to be.\n\nCheck the file's name and where it is stored.\n\nRemember that some files on your device may not be available to PLUGcode.\n\nIt's okay to ask your teacher for help.",
+    "EOFError": "Your program was waiting for more information, but no more information was available.\n\nCheck whether your program is asking for input that it has not received.\n\nDon't worry if this seems confusing. Ask your teacher if you need help understanding input.",
+    "NotImplementedError": "Your program requested something that has not been built or supported yet.\n\nSometimes a command or feature is not ready to use.\n\nCheck whether the feature is available in PLUGcode.\n\nYou can still explore other commands while learning about this one.",
+    "SystemExit": "Your program requested to stop running.\n\nThis does not always mean something went wrong. Some programs deliberately ask Python to finish.\n\nCheck whether your program contains an instruction that ends execution.",
+    "Error": "Something prevented your program from finishing.\n\nRead the original error message carefully and think about what your program was trying to do.\n\nIt's okay to feel stuck sometimes. Take a deep breath, stretch, have a drink of water or go for a short walk. You can always come back when you're ready."
+  },
+  "messages": [
+    {
+      "contains": "Port must be an integer.",
+      "explanation": "A port is a numbered place where you connect a device, such as a motor or LED.\n\nPort numbers must be whole numbers, such as 1, 2 or 3. They cannot be decimal numbers or text.\n\nCheck the port number you entered.\n\nSmall mistakes are a normal part of learning robotics!"
+    },
+    {
+      "contains": "Invalid port number.",
+      "explanation": "Your device is trying to use a port number smaller than 1.\n\nPLUG port numbers start from 1.\n\nLook at the number you gave your motor or LED.\n\nTake your time. You're learning how devices connect to your robot."
+    },
+    {
+      "contains": "is already assigned to",
+      "explanation": "Two different kinds of devices are trying to use the same port.\n\nImagine trying to plug two different devices into one socket. There is only room for one kind of device.\n\nCheck the port numbers of your motors and LEDs.\n\nThis is a common mistake when learning robotics. Keep exploring!"
+    },
+    {
+      "contains": "Motor speed must be a number.",
+      "explanation": "Your motor received something that is not a number for its speed.\n\nA motor uses numbers to understand how fast it should spin.\n\nCheck what you placed inside the spin command. Is it a number or something else?\n\nDon't worry if you made a mistake. You can always try again."
+    },
+    {
+      "contains": "Motor speed must be between -100 and 100.",
+      "explanation": "Your motor is being asked to spin at a speed outside its supported range.\n\nHere is how motor speed works:\n\n- 100 means full speed forward.\n- 50 means half speed forward.\n- 0 means stopped.\n- -50 means half speed backward.\n- -100 means full speed backward.\n\nCheck the speed you entered. Is it within the supported range?\n\nExperimenting with different speeds is a great way to learn robotics."
+    },
+    {
+      "contains": "Duration must be a number.",
+      "explanation": "The wait command needs a number to understand how many seconds it should wait.\n\nFor example, wait(2) means wait for two seconds.\n\nCheck the information you gave to your wait command.\n\nTake your time. There is no need to rush."
+    },
+    {
+      "contains": "Invalid duration.",
+      "explanation": "Your program is asking PLUGcode to wait for an amount of time that is not possible.\n\nWaiting time cannot be negative or infinite.\n\nThink about how long you want your robot to wait.\n\nIt's okay to experiment and make mistakes while learning."
+    },
+    {
+      "contains": "Missing plug.scriptDetails() declaration.",
+      "explanation": "Your program is missing its PLUG Script Details.\n\nScript details are like an information card for your program. They tell PLUGcode its name, author, version and other important information.\n\nCheck whether your program includes its script details.\n\nIf you're unsure where they belong, ask your teacher for help."
+    },
+    {
+      "contains": "Duplicate scriptDetails() declaration.",
+      "explanation": "Your program contains more than one PLUG Script Details declaration.\n\nA program only needs one information card describing itself.\n\nLook through your program and see whether the script details appear more than once.\n\nDon't worry. Accidentally repeating something is a common mistake."
+    },
+    {
+      "contains": "must be declared at module level",
+      "explanation": "Your PLUG Script Details are inside another part of your program, such as a function or loop.\n\nScript details belong at the main level of your program, outside functions and loops.\n\nLook at where you placed your script details.\n\nTake your time checking the structure of your program."
+    },
+    {
+      "contains": "Metadata requires named keyword arguments.",
+      "explanation": "Your script details contain information without the names that describe it.\n\nImagine filling in a school form without knowing which box is for your name or class.\n\nEach piece of information needs its own field name.\n\nCheck your script details carefully. Ask your teacher if you need help."
+    },
+    {
+      "contains": "Metadata dictionary unpacking is not allowed.",
+      "explanation": "Your program is using a way of providing script details that PLUGcode does not support.\n\nPLUGcode expects each script details field to be written directly.\n\nThis is a more advanced Python feature, so don't worry if you have not learned about it yet."
+    },
+    {
+      "contains": "Duplicate metadata field:",
+      "explanation": "One of your script details fields appears more than once.\n\nIt is like writing your name twice in the same section of a form.\n\nCheck whether you accidentally repeated a field.\n\nMistakes like this are easy to make. Take your time."
+    },
+    {
+      "contains": "Unknown metadata field:",
+      "explanation": "PLUGcode found a script details field that it does not recognize.\n\nMaybe the field name was spelled incorrectly or is not supported.\n\nCompare your field names with the PLUG Script Details provided by your teacher.\n\nRemember to check capital and lowercase letters too."
+    },
+    {
+      "contains": "Missing required metadata:",
+      "explanation": "Some important information about your program is missing.\n\nPLUGcode needs the required script details before it can run your program.\n\nCheck which information is missing by reading the original error message.\n\nYou can work through the fields one at a time."
+    },
+    {
+      "contains": "must be a string literal",
+      "explanation": "One of your script details fields needs a directly written piece of text.\n\nIn Python, text is called a string. Strings are surrounded by quotation marks, such as 'Hello' or \"Hello\".\n\nCheck the information you entered for this field.\n\nLearning new programming words takes time. Keep practising!"
+    },
+    {
+      "contains": "cannot be empty",
+      "explanation": "One of your required script details fields has been left empty.\n\nImagine handing in a worksheet with an important question unanswered.\n\nCheck which field needs more information.\n\nThere's no need to rush. Fill in your program's information carefully."
+    },
+    {
+      "contains": "must use X.Y.Z version format",
+      "explanation": "Your version number does not follow the format that PLUGcode expects.\n\nA version number contains three whole numbers separated by dots.\n\nExamples:\n- 1.0.0\n- 1.2.0\n- 2.5.3\n\nVersion numbers help programmers keep track of changes to their projects.\n\nCheck the version number you entered."
+    },
+    {
+      "contains": "Connect the runtime first.",
+      "explanation": "PLUGcode needs to connect to its programming engine before it can run your program.\n\nThe programming engine reads your instructions and controls your virtual devices.\n\nCheck whether PLUGcode is connected before running your program.\n\nYour program may be perfectly fine. It might just need a connection."
+    },
+    {
+      "contains": "Python runtime is unavailable.",
+      "explanation": "PLUGcode could not access its Python programming engine.\n\nThis may happen because of an internet connection or loading problem. It does not necessarily mean there is a mistake in your code.\n\nGive PLUGcode some time to load. If the problem continues, ask your teacher for help."
+    },
+    {
+      "contains": "Block editor failed to initialize.",
+      "explanation": "PLUGcode could not prepare the Blocks editor.\n\nThis may be a loading problem rather than a mistake in your program.\n\nIf the problem continues, ask your teacher for help.\n\nYour ideas are still valuable, even when technology does not cooperate."
+    },
+    {
+      "contains": "Python editor is not ready.",
+      "explanation": "The Python editor has not finished getting ready.\n\nSometimes PLUGcode needs a little extra time to load its programming tools.\n\nWait a moment before trying again.\n\nThere is no need to rush."
+    },
+    {
+      "contains": "was never closed",
+      "explanation": "Python found an opening bracket without its matching closing bracket.\n\nBrackets work in pairs:\n\n- ( and )\n- [ and ]\n- { and }\n\nImagine opening a door and forgetting to close it.\n\nLook carefully at your brackets and see whether each one has a partner.\n\nIf you cannot spot the mistake, take a short break and look again with fresh eyes."
+    },
+    {
+      "contains": "unterminated string literal",
+      "explanation": "Python found a piece of text without its matching closing quotation mark.\n\nQuotation marks tell Python where a piece of text begins and ends.\n\nLook at your text. Does it have matching quotation marks at both ends?\n\nMissing quotation marks are a very common mistake. Take your time checking."
+    },
+    {
+      "contains": "expected ':'",
+      "explanation": "Python expected a colon (:) at the end of a statement.\n\nColons tell Python that a group of instructions is about to begin.\n\nThey are commonly used with:\n- if statements\n- else statements\n- for loops\n- while loops\n- function definitions\n\nLook at the line mentioned in the original error message.\n\nSometimes one tiny symbol can make a big difference!"
+    },
+    {
+      "contains": "unexpected indent",
+      "explanation": "Python found extra spaces at the beginning of a line where it did not expect them.\n\nPython uses spacing to understand which instructions belong together.\n\nLook at the beginning of the line and compare it with the nearby instructions.\n\nSpacing mistakes happen to experienced programmers too. Take your time."
+    },
+    {
+      "contains": "expected an indented block",
+      "explanation": "Python expected a group of instructions to be placed a little further to the right.\n\nWhen you create a loop, condition or function, the instructions inside it need indentation.\n\nThink of indentation as showing which instructions belong inside another instruction.\n\nCheck the spacing of your code carefully.\n\nIf you're feeling frustrated, have a little break. You can always come back and try again."
+    }
+  ],
+  "fallback": "Explainer has not learned about this error yet.\n\nRead the original error message and think about what your program was trying to do.\n\nYou do not have to solve every problem by yourself. You can ask your teacher or a classmate for help.\n\nRemember, even experienced programmers make mistakes. Getting an error does not mean you are bad at programming.\n\nIf you're feeling stuck, take a deep breath, stretch, have a drink of water or go for a short walk. Your program can wait until you're ready.\n\nLearning is more important than getting everything right the first time."
+}

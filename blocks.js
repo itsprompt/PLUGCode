@@ -3,17 +3,17 @@
 // ==================================================
 (() => {
   const blockColors = {
-    motors: "#4285F4",
-    leds: "#16B884",
-    serial: "#A855F7",
-    control: "#F59E0B",
-    events: "#FFBF00",
-    logic: "#14B8A6",
-    math: "#EC4899",
-    text: "#8B5CF6",
-    variables: "#F97316",
-    functions: "#F43F5E",
-    metadata: "#64748B",
+    motors: "#AEC8F5",
+    leds: "#AFE0CB",
+    serial: "#D8B9EF",
+    control: "#F6C5A5",
+    events: "#F5D78E",
+    logic: "#A9DFE5",
+    math: "#F2B9D4",
+    text: "#C9BFF2",
+    variables: "#F4C3A9",
+    functions: "#F1B3BD",
+    metadata: "#CBD5E1",
   };
 
   const generator = python.pythonGenerator;
@@ -33,8 +33,6 @@
       type: "field_number",
       name: "PORT",
       value,
-      min: 1,
-      precision: 1,
     };
   }
 
@@ -89,7 +87,7 @@
     statementBlock(
       "plug_motor_spin",
       "spin motor on port %1 at %2 %%",
-      [portField(), valueInput("SPEED", "Number")],
+      [portField(), valueInput("SPEED")],
       blockColors.motors,
       "Spins a motor at a speed between -100 and 100.",
     ),
@@ -170,7 +168,7 @@
     statementBlock(
       "plug_wait",
       "wait %1 seconds",
-      [valueInput("SECONDS", "Number")],
+      [valueInput("SECONDS")],
       blockColors.control,
       "Pauses program execution.",
     ),
@@ -551,53 +549,52 @@
     blockStyles: {
       logic_blocks: {
         colourPrimary: blockColors.logic,
-        colourSecondary: "#0D9488",
-        colourTertiary: "#0F766E",
+        colourSecondary: "#91CCD3",
+        colourTertiary: "#79B8C1",
       },
 
       loop_blocks: {
         colourPrimary: blockColors.control,
-        colourSecondary: "#D97706",
-        colourTertiary: "#B45309",
+        colourSecondary: "#E8B08C",
+        colourTertiary: "#D69C76",
       },
 
       math_blocks: {
         colourPrimary: blockColors.math,
-        colourSecondary: "#DB2777",
-        colourTertiary: "#BE185D",
+        colourSecondary: "#E2A3C1",
+        colourTertiary: "#D18EAE",
       },
 
       text_blocks: {
         colourPrimary: blockColors.text,
-        colourSecondary: "#7C3AED",
-        colourTertiary: "#6D28D9",
+        colourSecondary: "#B6AAE4",
+        colourTertiary: "#A397D4",
       },
 
       variable_blocks: {
         colourPrimary: blockColors.variables,
-        colourSecondary: "#EA580C",
-        colourTertiary: "#C2410C",
+        colourSecondary: "#E5AE91",
+        colourTertiary: "#D49A7C",
       },
 
       variable_dynamic_blocks: {
         colourPrimary: blockColors.variables,
-        colourSecondary: "#EA580C",
-        colourTertiary: "#C2410C",
+        colourSecondary: "#E5AE91",
+        colourTertiary: "#D49A7C",
       },
 
       procedure_blocks: {
         colourPrimary: blockColors.functions,
-        colourSecondary: "#E11D48",
-        colourTertiary: "#BE123C",
+        colourSecondary: "#E3A0AC",
+        colourTertiary: "#D18C99",
       },
 
       list_blocks: {
-        colourPrimary: "#06B6D4",
-        colourSecondary: "#0891B2",
-        colourTertiary: "#0E7490",
+        colourPrimary: "#B4DFEC",
+        colourSecondary: "#9CCDDC",
+        colourTertiary: "#84BACB",
       },
     },
-
     componentStyles: {
       workspaceBackgroundColour: "#101522",
 
@@ -621,14 +618,57 @@
     },
 
     fontStyle: {
-      family: "Segoe UI, sans-serif",
+      family: "Segoe UI",
       weight: "600",
       size: 14,
     },
+    startHats: true,
 
     startHats: true,
   });
+  const plugLightTheme = Blockly.Theme.defineTheme("plug-light", {
+    base: plugTheme,
 
+    componentStyles: {
+      workspaceBackgroundColour: "#F5F7FC",
+
+      toolboxBackgroundColour: "#FFFFFF",
+      toolboxForegroundColour: "#334155",
+
+      flyoutBackgroundColour: "#E9EEF8",
+      flyoutForegroundColour: "#334155",
+      flyoutOpacity: 0.98,
+
+      scrollbarColour: "#A8B5CC",
+      scrollbarOpacity: 0.8,
+
+      insertionMarkerColour: "#526DA3",
+      insertionMarkerOpacity: 0.5,
+
+      cursorColour: "#526DA3",
+
+      selectedGlowColour: "#7295E5",
+      selectedGlowOpacity: 0.5,
+    },
+  });
+
+  const systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
+
+  let appearance = localStorage.getItem("plugcode-appearance") || "light";
+
+  if (!["light", "dark", "system"].includes(appearance)) {
+    appearance = "light";
+  }
+
+  function getAppearance() {
+    return appearance === "system"
+      ? systemAppearance.matches
+        ? "dark"
+        : "light"
+      : appearance;
+  }
+
+  document.documentElement.dataset.theme = getAppearance();
   // ==================================================
   // INITIALIZE BLOCKLY
   // ==================================================
@@ -646,12 +686,47 @@
   const touchLayout = window.matchMedia(
     "(max-width: 900px), (max-width: 1366px) and (pointer: coarse)",
   );
+  // ==================================================
+  // PLUGCODE MAGNETIC RENDERER
+  // ==================================================
+  class MagneticConstants extends Blockly.zelos.ConstantProvider {
+    constructor() {
+      super();
+
+      // Preserve original Zelos proportions.
+      // Remove visible statement notches.
+      this.NOTCH_WIDTH = 0;
+      this.NOTCH_HEIGHT = 0;
+
+      // Enable event hats.
+      this.ADD_START_HATS = true;
+    }
+
+    makeNotch() {
+      return {
+        width: 0,
+        height: 0,
+        pathLeft: "",
+        pathRight: "",
+      };
+    }
+  }
+
+  class MagneticRenderer extends Blockly.zelos.Renderer {
+    makeConstants_() {
+      return new MagneticConstants();
+    }
+  }
+
+  Blockly.blockRendering.register("plug_magnetic", MagneticRenderer);
+
+  Blockly.blockRendering.register("plug_magnetic", MagneticRenderer);
   const workspace = Blockly.inject("blocklyEditor", {
     toolbox,
-    theme: plugTheme,
+    theme: getAppearance() === "dark" ? plugTheme : plugLightTheme,
     media: "https://cdn.jsdelivr.net/npm/blockly@11.2.2/media/",
 
-    renderer: "zelos",
+    renderer: "plug_magnetic",
 
     trashcan: true,
     sounds: false,
@@ -682,6 +757,39 @@
       wheel: true,
     },
   });
+  const appearanceSelect = document.getElementById("appearanceSelect");
+
+  appearanceSelect.value = appearance;
+
+  function applyAppearance() {
+    const mode = getAppearance();
+
+    document.documentElement.dataset.theme = mode;
+
+    workspace.setTheme(mode === "dark" ? plugTheme : plugLightTheme);
+
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", mode === "dark" ? "#161c28" : "#f5f7fc");
+
+    Blockly.svgResize(workspace);
+  }
+
+  appearanceSelect.addEventListener("change", () => {
+    appearance = appearanceSelect.value;
+
+    localStorage.setItem("plugcode-appearance", appearance);
+
+    applyAppearance();
+  });
+
+  systemAppearance.addEventListener("change", () => {
+    if (appearance === "system") {
+      applyAppearance();
+    }
+  });
+
+  applyAppearance();
   const starterBlock = workspace.newBlock("plug_when_started");
 
   starterBlock.initSvg();

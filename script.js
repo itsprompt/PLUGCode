@@ -162,11 +162,14 @@ def validate_script(source):
             "valid": False,
             "metadata": {},
             "errors": [
-                diagnostic(
-                    error.msg,
-                    line=error.lineno,
-                    column=error.offset
-                )
+                {
+                    **diagnostic(
+                        error.msg,
+                        line=error.lineno,
+                        column=error.offset
+                    ),
+                    "type": type(error).__name__
+                }
             ],
             "stage": "syntax"
         })
@@ -1234,6 +1237,25 @@ function handleWorkerMessage(event) {
         log(`Build terminated after ${elapsed} ms.`, "error", "BUILD");
 
         finishExecution("Validation failed", "error");
+
+        const firstError = result.errors[0];
+
+        if (firstError) {
+          window.PLUGExplainer?.show({
+            type:
+              firstError.type ||
+              (result.stage === "syntax" ? "SyntaxError" : "ValidationError"),
+
+            message: firstError.message,
+            line: firstError.line,
+
+            lineLabel: isBlocksMode
+              ? `Generated Python — Line ${firstError.line}`
+              : `main.py — Line ${firstError.line}`,
+          });
+        }
+
+        return;
         return;
       }
 
@@ -1313,6 +1335,16 @@ function handleWorkerMessage(event) {
         }
 
         finishExecution("Execution failed", "error");
+
+        window.PLUGExplainer?.show({
+          type: data.result.type,
+          message: data.result.message,
+          line: data.result.line,
+
+          lineLabel: isBlocksMode
+            ? `Generated Python — Line ${data.result.line}`
+            : `main.py — Line ${data.result.line}`,
+        });
       }
 
       break;
@@ -1327,6 +1359,11 @@ function handleWorkerMessage(event) {
       } else {
         finishExecution("Runtime error", "error");
       }
+
+      window.PLUGExplainer?.show({
+        type: "RuntimeError",
+        message: data.message,
+      });
 
       break;
     }
@@ -1391,6 +1428,12 @@ runButton.addEventListener("click", () => {
   } catch (error) {
     log(error.message, "error", "EDITOR");
     setStatus("Code generation failed", "error");
+
+    window.PLUGExplainer?.show({
+      type: error.name || "Error",
+      message: error.message,
+    });
+
     return;
   }
 

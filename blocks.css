@@ -779,3 +779,361 @@ footer {
     right: 5vw;
   }
 }
+/* ==================================================
+   PLUGCODE APPEARANCE
+================================================== */
+
+.appearance-menu {
+  margin-left: auto;
+}
+
+#appearanceSelect {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--blocks-border);
+  border-radius: 8px;
+  background: var(--blocks-surface);
+  color: var(--blocks-text);
+  cursor: pointer;
+  outline: none;
+}
+
+#appearanceSelect:focus-visible {
+  outline: 2px solid var(--blocks-accent);
+}
+
+/* ==================================================
+   SOFTER APPEARANCE - BOTH THEMES
+================================================== */
+
+.controls button {
+  border-radius: 10px;
+}
+
+.blocklyTreeRow {
+  border-radius: 12px;
+}
+
+.menu-dropdown {
+  border-radius: 12px;
+}
+
+.blocklyMenu {
+  border-radius: 12px !important;
+}
+
+.blocklyTooltipDiv {
+  border-radius: 10px !important;
+}
+
+#explainerDialog {
+  border-radius: 18px;
+}
+
+/* ==================================================
+   LIGHT THEME
+================================================== */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --blocks-background: #f5f7fc;
+  --blocks-surface: #ffffff;
+  --blocks-surface-hover: #e9eef8;
+  --blocks-border: #d6deec;
+  --blocks-text: #334155;
+  --blocks-muted: #64748b;
+  --blocks-accent: #526da3;
+
+  --surface-raised: #ffffff;
+  --border: #d6deec;
+  --text-secondary: #64748b;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Header */
+
+[data-theme="light"] header {
+  background: #ffffff;
+  border-color: var(--blocks-border);
+}
+
+[data-theme="light"] header strong {
+  color: #334155;
+}
+
+[data-theme="light"] #connect,
+[data-theme="light"] #toggleOutput {
+  background-color: #526da3;
+  border-color: #455f94;
+  color: #ffffff;
+}
+
+[data-theme="light"] #connect:hover:not(:disabled),
+[data-theme="light"] #toggleOutput:hover {
+  background-color: #455f94;
+}
+
+/* Menu bar */
+
+[data-theme="light"] .menubar {
+  background: #edf1f9;
+}
+
+[data-theme="light"] .menu-trigger:hover,
+[data-theme="light"] .menu-trigger[aria-expanded="true"] {
+  background: #dce5f5;
+}
+
+[data-theme="light"] .menu-dropdown {
+  background: #ffffff;
+  border-color: #d6deec;
+  box-shadow: 0 8px 24px #33415520;
+}
+
+[data-theme="light"] .menu-dropdown a:hover {
+  background: #e2e9fa;
+  color: #334155;
+}
+
+/* File tab */
+
+[data-theme="light"] .tab {
+  background: #e9eef8;
+  color: #334155;
+  border-bottom-color: #d6deec;
+  border-left-color: #7295e5;
+}
+
+/* Blockly toolbox */
+
+[data-theme="light"] .blocklyToolboxDiv {
+  background: #ffffff !important;
+  scrollbar-color: #a8b5cc transparent;
+}
+
+[data-theme="light"] .blocklyTreeLabel {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .blocklyTreeRow:not(.blocklyTreeSelected):hover {
+  background: #edf1f9 !important;
+}
+
+[data-theme="light"] .blocklyTreeSelected {
+  background: #dce5fa !important;
+}
+
+[data-theme="light"] .blocklyTreeSelected .blocklyTreeLabel {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .blocklyTreeSeparator {
+  border-bottom-color: #d6deec !important;
+}
+
+/* Blockly flyout */
+
+[data-theme="light"] .blocklyFlyoutBackground {
+  fill: #e9eef8 !important;
+}
+
+[data-theme="light"] .blocklyHighlightedConnectionPath {
+  stroke: #526da3 !important;
+}
+
+/* Blockly scrollbars */
+
+[data-theme="light"] .blocklyScrollbarHandle {
+  fill: #a8b5cc !important;
+}
+
+[data-theme="light"] .blocklyScrollbarHandle:hover {
+  fill: #8294b5 !important;
+}
+
+[data-theme="light"] .blocklyToolboxDiv::-webkit-scrollbar-thumb {
+  background: #a8b5cc;
+}
+
+/* Workspace grid */
+
+[data-theme="light"] pattern[id^="blocklyGridPattern"] line {
+  stroke: #ccd6e8 !important;
+}
+
+/* Blockly context menus */
+
+[data-theme="light"] .blocklyMenu {
+  background: #ffffff !important;
+  border-color: #d6deec !important;
+  box-shadow: 0 8px 24px #33415520 !important;
+}
+
+[data-theme="light"] .blocklyMenuItem {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .blocklyMenuItemHighlight {
+  background: #e2e9fa !important;
+}
+
+/* Blockly tooltips */
+
+[data-theme="light"] .blocklyTooltipDiv {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #d6deec !important;
+}
+
+/* Output window */
+
+[data-theme="light"] #outputWindow {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 40px #33415525;
+}
+
+[data-theme="light"] #outputTitle {
+  background: #e9eef8;
+  border-color: #d6deec;
+}
+
+[data-theme="light"] #outputLabel {
+  color: #334155;
+}
+
+[data-theme="light"] #outputWindow #output {
+  background: #ffffff;
+  color: #334155;
+  scrollbar-color: #a8b5cc transparent;
+}
+
+[data-theme="light"] #output::-webkit-scrollbar-thumb {
+  background: #a8b5cc;
+}
+
+/* Terminal colors */
+
+[data-theme="light"] .terminal-message {
+  color: #334155;
+}
+
+[data-theme="light"] .terminal-time {
+  color: #64748b;
+}
+
+[data-theme="light"] .terminal-source {
+  color: #7c3aed;
+}
+
+[data-theme="light"] .terminal-info .terminal-level {
+  color: #2563eb;
+}
+
+[data-theme="light"] .terminal-success .terminal-level {
+  color: #15803d;
+}
+
+[data-theme="light"] .terminal-warn .terminal-level,
+[data-theme="light"] .terminal-warn .terminal-message {
+  color: #a16207;
+}
+
+[data-theme="light"] .terminal-error .terminal-level,
+[data-theme="light"] .terminal-error .terminal-message {
+  color: #dc2626;
+}
+
+[data-theme="light"] .terminal-divider {
+  background: #d6deec;
+}
+
+/* Status bar */
+
+[data-theme="light"] footer {
+  background: #e2e9fa;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] #status[data-state="ready"] {
+  color: #15803d;
+}
+
+[data-theme="light"] #status[data-state="busy"] {
+  color: #a16207;
+}
+
+[data-theme="light"] #status[data-state="error"] {
+  color: #dc2626;
+}
+
+[data-theme="light"] #status[data-state="idle"] {
+  color: #64748b;
+}
+
+/* Mobile navigation */
+
+[data-theme="light"] .mobile-nav {
+  background: #ffffff;
+  border-color: #d6deec;
+}
+
+[data-theme="light"] .mobile-nav button[aria-pressed="true"] span {
+  background: #dce5fa;
+  color: #334155;
+}
+
+[data-theme="light"] .blockly-toolbox-toggle {
+  background: #e2e9fa;
+  color: #334155;
+}
+
+/* Explainer */
+
+[data-theme="light"] #explainerDialog {
+  background: #ffffff;
+  color: #334155;
+  border-color: #d6deec;
+}
+
+[data-theme="light"] .explainer-header,
+[data-theme="light"] .explainer-footer {
+  background: #f5f7fc;
+  border-color: #d6deec;
+}
+
+[data-theme="light"] .explainer-error {
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+[data-theme="light"] #explainerType {
+  color: #be123c;
+}
+
+[data-theme="light"] #explainerMessage {
+  color: #9f1239;
+}
+
+[data-theme="light"] #explainerExplanation {
+  color: #334155;
+}
+/* ==================================================
+   PLUGCODE MAGNETIC BLOCKS
+================================================== */
+/* Pastel block text */
+
+.blocklyText,
+.blocklyDropdownText {
+  fill: #334155 !important;
+}
+
+.blocklyDropdownArrow {
+  fill: #475569 !important;
+}

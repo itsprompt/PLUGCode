@@ -258,17 +258,17 @@
     `,
   };
   const categoryColors = {
-    Events: "#FFBF00",
-    Motors: "#4285F4",
-    LEDs: "#16B884",
-    Serial: "#A855F7",
-    Control: "#F59E0B",
-    Logic: "#14B8A6",
-    Math: "#EC4899",
-    Text: "#8B5CF6",
-    Variables: "#F97316",
-    Functions: "#F43F5E",
-    Metadata: "#94A3B8",
+    Events: "#F5D78E",
+    Motors: "#AEC8F5",
+    LEDs: "#AFE0CB",
+    Serial: "#D8B9EF",
+    Control: "#F6C5A5",
+    Logic: "#A9DFE5",
+    Math: "#F2B9D4",
+    Text: "#C9BFF2",
+    Variables: "#F4C3A9",
+    Functions: "#F1B3BD",
+    Metadata: "#CBD5E1",
   };
 
   function applyToolboxIcons() {
