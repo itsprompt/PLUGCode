@@ -176,7 +176,7 @@
     {
       type: "plug_forever",
 
-      message0: "repeat forever",
+      message0: "forever",
 
       message1: "%1",
 
