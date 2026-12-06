@@ -1124,16 +1124,7 @@ footer {
 [data-theme="light"] #explainerExplanation {
   color: #334155;
 }
-/* ==================================================
-   PLUGCODE MAGNETIC BLOCKS
-================================================== */
-/* Pastel block text */
-
-.blocklyText,
-.blocklyDropdownText {
-  fill: #334155 !important;
-}
-
-.blocklyDropdownArrow {
-  fill: #475569 !important;
+.blocklyDropDownDiv .blocklyMenuItem,
+.blocklyDropDownDiv .blocklyMenuItemContent {
+  color: #000000 !important;
 }

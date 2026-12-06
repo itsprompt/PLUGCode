@@ -3,17 +3,18 @@
 // ==================================================
 (() => {
   const blockColors = {
-    motors: "#AEC8F5",
-    leds: "#AFE0CB",
-    serial: "#D8B9EF",
-    control: "#F6C5A5",
-    events: "#F5D78E",
-    logic: "#A9DFE5",
-    math: "#F2B9D4",
-    text: "#C9BFF2",
-    variables: "#F4C3A9",
-    functions: "#F1B3BD",
-    metadata: "#CBD5E1",
+    motors: "#0051FF",
+    leds: "#006E28",
+    serial: "#8800FF",
+    control: "#996600",
+    events: "#ffb700",
+    logic: "#007D96",
+    math: "#C2185B",
+    text: "#5145CD",
+    variables: "#B54420",
+    functions: "#C62828",
+    controller: "#007D70",
+    metadata: "#54616E",
   };
 
   const generator = python.pythonGenerator;
@@ -22,7 +23,9 @@
   // Prevent generated variable names from conflicting
   // with PLUG runtime commands.
 
-  generator.addReservedWords("plug,Motor,LED,Serial,wait");
+  generator.addReservedWords(
+    "plug,Motor,LED,Serial,wait,Controller,controllerWait",
+  );
 
   // ==================================================
   // BLOCK DEFINITION HELPERS
@@ -173,6 +176,40 @@
       "Pauses program execution.",
     ),
 
+    reporterBlock(
+      "plug_controller_pressed",
+      "controller button %1 pressed?",
+      [
+        {
+          type: "field_dropdown",
+          name: "BUTTON",
+          options: [
+            ["Up", "UP"],
+            ["Down", "DOWN"],
+            ["Left", "LEFT"],
+            ["Right", "RIGHT"],
+            ["A", "A"],
+            ["B", "B"],
+            ["C", "C"],
+            ["D", "D"],
+            ["E", "E"],
+            ["F", "F"],
+          ],
+        },
+      ],
+      blockColors.controller,
+      "Boolean",
+      "Checks whether a controller button is pressed.",
+    ),
+
+    statementBlock(
+      "plug_controller_wait",
+      "update controller",
+      [],
+      blockColors.controller,
+      "Allows the controller to receive updated button states.",
+    ),
+
     {
       type: "plug_forever",
 
@@ -230,6 +267,15 @@
   // ==================================================
   generator.forBlock["plug_when_started"] = function () {
     return "# Program started\n";
+  };
+  generator.forBlock["plug_controller_pressed"] = function (block) {
+    const button = block.getFieldValue("BUTTON");
+
+    return [`Controller().pressed("${button}")`, Order.MEMBER];
+  };
+
+  generator.forBlock["plug_controller_wait"] = function () {
+    return "await controllerWait()\n";
   };
   function port(block) {
     return block.getFieldValue("PORT");
@@ -390,6 +436,10 @@
         block("plug_motor_speed"),
         block("plug_motor_running"),
       ]),
+      category("Controller", blockColors.controller, [
+        block("plug_controller_pressed"),
+        block("plug_controller_wait"),
+      ]),
 
       category("LEDs", blockColors.leds, [
         block("plug_led_init"),
@@ -542,79 +592,60 @@
   // ==================================================
   // COLORFUL BLOCKLY THEME
   // ==================================================
+  function createBlockStyle(color) {
+    function darken(hex, amount) {
+      const value = parseInt(hex.slice(1), 16);
 
-  const plugTheme = Blockly.Theme.defineTheme("plug-colorful", {
+      const r = Math.round(((value >> 16) & 255) * amount);
+      const g = Math.round(((value >> 8) & 255) * amount);
+      const b = Math.round((value & 255) * amount);
+
+      return (
+        "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")
+      );
+    }
+
+    return {
+      colourPrimary: color,
+      colourSecondary: darken(color, 0.85),
+      colourTertiary: darken(color, 0.7),
+    };
+  }
+
+  const plugTheme = Blockly.Theme.defineTheme("plug-light", {
     base: Blockly.Themes.Classic,
 
     blockStyles: {
-      logic_blocks: {
-        colourPrimary: blockColors.logic,
-        colourSecondary: "#91CCD3",
-        colourTertiary: "#79B8C1",
-      },
-
-      loop_blocks: {
-        colourPrimary: blockColors.control,
-        colourSecondary: "#E8B08C",
-        colourTertiary: "#D69C76",
-      },
-
-      math_blocks: {
-        colourPrimary: blockColors.math,
-        colourSecondary: "#E2A3C1",
-        colourTertiary: "#D18EAE",
-      },
-
-      text_blocks: {
-        colourPrimary: blockColors.text,
-        colourSecondary: "#B6AAE4",
-        colourTertiary: "#A397D4",
-      },
-
-      variable_blocks: {
-        colourPrimary: blockColors.variables,
-        colourSecondary: "#E5AE91",
-        colourTertiary: "#D49A7C",
-      },
-
-      variable_dynamic_blocks: {
-        colourPrimary: blockColors.variables,
-        colourSecondary: "#E5AE91",
-        colourTertiary: "#D49A7C",
-      },
-
-      procedure_blocks: {
-        colourPrimary: blockColors.functions,
-        colourSecondary: "#E3A0AC",
-        colourTertiary: "#D18C99",
-      },
-
-      list_blocks: {
-        colourPrimary: "#B4DFEC",
-        colourSecondary: "#9CCDDC",
-        colourTertiary: "#84BACB",
-      },
+      logic_blocks: createBlockStyle(blockColors.logic),
+      loop_blocks: createBlockStyle(blockColors.control),
+      math_blocks: createBlockStyle(blockColors.math),
+      text_blocks: createBlockStyle(blockColors.text),
+      variable_blocks: createBlockStyle(blockColors.variables),
+      variable_dynamic_blocks: createBlockStyle(blockColors.variables),
+      procedure_blocks: createBlockStyle(blockColors.functions),
+      list_blocks: createBlockStyle("#0284C7"),
     },
+
     componentStyles: {
-      workspaceBackgroundColour: "#101522",
+      workspaceBackgroundColour: "#F7F8FA",
+      dropdownTextColour: "#000000",
 
-      toolboxBackgroundColour: "#181E2D",
-      toolboxForegroundColour: "#E2E8F0",
+      toolboxBackgroundColour: "#FFFFFF",
+      toolboxForegroundColour: "#202124",
 
-      flyoutBackgroundColour: "#1D2537",
-      flyoutForegroundColour: "#FFFFFF",
-      flyoutOpacity: 0.98,
+      flyoutBackgroundColour: "#EEF0F3",
+      flyoutForegroundColour: "#202124",
+      flyoutOpacity: 1,
 
-      scrollbarColour: "#475569",
+      scrollbarColour: "#B8BDC5",
       scrollbarOpacity: 0.8,
 
-      insertionMarkerColour: "#FFFFFF",
+      insertionMarkerColour: "#2563EB",
       insertionMarkerOpacity: 0.5,
 
-      cursorColour: "#60A5FA",
-
-      selectedGlowColour: "#60A5FA",
-      selectedGlowOpacity: 0.5,
+      cursorColour: "#2563EB",
+      selectedGlowColour: "#2563EB",
+      selectedGlowOpacity: 0.4,
     },
 
     fontStyle: {
@@ -622,34 +653,8 @@
       weight: "600",
       size: 14,
     },
-    startHats: true,
 
     startHats: true,
-  });
-  const plugLightTheme = Blockly.Theme.defineTheme("plug-light", {
-    base: plugTheme,
-
-    componentStyles: {
-      workspaceBackgroundColour: "#F5F7FC",
-
-      toolboxBackgroundColour: "#FFFFFF",
-      toolboxForegroundColour: "#334155",
-
-      flyoutBackgroundColour: "#E9EEF8",
-      flyoutForegroundColour: "#334155",
-      flyoutOpacity: 0.98,
-
-      scrollbarColour: "#A8B5CC",
-      scrollbarOpacity: 0.8,
-
-      insertionMarkerColour: "#526DA3",
-      insertionMarkerOpacity: 0.5,
-
-      cursorColour: "#526DA3",
-
-      selectedGlowColour: "#7295E5",
-      selectedGlowOpacity: 0.5,
-    },
   });
 
   const systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
@@ -668,7 +673,7 @@
       : appearance;
   }
 
-  document.documentElement.dataset.theme = getAppearance();
+  document.documentElement.dataset.theme = "light";
   // ==================================================
   // INITIALIZE BLOCKLY
   // ==================================================
@@ -686,47 +691,31 @@
   const touchLayout = window.matchMedia(
     "(max-width: 900px), (max-width: 1366px) and (pointer: coarse)",
   );
-  // ==================================================
-  // PLUGCODE MAGNETIC RENDERER
-  // ==================================================
-  class MagneticConstants extends Blockly.zelos.ConstantProvider {
+  class PLUGConstants extends Blockly.zelos.ConstantProvider {
     constructor() {
       super();
 
-      // Preserve original Zelos proportions.
-      // Remove visible statement notches.
-      this.NOTCH_WIDTH = 0;
-      this.NOTCH_HEIGHT = 0;
-
-      // Enable event hats.
       this.ADD_START_HATS = true;
     }
-
-    makeNotch() {
-      return {
-        width: 0,
-        height: 0,
-        pathLeft: "",
-        pathRight: "",
-      };
-    }
   }
 
-  class MagneticRenderer extends Blockly.zelos.Renderer {
+  class PLUGRenderer extends Blockly.zelos.Renderer {
     makeConstants_() {
-      return new MagneticConstants();
+      return new PLUGConstants();
     }
   }
 
-  Blockly.blockRendering.register("plug_magnetic", MagneticRenderer);
-
-  Blockly.blockRendering.register("plug_magnetic", MagneticRenderer);
+  Blockly.blockRendering.register("plug_zelos", PLUGRenderer);
+  const plug_zelos = Blockly.Theme.defineTheme("plug-default", {
+    base: Blockly.Themes.Classic,
+    startHats: true,
+  });
   const workspace = Blockly.inject("blocklyEditor", {
     toolbox,
-    theme: getAppearance() === "dark" ? plugTheme : plugLightTheme,
+    theme: Blockly.Themes.Classic,
     media: "https://cdn.jsdelivr.net/npm/blockly@11.2.2/media/",
 
-    renderer: "plug_magnetic",
+    renderer: "plug_zelos",
 
     trashcan: true,
     sounds: false,
@@ -737,7 +726,7 @@
     grid: {
       spacing: 28,
       length: 2,
-      colour: "#334155",
+      colour: "#D1D5DB",
       snap: true,
     },
 
@@ -757,39 +746,7 @@
       wheel: true,
     },
   });
-  const appearanceSelect = document.getElementById("appearanceSelect");
 
-  appearanceSelect.value = appearance;
-
-  function applyAppearance() {
-    const mode = getAppearance();
-
-    document.documentElement.dataset.theme = mode;
-
-    workspace.setTheme(mode === "dark" ? plugTheme : plugLightTheme);
-
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", mode === "dark" ? "#161c28" : "#f5f7fc");
-
-    Blockly.svgResize(workspace);
-  }
-
-  appearanceSelect.addEventListener("change", () => {
-    appearance = appearanceSelect.value;
-
-    localStorage.setItem("plugcode-appearance", appearance);
-
-    applyAppearance();
-  });
-
-  systemAppearance.addEventListener("change", () => {
-    if (appearance === "system") {
-      applyAppearance();
-    }
-  });
-
-  applyAppearance();
   const starterBlock = workspace.newBlock("plug_when_started");
 
   starterBlock.initSvg();

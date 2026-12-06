@@ -113,7 +113,8 @@ import re
 import sys
 import types
 import traceback
-from js import emitSimuEvent
+from js import emitSimuEvent, isControllerPressed
+import asyncio
 
 def emit_simu(event, **data):
     emitSimuEvent(json.dumps({
@@ -154,7 +155,12 @@ def validate_script(source):
 
     # Compile using the actual Python compiler.
     try:
-        compile(source, "main.py", "exec")
+        compile(
+          source,
+          "main.py",
+          "exec",
+          flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT
+        )
         tree = ast.parse(source, filename="main.py")
 
     except SyntaxError as error:
@@ -376,6 +382,26 @@ def wait(seconds):
 
     time.sleep(seconds)
 
+async def controller_wait(seconds=0.02):
+    await asyncio.sleep(seconds)
+
+class Controller:
+    BUTTONS = (
+        "UP", "DOWN", "LEFT", "RIGHT",
+        "A", "B", "C", "D", "E", "F"
+    )
+
+    def pressed(self, button):
+        if not isinstance(button, str):
+            raise TypeError("Button must be a string.")
+
+        button = button.upper()
+
+        if button not in self.BUTTONS:
+            raise ValueError(f"Unknown controller button: {button}")
+
+        return bool(isControllerPressed(button))
+
 class Motor:
     def __init__(self, port):
         self.port = port
@@ -449,10 +475,14 @@ plug_module.scriptDetails = script_details
 plug_module.Serial = serial
 plug_module.Motor = Motor
 plug_module.LED = LED
+plug_module.Controller = Controller
+plug_module.controllerWait = controller_wait
 plug_module.wait = wait
 
 plug_module.__all__ = [
     "scriptDetails",
+    "Controller",
+    "controllerWait",
     "Serial",
     "Motor",
     "LED",
@@ -461,17 +491,27 @@ plug_module.__all__ = [
 
 sys.modules["plug"] = plug_module
 
-def execute_script(source):
+async def execute_script(source):
     device_ports.clear()
     emit_simu("reset")
+
     namespace = {
         "__name__": "__main__",
         "__file__": "main.py",
     }
 
     try:
-        compiled = compile(source, "main.py", "exec")
-        exec(compiled, namespace)
+        compiled = compile(
+            source,
+            "main.py",
+            "exec",
+            flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT
+        )
+
+        result = eval(compiled, namespace)
+
+        if asyncio.iscoroutine(result):
+            await result
 
         return json.dumps({
             "success": True,
@@ -505,10 +545,22 @@ def execute_script(source):
 // ==================================================
 // WEB WORKER
 // ==================================================
+window.addEventListener("plug:controller", () => {
+  if (!worker) return;
 
+  worker.postMessage({
+    type: "controller",
+    state: window.PLUGController.getState(),
+  });
+});
 const workerSource = `
 let python = null;
 let activeExecution = null;
+let controllerState = {};
+
+self.isControllerPressed = function(button) {
+  return controllerState[button] === true;
+};
 
 self.emitSimuEvent = function(payload) {
     self.postMessage({
@@ -563,6 +615,11 @@ async function initialize() {
 self.onmessage = async function(event) {
   const data = event.data;
 
+  if (data.type === "controller") {
+    controllerState = data.state || {};
+    return;
+  }
+
   try {
     if (data.type === "initialize") {
       await initialize();
@@ -576,14 +633,10 @@ self.onmessage = async function(event) {
     activeExecution = data.id;
 
     if (data.type === "validate") {
-      const validate = python.globals.get(
-        "validate_script"
-      );
+      const validate = python.globals.get("validate_script");
 
       try {
-        const result = JSON.parse(
-          validate(data.code)
-        );
+        const result = JSON.parse(validate(data.code));
 
         self.postMessage({
           type: "validation",
@@ -593,26 +646,32 @@ self.onmessage = async function(event) {
       } finally {
         validate.destroy();
       }
+
+      return;
     }
 
     if (data.type === "execute") {
-      const execute = python.globals.get(
-        "execute_script"
-      );
+      const execute = python.globals.get("execute_script");
 
       try {
-        const result = JSON.parse(
-          execute(data.code)
-        );
+        const task = execute(data.code);
 
-        self.postMessage({
-          type: "completed",
-          id: data.id,
-          result
-        });
+        try {
+          const result = JSON.parse(await task);
+
+          self.postMessage({
+            type: "completed",
+            id: data.id,
+            result
+          });
+        } finally {
+          task.destroy();
+        }
       } finally {
         execute.destroy();
       }
+
+      return;
     }
 
   } catch (error) {
@@ -1278,7 +1337,10 @@ function handleWorkerMessage(event) {
       setStatus("Running", "busy");
 
       executionStarted = performance.now();
-
+      worker.postMessage({
+        type: "controller",
+        state: window.PLUGController?.getState() || {},
+      });
       worker.postMessage({
         type: "execute",
         id: executionId,

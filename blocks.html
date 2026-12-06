@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="blocks.css" />
     <link rel="stylesheet" href="responsive.css" />
+    <link rel="stylesheet" href="controller.css" />
     <link rel="manifest" href="manifest.json" />
 
     <meta name="theme-color" content="#161c28" />
@@ -34,6 +35,7 @@
         <button id="connect">Connect</button>
         <button id="run" disabled>Run</button>
         <button id="stop" disabled>Stop</button>
+        <button id="openController">Controller</button>
         <button id="toggleOutput">Output</button>
       </div>
     </header>
@@ -60,14 +62,6 @@
 
           <input type="file" id="projectFileInput" hidden />
         </div>
-      </div>
-
-      <div class="appearance-menu">
-        <select id="appearanceSelect" aria-label="Appearance">
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-          <option value="system">System</option>
-        </select>
       </div>
     </nav>
 
@@ -189,5 +183,6 @@
     <script src="blocks.js"></script>
     <script src="script.js"></script>
     <script src="responsive.js"></script>
+    <script src="controller.js"></script>
   </body>
 </html>

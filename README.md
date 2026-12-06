@@ -110,6 +110,48 @@ Visual programs are converted into Python code and executed using the same runti
 
 Both programming environments share the same robotics command library and simulation system, helping students transition from visual programming to text-based programming.
 
+## PLUG Controller
+
+The PLUG Controller is an interactive virtual controller that allows students to control their robots through programmable button inputs without requiring physical hardware.
+
+### Features
+
+- Four directional buttons: Up, Down, Left and Right.
+- Six programmable action buttons: A, B, C, D, E and F.
+- Keyboard, mouse and touchscreen input.
+- Support for both Python and Blocks.
+- Real-time button state detection.
+- Integration with virtual motors and LEDs.
+
+### Python Example
+
+```python
+controller = Controller()
+motor = Motor(1)
+
+while True:
+    if controller.pressed("UP"):
+        motor.spin(100)
+    elif controller.pressed("DOWN"):
+        motor.spin(-100)
+    else:
+        motor.stop()
+
+    await controllerWait()
+```
+
+### Blocks Programming
+
+The Controller category provides two dedicated blocks:
+
+- **controller button pressed?** — Checks whether a specified button is currently pressed.
+- **update controller** — Allows the runtime to receive updated controller inputs during execution.
+
+> [!IMPORTANT]
+> Always include `await controllerWait()` in continuous Python controller loops, or the **update controller** block inside continuous Blockly loops, to ensure responsive controller input.
+
+The controller does not automatically operate the robot. Students define their own button behaviours, encouraging experimentation, logical thinking and interactive robotics programming.
+
 ## Designed for Learning at Home
 
 PLUGcode makes robotics programming practice possible outside the classroom.
@@ -129,19 +171,19 @@ PLUGcode is suitable for:
 
 ## Supported Robotics Commands
 
-| Command | Description |
-|---|---|
-| `Motor(port)` | Initializes a motor on a specified port. |
-| `motor.spin(speed)` | Spins a motor at a specified speed between -100 and 100. |
-| `motor.stop()` | Stops a motor. |
-| `motor.speed` | Returns the current motor speed. |
-| `motor.running` | Returns whether the motor is running. |
-| `LED(port)` | Initializes an LED on a specified port. |
-| `led.on()` | Turns an LED on. |
-| `led.off()` | Turns an LED off. |
-| `led.enabled` | Returns the current LED state. |
-| `Serial(message)` | Displays a message in the output console and produces spoken feedback. |
-| `wait(seconds)` | Pauses program execution. |
+| Command             | Description                                                            |
+| ------------------- | ---------------------------------------------------------------------- |
+| `Motor(port)`       | Initializes a motor on a specified port.                               |
+| `motor.spin(speed)` | Spins a motor at a specified speed between -100 and 100.               |
+| `motor.stop()`      | Stops a motor.                                                         |
+| `motor.speed`       | Returns the current motor speed.                                       |
+| `motor.running`     | Returns whether the motor is running.                                  |
+| `LED(port)`         | Initializes an LED on a specified port.                                |
+| `led.on()`          | Turns an LED on.                                                       |
+| `led.off()`         | Turns an LED off.                                                      |
+| `led.enabled`       | Returns the current LED state.                                         |
+| `Serial(message)`   | Displays a message in the output console and produces spoken feedback. |
+| `wait(seconds)`     | Pauses program execution.                                              |
 
 ## Example Program
 
@@ -216,19 +258,19 @@ PLUGcode helps students develop skills in:
 
 PLUGcode is built using modern web technologies:
 
-| Technology | Purpose |
-|---|---|
-| HTML | Application structure |
-| CSS | Interface design |
-| JavaScript | Application functionality |
-| Monaco Editor | Python code editing |
-| Blockly | Visual block programming |
-| Pyodide | Browser-based Python execution |
-| WebAssembly | Python runtime support |
-| Web Workers | Background program execution |
-| SVG | Simulation rendering and motor animation |
-| Web Audio API | Procedurally generated sound effects |
-| Web Speech API | Robot speech synthesis |
+| Technology           | Purpose                                                         |
+| -------------------- | --------------------------------------------------------------- |
+| HTML                 | Application structure                                           |
+| CSS                  | Interface design                                                |
+| JavaScript           | Application functionality                                       |
+| Monaco Editor        | Python code editing                                             |
+| Blockly              | Visual block programming                                        |
+| Pyodide              | Browser-based Python execution                                  |
+| WebAssembly          | Python runtime support                                          |
+| Web Workers          | Background program execution                                    |
+| SVG                  | Simulation rendering and motor animation                        |
+| Web Audio API        | Procedurally generated sound effects                            |
+| Web Speech API       | Robot speech synthesis                                          |
 | Window Messaging API | Communication between the programming environment and simulator |
 
 ## System Requirements
