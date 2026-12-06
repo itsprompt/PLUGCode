@@ -134,8 +134,6 @@ while True:
         Serial("A Pressed")
     elif controller.pressed("B"):
         Serial("B Pressed")
-    else:
-        motor.stop()
 
     await controllerWait()
 ```
