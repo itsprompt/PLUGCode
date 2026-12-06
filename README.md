@@ -127,7 +127,6 @@ The PLUG Controller is an interactive virtual controller that allows students to
 
 ```python
 controller = Controller()
-motor = Motor(1)
 
 while True:
     if controller.pressed("A"):
