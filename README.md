@@ -128,11 +128,21 @@ The PLUG Controller is an interactive virtual controller that allows students to
 ```python
 controller = Controller()
 
+previous_a = False
+previous_b = False
+
 while True:
-    if controller.pressed("A"):
+    a = controller.pressed("A")
+    b = controller.pressed("B")
+
+    if a and not previous_a:
         Serial("A Pressed")
-    elif controller.pressed("B"):
+
+    if b and not previous_b:
         Serial("B Pressed")
+
+    previous_a = a
+    previous_b = b
 
     await controllerWait()
 ```
