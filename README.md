@@ -130,10 +130,10 @@ controller = Controller()
 motor = Motor(1)
 
 while True:
-    if controller.pressed("UP"):
-        motor.spin(100)
-    elif controller.pressed("DOWN"):
-        motor.spin(-100)
+    if controller.pressed("A"):
+        Serial("A Pressed")
+    elif controller.pressed("B"):
+        Serial("B Pressed")
     else:
         motor.stop()
 
