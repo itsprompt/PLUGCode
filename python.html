@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLUGcode Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <link rel="stylesheet" href="controller.css" />
+    <link rel="manifest" href="manifest.json" />
+
+    <meta name="theme-color" content="#161c28" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  </head>
+  <body>
+    <header>
+      <strong>PLUGcode</strong>
+
+      <div class="controls">
+        <button id="connect">Connect</button>
+        <button id="run">Run</button>
+        <button id="stop">Stop</button>
+        <button id="openController">Controller</button>
+      </div>
+    </header>
+    <nav class="menubar">
+      <div class="menu">
+        <button class="menu-trigger" id="fileMenuButton" aria-expanded="false">
+          File
+        </button>
+
+        <div class="menu-dropdown" id="fileMenu" hidden>
+          <a href="python.html">New Python</a>
+          <a href="blocks.html">New Blocks</a>
+          <hr />
+          <a href="#" id="openProject">Open Project...</a>
+          <a href="#" id="saveProject">Save Project</a>
+
+          <input type="file" id="projectFileInput" hidden />
+        </div>
+      </div>
+    </nav>
+
+    <div class="tab">main.py</div>
+
+    <div class="workspace">
+      <div id="editor"></div>
+
+      <iframe id="simuFrame" src="simu.html" title="PLUGcode Simu"> </iframe>
+    </div>
+
+    <section class="console">
+      <div class="console-title">OUTPUT</div>
+      <pre id="output"></pre>
+    </section>
+
+    <footer>
+      <span id="status">Disconnected</span>
+      <span>PLUG83242 | UTF-8</span>
+    </footer>
+    <!-- PLUGCODE EXPLAINER -->
+
+    <dialog
+      id="explainerDialog"
+      aria-labelledby="explainerTitle"
+      aria-describedby="explainerExplanation"
+    >
+      <div class="explainer-header">
+        <div class="explainer-brand">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path
+              d="M12 2a7 7 0 0 0-4 12.7
+                 c1 .7 1 1.3 1 3.3h6
+                 c0-2 0-2.6 1-3.3A7 7 0 0 0 12 2Z"
+            />
+          </svg>
+
+          <h2 id="explainerTitle">Let's figure it out together!</h2>
+        </div>
+
+        <button id="closeExplainer" aria-label="Close Explainer" title="Close">
+          &times;
+        </button>
+      </div>
+
+      <div class="explainer-body">
+        <div class="explainer-error">
+          <strong id="explainerType">Error</strong>
+
+          <pre id="explainerMessage"></pre>
+
+          <span id="explainerLocation" hidden></span>
+        </div>
+
+        <h3>What does this mean?</h3>
+
+        <p id="explainerExplanation"></p>
+      </div>
+
+      <div class="explainer-footer">
+        <button id="dismissExplainer">Back to my program</button>
+      </div>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+
+    <script src="plug.js"></script>
+    <script src="audio.js"></script>
+    <script src="explainer.js"></script>
+    <script src="script.js"></script>
+    <script src="responsive.js"></script>
+    <script src="controller.js"></script>
+  </body>
+</html>

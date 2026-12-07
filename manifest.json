@@ -3,7 +3,7 @@
   "name": "PLUGcode",
   "short_name": "PLUGcode",
   "description": "Robotics coding for kids without physical hardware.",
-  "start_url": "./index.html",
+  "start_url": "./python.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://itsprompt.github.io/PLUGcode/sitemap.xml
