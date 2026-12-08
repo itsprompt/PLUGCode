@@ -1,6 +1,6 @@
 :root {
-  --background: #171d2b;
-  --surface: #202838;
+  --background: #1d222c;
+  --surface: #252c38;
   --border: #303a4c;
   --button: #28364a;
   --button-hover: #34445b;
@@ -152,5 +152,27 @@ footer {
   button {
     height: 28px;
     padding: 0 10px;
+  }
+}
+
+/* PLUGCode interface refinements */
+
+:root {
+  --radius: 14px;
+}
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+button {
+  border-radius: 9px;
+  font-weight: 600;
+}
+#world {
+  box-shadow: 0 2px 12px #00000020;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
   }
 }

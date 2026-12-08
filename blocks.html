@@ -4,17 +4,19 @@
     <meta charset="UTF-8" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PLUGCode Blocks</title>
+
     <link rel="icon" type="image/png" href="favicon.png" />
-    <title>PLUGcode Blocks</title>
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="blocks.css" />
     <link rel="stylesheet" href="responsive.css" />
     <link rel="stylesheet" href="controller.css" />
+
     <link rel="manifest" href="manifest.json" />
 
     <meta name="theme-color" content="#161c28" />
-
     <meta name="apple-mobile-web-app-capable" content="yes" />
 
     <meta
@@ -25,11 +27,11 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
   </head>
 
-  <body>
+  <body class="blocks-page">
     <!-- HEADER -->
 
     <header>
-      <strong>PLUGcode</strong>
+      <strong>PLUGCode</strong>
 
       <div class="controls">
         <button id="connect">Connect</button>
@@ -56,7 +58,9 @@
         <div class="menu-dropdown" id="fileMenu" hidden>
           <a href="python.html">New Python</a>
           <a href="blocks.html">New Blocks</a>
+
           <hr />
+
           <a href="#" id="openProject">Open Project...</a>
           <a href="#" id="saveProject">Save Project</a>
 
@@ -71,13 +75,13 @@
 
     <!-- BLOCKLY WORKSPACE -->
 
-    <div class="workspace">
+    <div class="workspace blocks-workspace">
       <div id="blocklyEditor"></div>
 
-      <iframe id="simuFrame" src="simu.html" title="PLUGcode Simu"> </iframe>
+      <iframe id="simuFrame" src="simu.html" title="PLUGCode Simu"> </iframe>
     </div>
 
-    <!-- FLOATING OUTPUT WINDOW -->
+    <!-- FLOATING OUTPUT -->
 
     <section
       class="console output-popout"
@@ -102,7 +106,8 @@
       <span id="status">Disconnected</span>
       <span>PLUG83242 | Blocks</span>
     </footer>
-    <!-- PLUGCODE EXPLAINER -->
+
+    <!-- EXPLAINER -->
 
     <dialog
       id="explainerDialog"
@@ -124,10 +129,11 @@
           >
             <path d="M9 18h6" />
             <path d="M10 22h4" />
+
             <path
               d="M12 2a7 7 0 0 0-4 12.7
-                 c1 .7 1 1.3 1 3.3h6
-                 c0-2 0-2.6 1-3.3A7 7 0 0 0 12 2Z"
+                             c1 .7 1 1.3 1 3.3h6
+                             c0-2 0-2.6 1-3.3A7 7 0 0 0 12 2Z"
             />
           </svg>
 
@@ -157,25 +163,18 @@
         <button id="dismissExplainer">OK</button>
       </div>
     </dialog>
+
     <!-- BLOCKLY CORE -->
 
     <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/blockly_compressed.js"></script>
 
-    <!-- STANDARD BLOCK DEFINITIONS -->
-
     <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/blocks_compressed.js"></script>
-
-    <!-- PYTHON CODE GENERATOR -->
 
     <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/python_compressed.js"></script>
 
-    <!-- BLOCKLY LANGUAGE -->
-
     <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/msg/en.js"></script>
 
-    <!-- PLUG COMMAND DEFINITIONS -->
-
-    <!-- BLOCK EDITOR CONTROLLER -->
+    <!-- PLUGCODE RUNTIME -->
 
     <script src="plug.js"></script>
     <script src="audio.js"></script>
@@ -184,5 +183,27 @@
     <script src="script.js"></script>
     <script src="responsive.js"></script>
     <script src="controller.js"></script>
+
+    <!-- BLOCKLY AUTOMATIC RESIZING -->
+
+    <script>
+      (() => {
+        const container = document.getElementById("blocklyEditor");
+
+        const observer = new ResizeObserver(() => {
+          const workspace = Blockly.getMainWorkspace();
+
+          if (
+            workspace &&
+            container.clientWidth > 0 &&
+            container.clientHeight > 0
+          ) {
+            Blockly.svgResize(workspace);
+          }
+        });
+
+        observer.observe(container);
+      })();
+    </script>
   </body>
 </html>

@@ -51,8 +51,8 @@
 ================================================== */
 
 :root {
-  --blocks-background: #101522;
-  --blocks-surface: #181e2d;
+  --blocks-background: #171a21;
+  --blocks-surface: #202631;
   --blocks-surface-hover: #263147;
   --blocks-border: #303b50;
   --blocks-text: #e2e8f0;
@@ -83,7 +83,7 @@ body {
 
 header {
   flex-shrink: 0;
-  background: #171d2a;
+  background: #1d222c;
   border-bottom: 1px solid var(--blocks-border);
 }
 
@@ -174,7 +174,7 @@ header strong {
   height: 32px;
   padding: 0 8px;
 
-  background: #1c2434;
+  background: #252c38;
   border-bottom: 1px solid var(--blocks-border);
 
   position: relative;
@@ -209,7 +209,7 @@ header strong {
   min-width: 210px;
   padding: 5px;
 
-  background: #202a3d;
+  background: #252c38;
   border: 1px solid #3b4962;
   border-radius: 7px;
 
@@ -247,7 +247,7 @@ header strong {
 
   padding: 11px 18px;
 
-  background: #20293b;
+  background: #252c38;
   border-bottom: 1px solid #334155;
   border-left: 3px solid #60a5fa;
 
@@ -355,7 +355,7 @@ header strong {
 ================================================== */
 
 .blocklyFlyoutBackground {
-  fill: #1d2537 !important;
+  fill: #252c38 !important;
   fill-opacity: 0.98 !important;
 }
 
@@ -457,7 +457,7 @@ header strong {
 }
 
 .blocklyMenu {
-  background: #202a3d !important;
+  background: #252c38 !important;
 
   border: 1px solid #3b4962 !important;
   border-radius: 8px !important;
@@ -526,7 +526,7 @@ header strong {
   max-width: 95vw;
   max-height: 85vh;
 
-  background: #0d1320;
+  background: #151920;
 
   border: 1px solid #475569;
   border-radius: 10px;
@@ -628,7 +628,7 @@ header strong {
 
   overflow: auto;
 
-  background: #0d1320;
+  background: #151920;
   color: #cbd5e1;
 
   font-family: "Cascadia Code", Consolas, monospace;
@@ -838,16 +838,16 @@ footer {
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --blocks-background: #f5f7fc;
+  --blocks-background: #f6f8fb;
   --blocks-surface: #ffffff;
   --blocks-surface-hover: #e9eef8;
-  --blocks-border: #d6deec;
+  --blocks-border: #dce2eb;
   --blocks-text: #334155;
   --blocks-muted: #64748b;
   --blocks-accent: #526da3;
 
   --surface-raised: #ffffff;
-  --border: #d6deec;
+  --border: #dce2eb;
   --text-secondary: #64748b;
 }
 
@@ -891,7 +891,7 @@ footer {
 
 [data-theme="light"] .menu-dropdown {
   background: #ffffff;
-  border-color: #d6deec;
+  border-color: #dce2eb;
   box-shadow: 0 8px 24px #33415520;
 }
 
@@ -905,7 +905,7 @@ footer {
 [data-theme="light"] .tab {
   background: #e9eef8;
   color: #334155;
-  border-bottom-color: #d6deec;
+  border-bottom-color: #dce2eb;
   border-left-color: #7295e5;
 }
 
@@ -933,7 +933,7 @@ footer {
 }
 
 [data-theme="light"] .blocklyTreeSeparator {
-  border-bottom-color: #d6deec !important;
+  border-bottom-color: #dce2eb !important;
 }
 
 /* Blockly flyout */
@@ -970,7 +970,7 @@ footer {
 
 [data-theme="light"] .blocklyMenu {
   background: #ffffff !important;
-  border-color: #d6deec !important;
+  border-color: #dce2eb !important;
   box-shadow: 0 8px 24px #33415520 !important;
 }
 
@@ -987,7 +987,7 @@ footer {
 [data-theme="light"] .blocklyTooltipDiv {
   background: #ffffff !important;
   color: #334155 !important;
-  border-color: #d6deec !important;
+  border-color: #dce2eb !important;
 }
 
 /* Output window */
@@ -1000,7 +1000,7 @@ footer {
 
 [data-theme="light"] #outputTitle {
   background: #e9eef8;
-  border-color: #d6deec;
+  border-color: #dce2eb;
 }
 
 [data-theme="light"] #outputLabel {
@@ -1050,7 +1050,7 @@ footer {
 }
 
 [data-theme="light"] .terminal-divider {
-  background: #d6deec;
+  background: #dce2eb;
 }
 
 /* Status bar */
@@ -1081,7 +1081,7 @@ footer {
 
 [data-theme="light"] .mobile-nav {
   background: #ffffff;
-  border-color: #d6deec;
+  border-color: #dce2eb;
 }
 
 [data-theme="light"] .mobile-nav button[aria-pressed="true"] span {
@@ -1099,13 +1099,13 @@ footer {
 [data-theme="light"] #explainerDialog {
   background: #ffffff;
   color: #334155;
-  border-color: #d6deec;
+  border-color: #dce2eb;
 }
 
 [data-theme="light"] .explainer-header,
 [data-theme="light"] .explainer-footer {
-  background: #f5f7fc;
-  border-color: #d6deec;
+  background: #f6f8fb;
+  border-color: #dce2eb;
 }
 
 [data-theme="light"] .explainer-error {
@@ -1127,4 +1127,49 @@ footer {
 .blocklyDropDownDiv .blocklyMenuItem,
 .blocklyDropDownDiv .blocklyMenuItemContent {
   color: #000000 !important;
+}
+
+/* PLUGCode interface refinements */
+
+.controls button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+.menu-trigger,
+.menu-dropdown a {
+  border-radius: 8px;
+}
+.menu-dropdown {
+  border-radius: 14px;
+  padding: 7px;
+}
+.blocklyTreeRow {
+  border-radius: 10px;
+}
+.blocklyTreeLabel {
+  font-weight: 600 !important;
+}
+.blocklyMenu {
+  border-radius: 12px !important;
+}
+.blocklyMenuItem {
+  border-radius: 7px !important;
+}
+.blocklyTooltipDiv {
+  border-radius: 10px !important;
+}
+#outputWindow {
+  border-radius: 16px;
+}
+#outputLabel {
+  letter-spacing: 0.35px;
+}
+#explainerDialog {
+  border-radius: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
 }

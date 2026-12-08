@@ -193,3 +193,25 @@
   box-shadow: 0 2px 0 #242629;
   cursor: pointer;
 }
+
+/* PLUGCode interface refinements */
+
+#controllerDialog .controller-button {
+  font-family: "Segoe UI", sans-serif;
+  border-radius: 22%;
+}
+#controllerDialog .controller-button:focus-visible,
+#controllerDialog #closeController:focus-visible {
+  outline: 2px solid #6685b5;
+  outline-offset: 3px;
+}
+.controller-brand,
+.controller-subtitle {
+  font-family: "Segoe UI", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}

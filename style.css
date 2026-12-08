@@ -1,16 +1,17 @@
-/* =========================================
-   PLUGcode Design System
-========================================= */
+/* PLUGCode Prism Stylesheet */
 
+/* Font Imports */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+/* End Font Imports */
 :root {
   color-scheme: dark;
 
-  --bg: #121722;
-  --surface: #171d2b;
-  --surface-raised: #202838;
-  --surface-hover: #293548;
+  --bg: #171a21;
+  --surface: #1d222c;
+  --surface-raised: #252c38;
+  --surface-hover: #303b4c;
 
-  --border: #2b3547;
+  --border: #343d4b;
   --border-hover: #40516a;
 
   --accent: #6685b5;
@@ -413,7 +414,7 @@ button:disabled {
   margin: 0;
   padding: 12px 16px;
 
-  background: #10151f;
+  background: #151920;
   color: #cbd5e1;
 
   font-family: var(--font-code);
@@ -561,7 +562,7 @@ button:disabled {
   max-width: 95vw;
   max-height: 85vh;
 
-  background: #10151f;
+  background: #151920;
 
   border: 1px solid #40516a;
   border-radius: var(--radius-lg);
@@ -908,5 +909,253 @@ footer {
   #dismissExplainer {
     min-height: 44px;
     min-width: 100px;
+  }
+}
+
+/* PLUGCode interface refinements */
+
+:root {
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-ui: "Segoe UI", Arial, sans-serif;
+}
+header {
+  background: var(--surface);
+}
+.controls button {
+  font-weight: 600;
+  border-radius: 10px;
+}
+.menu-trigger,
+.menu-dropdown a {
+  border-radius: 8px;
+}
+.menu-dropdown {
+  padding: 7px;
+  box-shadow: 0 12px 36px #00000035;
+}
+.tab {
+  font-weight: 600;
+}
+.console-title {
+  letter-spacing: 0.15px;
+}
+.output-popout {
+  border-radius: 16px;
+}
+#explainerDialog {
+  border-radius: 22px;
+}
+.explainer-error {
+  border-radius: 12px;
+}
+#dismissExplainer {
+  background: #405f8e;
+  border-color: #405f8e;
+}
+#dismissExplainer:hover {
+  background: #4d6e9e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}
+/*  */
+/*  */
+
+/* =========================================
+   Prism — Side Output Layout
+========================================= */
+/* =========================================
+   PLUGCode Prism — Python Output Layout
+========================================= */
+
+#hideConsole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  color: var(--text-muted);
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+#hideConsole:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* =========================================
+   Desktop Layout
+========================================= */
+
+@media (min-width: 901px) and (pointer: fine) {
+  /* PYTHON ONLY */
+
+  .python-workspace {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 1fr);
+
+    grid-template-rows:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "editor simu"
+      "editor output";
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .python-workspace > #editor {
+    grid-area: editor;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .python-workspace > #simuFrame {
+    grid-area: simu;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    border-left: 1px solid var(--border);
+  }
+
+  .python-workspace > .console {
+    grid-area: output;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+
+  .python-workspace .console-title {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+
+  .python-workspace #output {
+    padding: 14px 16px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .python-workspace .terminal-line {
+    grid-template-columns:
+      64px
+      54px
+      minmax(0, 1fr);
+
+    column-gap: 8px;
+  }
+
+  .python-workspace .terminal-source {
+    display: none;
+  }
+
+  /* PYTHON OUTPUT CLOSED */
+
+  .python-workspace.console-hidden {
+    grid-template-rows: minmax(0, 1fr);
+
+    grid-template-areas: "editor simu";
+  }
+
+  .python-workspace.console-hidden > .console {
+    display: none;
+  }
+
+  #toggleConsole[aria-expanded="true"] {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+  }
+
+  /* BLOCKLY ONLY */
+
+  .blocks-page .blocks-workspace {
+    display: flex;
+
+    flex-direction: row;
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .blocks-page .blocks-workspace > #blocklyEditor {
+    position: relative;
+
+    flex: 1 1 0;
+
+    width: 0;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .blocks-page .blocks-workspace > #simuFrame {
+    display: block;
+
+    flex: 0 0 40%;
+
+    width: 40%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    border-left: 1px solid var(--border);
+  }
+}
+
+/* =========================================
+   Touch Devices
+========================================= */
+
+@media (max-width: 900px), (pointer: coarse) {
+  #hideConsole,
+  #toggleConsole {
+    display: none;
   }
 }

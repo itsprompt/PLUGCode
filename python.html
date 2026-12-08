@@ -30,6 +30,7 @@
         <button id="run">Run</button>
         <button id="stop">Stop</button>
         <button id="openController">Controller</button>
+        <button id="toggleConsole" aria-expanded="true">Output</button>
       </div>
     </header>
     <nav class="menubar">
@@ -52,16 +53,24 @@
 
     <div class="tab">main.py</div>
 
-    <div class="workspace">
+    <div class="workspace python-workspace">
       <div id="editor"></div>
 
       <iframe id="simuFrame" src="simu.html" title="PLUGcode Simu"> </iframe>
+      <section class="console">
+        <div class="console-title">
+          <span>OUTPUT</span>
+          <button
+            id="hideConsole"
+            title="Close Output"
+            aria-label="Close Output"
+          >
+            &times;
+          </button>
+        </div>
+        <pre id="output"></pre>
+      </section>
     </div>
-
-    <section class="console">
-      <div class="console-title">OUTPUT</div>
-      <pre id="output"></pre>
-    </section>
 
     <footer>
       <span id="status">Disconnected</span>

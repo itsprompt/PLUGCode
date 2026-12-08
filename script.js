@@ -1065,7 +1065,8 @@ plug.scriptDetails(
 
       automaticLayout: true,
       fontSize: 14,
-      fontFamily: "Cascadia Code, Consolas, monospace",
+      fontFamily: "JetBrains Mono,Cascadia Code, Consolas, monospace",
+      lineHeight: 36,
 
       cursorSmoothCaretAnimation: "on",
       scrollBeyondLastLine: false,
@@ -1655,3 +1656,47 @@ if (!isBlocksMode) {
     }
   });
 }
+/* =========================================
+   PLUGCode — Collapsible Python Output
+========================================= */
+
+(() => {
+  function initializeConsole() {
+    const workspace = document.querySelector(".python-workspace");
+
+    const hideButton = document.getElementById("hideConsole");
+
+    const toggleButton = document.getElementById("toggleConsole");
+
+    // Do not execute on Blockly.
+    if (!workspace || !hideButton || !toggleButton) {
+      return;
+    }
+
+    function setConsoleVisible(visible) {
+      workspace.classList.toggle("console-hidden", !visible);
+
+      toggleButton.setAttribute("aria-expanded", String(visible));
+    }
+
+    hideButton.addEventListener("click", () => {
+      setConsoleVisible(false);
+    });
+
+    toggleButton.addEventListener("click", () => {
+      const hidden = workspace.classList.contains("console-hidden");
+
+      setConsoleVisible(hidden);
+    });
+
+    setConsoleVisible(true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeConsole, {
+      once: true,
+    });
+  } else {
+    initializeConsole();
+  }
+})();

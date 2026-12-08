@@ -19,7 +19,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: "Segoe UI", sans-serif;
   background: var(--background);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -375,5 +375,39 @@ footer p {
 
   .preview {
     margin-bottom: 40px;
+  }
+}
+
+/* PLUGCode interface refinements */
+
+body {
+  font-family:  "Segoe UI", sans-serif;
+}
+.button {
+  border-radius: 12px;
+}
+.primary {
+  box-shadow: 0 4px 12px #4268c725;
+}
+.editor-window {
+  border-radius: 22px;
+}
+.feature {
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px #18223008;
+}
+.feature:hover {
+  box-shadow: 0 8px 24px #1822300d;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
   }
 }

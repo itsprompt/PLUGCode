@@ -256,6 +256,12 @@
       <path d="M14 2H5v20h14V7z"/>
       <path d="M14 2v5h5M8 12h8M8 16h8"/>
     `,
+    Controller: `
+    <rect x="2" y="6" width="20" height="12" rx="5"/>
+    <path d="M7 9v6M4 12h6"/>
+    <circle cx="16" cy="10" r="0.8"/>
+    <circle cx="19" cy="13" r="0.8"/>
+`,
   };
   const categoryColors = {
     Events: "#F5D78E",
@@ -269,6 +275,7 @@
     Variables: "#F4C3A9",
     Functions: "#F1B3BD",
     Metadata: "#CBD5E1",
+    Controller: "#93C5FD",
   };
 
   function applyToolboxIcons() {
@@ -279,30 +286,49 @@
 
       const name = label.textContent.trim();
 
-      if (!icons[name]) return;
-      if (row.querySelector(".mobile-category-icon")) return;
+      // Match category names regardless of capitalization.
+      const key = Object.keys(icons).find(
+        (key) => key.toLowerCase() === name.toLowerCase(),
+      );
 
-      const icon = document.createElement("span");
-
-      icon.className = "mobile-category-icon";
-      icon.style.color = categoryColors[name];
-
-      icon.innerHTML = `
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            ${icons[name]}
-          </svg>
+      const path = key
+        ? icons[key]
+        : `
+            <rect x="3" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="2"/>
         `;
 
-      row.appendChild(icon);
+      let icon = row.querySelector(".mobile-category-icon");
+
+      if (!icon) {
+        icon = document.createElement("span");
+        icon.className = "mobile-category-icon";
+        row.appendChild(icon);
+      }
+
+      if (icon.dataset.category !== name) {
+        icon.dataset.category = name;
+
+        icon.style.color = categoryColors[key] || "#94A3B8";
+
+        icon.innerHTML = `
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    ${path}
+                </svg>
+            `;
+      }
+
+      row.classList.add("has-mobile-icon");
       row.setAttribute("aria-label", name);
       row.title = name;
     });
   }
-
   const container = document.getElementById("blocklyEditor");
 
   if (!container) return;
