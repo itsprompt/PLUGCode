@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PLUGCode Creative</title>
+
+    <link rel="stylesheet" href="creative.css" />
+    <link rel="icon" href="../favicon-no-robotics.png" type="image/png" />
+
+    <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/blockly_compressed.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/blocks_compressed.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/msg/en.js"></script>
+  </head>
+
+  <body>
+    <header class="toolbar">
+      <div class="brand">
+        <a href="../">PLUGCode</a>
+        <span class="brand-divider"></span>
+        <span>Creative</span>
+        <span class="beta">BETA</span>
+      </div>
+
+      <div class="project-controls">
+        <input
+          id="projectName"
+          type="text"
+          value="Untitled Project"
+          maxlength="80"
+          aria-label="Project name"
+        />
+
+        <button id="newProject">New</button>
+        <button id="openProject">Open</button>
+        <button id="saveProject">Save</button>
+
+        <input id="projectFile" type="file" accept=".plugcreative" hidden />
+      </div>
+
+      <div class="run-controls">
+        <button id="runProject" class="run-button">Run</button>
+
+        <button id="stopProject" class="stop-button">Stop</button>
+
+        <a class="button" href="play/"> Player </a>
+      </div>
+    </header>
+
+    <main class="editor-layout">
+      <section class="workspace-panel">
+        <div class="panel-header">
+          <span>Blocks</span>
+          <span id="editingSprite">Sprite 1</span>
+        </div>
+
+        <div id="blocklyDiv"></div>
+      </section>
+
+      <aside class="right-panel">
+        <section class="stage-panel">
+          <div class="panel-header">
+            <span>Stage</span>
+            <button id="fullscreenStage">Fullscreen</button>
+          </div>
+
+          <div class="stage-container" id="stageContainer">
+            <canvas id="stage" width="480" height="360" tabindex="0"></canvas>
+          </div>
+        </section>
+
+        <section class="properties-panel">
+          <div class="panel-header">
+            <span>Sprite Properties</span>
+          </div>
+
+          <div class="properties">
+            <label class="wide">
+              Name
+              <input id="spriteName" type="text" maxlength="60" />
+            </label>
+
+            <label>
+              X
+              <input id="spriteX" type="number" />
+            </label>
+
+            <label>
+              Y
+              <input id="spriteY" type="number" />
+            </label>
+
+            <label>
+              Direction
+              <input id="spriteDirection" type="number" />
+            </label>
+
+            <label>
+              Size (%)
+              <input id="spriteSize" type="number" min="1" max="500" />
+            </label>
+
+            <label>
+              Color
+              <input id="spriteColor" type="color" />
+            </label>
+
+            <label>
+              Shape
+              <select id="spriteShape">
+                <option value="flower">Flower</option>
+                <option value="circle">Circle</option>
+                <option value="square">Square</option>
+                <option value="triangle">Triangle</option>
+              </select>
+            </label>
+
+            <label class="checkbox-label wide">
+              <input id="spriteVisible" type="checkbox" />
+              Visible
+            </label>
+          </div>
+        </section>
+
+        <section class="sprites-panel">
+          <div class="panel-header">
+            <span>Sprites</span>
+
+            <div class="panel-actions">
+              <button id="addSprite">Add</button>
+              <button id="deleteSprite">Delete</button>
+            </div>
+          </div>
+
+          <div id="spriteList"></div>
+        </section>
+
+        <section class="background-panel">
+          <div class="panel-header">
+            <span>Background</span>
+          </div>
+
+          <div class="background-controls">
+            <label for="backgroundColor">Stage color</label>
+            <input id="backgroundColor" type="color" value="#ffffff" />
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span>PLUGCode Creative BETA</span>
+      <span id="statusMessage">Ready</span>
+    </footer>
+
+    <script src="blocks.js"></script>
+    <script src="sprites.js"></script>
+    <script src="project.js"></script>
+    <script src="runtime.js"></script>
+    <script src="creative.js"></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PLUGCode Creative Player</title>
+    <link rel="icon" href="/favicon-no-robotics.png" type="image/png" />
+    <meta
+      name="description"
+      content="Open and play PLUGCode Creative projects directly in your browser."
+    />
+
+    <link rel="stylesheet" href="player.css" />
+  </head>
+
+  <body>
+    <main>
+      <section id="welcome" class="welcome">
+        <span class="eyebrow">PLUGCODE CREATIVE</span>
+
+        <h1>Ready to play?</h1>
+
+        <p>
+          Open a Creative project shared by a friend and play it directly in
+          your browser.
+        </p>
+
+        <div id="dropZone" class="drop-zone">
+          <svg
+            width="52"
+            height="52"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 16V4" />
+            <path d="m7 9 5-5 5 5" />
+            <path d="M4 16v4h16v-4" />
+          </svg>
+
+          <h2>Open a Creative project</h2>
+
+          <p>Drag and drop a .plugcreative file here.</p>
+
+          <span class="or">or</span>
+
+          <button id="chooseFile" class="primary">Choose File</button>
+
+          <input id="projectFile" type="file" accept=".plugcreative" hidden />
+        </div>
+
+        <p id="loadError" class="error" role="alert"></p>
+
+        <p class="privacy-note">
+          Your project stays on your device. No account or upload server
+          required.
+        </p>
+      </section>
+
+      <section id="player" class="player" hidden>
+        <div class="player-window">
+          <div class="player-toolbar">
+            <div class="player-header">
+              <div>
+                <h2 id="projectName">Untitled Project</h2>
+              </div>
+            </div>
+            <div class="play-controls">
+              <button id="runProject" class="primary">Play</button>
+
+              <button id="stopProject">Stop</button>
+
+              <button id="restartProject">Restart</button>
+            </div>
+
+            <button id="fullscreen">Fullscreen</button>
+          </div>
+
+          <div id="stageContainer" class="stage-container">
+            <canvas id="stage" width="480" height="360" tabindex="0"></canvas>
+          </div>
+
+          <div class="player-status">
+            <span id="gameWatermark"></span>
+          </div>
+          <div class="contain">
+            <a class="button editor-link" href="../"> Create a Project </a>
+          </div>
+        </div>
+
+        <p id="playerError" class="error" role="alert"></p>
+      </section>
+    </main>
+
+    <script src="../sprites.js"></script>
+    <script src="../project.js"></script>
+    <script src="../runtime.js"></script>
+    <script src="player.js"></script>
+  </body>
+</html>
