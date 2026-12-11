@@ -572,3 +572,103 @@ body[data-view="console"] #outputWindow {
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='5'/%3E%3Cpath d='M7 9v6M4 12h6'/%3E%3Ccircle cx='16' cy='10' r='0.8'/%3E%3Ccircle cx='19' cy='13' r='0.8'/%3E%3C/svg%3E");
   }
 }
+/* =========================================
+   PLUGCode Prism — Responsive
+========================================= */
+
+@media (max-width: 900px), (max-width: 1366px) and (pointer: coarse) {
+  /* Toolbar */
+
+  .controls {
+    gap: 6px;
+  }
+
+  .controls #connect,
+  .controls #run,
+  .controls #stop,
+  .controls #openController {
+    border-radius: 9px;
+  }
+
+  /* Bottom navigation */
+
+  .mobile-nav,
+  [data-theme="light"] .mobile-nav {
+    background: var(--prism-panel, var(--surface-raised));
+
+    border-color: var(--prism-line, var(--border));
+
+    padding-top: 7px;
+    padding-bottom: calc(7px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-nav button span {
+    width: 52px;
+    height: 40px;
+    border-radius: 9px;
+
+    color: var(--prism-muted, var(--text-secondary));
+  }
+
+  .mobile-nav button[aria-pressed="true"] span,
+  [data-theme="light"] .mobile-nav button[aria-pressed="true"] span {
+    background: var(--prism-selected, #405779);
+
+    color: var(--prism-ink, #ffffff);
+  }
+
+  .mobile-nav button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* Blockly toolbox */
+
+  .blocklyTreeRow {
+    border-radius: 9px !important;
+  }
+
+  .blockly-toolbox-toggle,
+  [data-theme="light"] .blockly-toolbox-toggle {
+    background: var(--prism-panel, #263449);
+
+    color: var(--prism-ink, #e8edf5);
+
+    border-color: var(--prism-line, #40516a);
+
+    border-radius: 10px;
+  }
+
+  .blockly-toolbox-toggle[aria-expanded="true"] {
+    background: var(--prism-selected, #405779);
+  }
+
+  /* Output */
+
+  body[data-view="console"] #outputWindow {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* File menu */
+
+  .menu-dropdown {
+    border-radius: 10px;
+  }
+
+  .menu-dropdown a {
+    min-height: 44px;
+  }
+
+  /* Status bar */
+
+  footer {
+    font-size: 11px;
+    border-color: var(--prism-line, var(--border));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}

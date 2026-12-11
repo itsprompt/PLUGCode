@@ -264,18 +264,18 @@
 `,
   };
   const categoryColors = {
-    Events: "#F5D78E",
-    Motors: "#AEC8F5",
-    LEDs: "#AFE0CB",
-    Serial: "#D8B9EF",
-    Control: "#F6C5A5",
-    Logic: "#A9DFE5",
-    Math: "#F2B9D4",
-    Text: "#C9BFF2",
-    Variables: "#F4C3A9",
-    Functions: "#F1B3BD",
-    Metadata: "#CBD5E1",
-    Controller: "#93C5FD",
+    Events: "#ffc227",
+    Motors: "#2776ff",
+    LEDs: "#008149",
+    Serial: "#b759ff",
+    Control: "#ff964f",
+    Logic: "#55eeff",
+    Math: "#ff62ab",
+    Text: "#7b5bff",
+    Variables: "#ff7a32",
+    Functions: "#ff6a83",
+    Metadata: "#234c7e",
+    Controller: "#3694ff",
   };
 
   function applyToolboxIcons() {

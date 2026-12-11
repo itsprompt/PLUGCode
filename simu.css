@@ -176,3 +176,116 @@ button {
     transition-duration: 0s !important;
   }
 }
+/* =========================================
+   PLUGCode Prism — Simulator
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --background: #20242c;
+  --surface: #303744;
+  --border: #383f4b;
+  --button: #303744;
+  --button-hover: #3b4658;
+  --text: #edf0f6;
+  --text-muted: #aab4c5;
+  --radius: 12px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #f5f6f9;
+  --border: #dce1e9;
+  --button: #edf0f6;
+  --button-hover: #e1e9ff;
+  --text: #202a3a;
+  --text-muted: #56647a;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  padding: 12px;
+  gap: 10px;
+}
+
+/* Toolbar */
+
+header {
+  background: transparent;
+  border: none;
+}
+
+header strong {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--text);
+}
+
+/* Reset button */
+
+button {
+  background: var(--button);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+button:hover {
+  background: var(--button-hover);
+  border-color: var(--border);
+}
+
+button:active {
+  background: var(--button-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid #6685b5;
+  outline-offset: 2px;
+}
+
+/* Simulation stage */
+
+#world {
+  border-radius: var(--radius);
+  box-shadow: none;
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+
+/* Compact layouts */
+
+@media (max-width: 400px) {
+  body {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  header strong {
+    font-size: 12px;
+  }
+
+  button {
+    border-radius: 7px;
+  }
+
+  #world {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}

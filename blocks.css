@@ -1173,3 +1173,235 @@ footer {
     transition-duration: 0s !important;
   }
 }
+/* =========================================
+   PLUGCode Prism — Blockly
+========================================= */
+
+:root {
+  --prism-panel: #20242c;
+  --prism-canvas: #181b22;
+  --prism-hover: #303744;
+  --prism-line: #383f4b;
+  --prism-ink: #edf0f6;
+  --prism-muted: #aab4c5;
+  --prism-blue: #8baaff;
+  --prism-selected: #34466b;
+  --prism-scrollbar: #505968;
+}
+
+[data-theme="light"] {
+  --prism-panel: #ffffff;
+  --prism-canvas: #f5f6f9;
+  --prism-hover: #edf0f6;
+  --prism-line: #dce1e9;
+  --prism-ink: #202a3a;
+  --prism-muted: #56647a;
+  --prism-blue: #345fc4;
+  --prism-selected: #e1e9ff;
+  --prism-scrollbar: #b5bfce;
+}
+
+/* Application chrome */
+
+header,
+[data-theme="light"] header,
+.menubar,
+[data-theme="light"] .menubar {
+  background: var(--prism-panel);
+  border-color: var(--prism-line);
+}
+
+header strong,
+[data-theme="light"] header strong {
+  color: var(--prism-ink);
+}
+
+.tab,
+[data-theme="light"] .tab {
+  background: var(--prism-canvas);
+  color: var(--prism-ink);
+  border-color: var(--prism-line);
+  border-left-color: var(--prism-blue);
+}
+
+/* Workspace */
+
+#blocklyEditor,
+.blocklySvg,
+[data-theme="light"] #blocklyEditor,
+[data-theme="light"] .blocklySvg {
+  background: var(--prism-canvas) !important;
+}
+
+.blocklyMainBackground {
+  stroke: none !important;
+}
+
+/* Toolbox */
+
+.blocklyToolboxDiv,
+[data-theme="light"] .blocklyToolboxDiv {
+  background: var(--prism-panel) !important;
+  border-right: 1px solid var(--prism-line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--prism-scrollbar) transparent;
+}
+
+.blocklyTreeRow {
+  border-radius: 9px;
+  transition:
+    background-color 130ms ease,
+    box-shadow 130ms ease;
+}
+
+.blocklyTreeLabel,
+[data-theme="light"] .blocklyTreeLabel {
+  color: var(--prism-ink) !important;
+  font-weight: 600 !important;
+}
+
+.blocklyTreeRow:not(.blocklyTreeSelected):hover,
+[data-theme="light"] .blocklyTreeRow:not(.blocklyTreeSelected):hover {
+  background: var(--prism-hover) !important;
+}
+
+.blocklyTreeSelected,
+[data-theme="light"] .blocklyTreeSelected {
+  background: var(--prism-selected) !important;
+  box-shadow: none;
+}
+
+.blocklyTreeSelected .blocklyTreeLabel,
+[data-theme="light"] .blocklyTreeSelected .blocklyTreeLabel {
+  color: var(--prism-ink) !important;
+}
+
+.blocklyTreeSeparator,
+[data-theme="light"] .blocklyTreeSeparator {
+  border-color: var(--prism-line) !important;
+}
+
+/* Desktop toolbox */
+
+@media (min-width: 901px) and (pointer: fine) {
+  .blocklyToolboxDiv {
+    padding-block: 10px;
+  }
+
+  .blocklyTreeRow {
+    margin: 5px 8px !important;
+  }
+}
+
+/* Flyout */
+
+.blocklyFlyoutBackground,
+[data-theme="light"] .blocklyFlyoutBackground {
+  fill: var(--prism-panel) !important;
+  fill-opacity: 1 !important;
+}
+
+.blocklyFlyout {
+  filter: drop-shadow(4px 0 8px #00000012);
+}
+
+/* Blocks */
+
+.blocklyText {
+  font-weight: 600 !important;
+}
+
+.blocklySelected > .blocklyPath {
+  stroke: var(--prism-blue) !important;
+  stroke-width: 2.5px !important;
+}
+
+.blocklyDragging {
+  filter: drop-shadow(0 5px 8px #00000030);
+}
+
+/* Scrollbars */
+
+.blocklyScrollbarHandle,
+[data-theme="light"] .blocklyScrollbarHandle {
+  fill: var(--prism-scrollbar) !important;
+  fill-opacity: 0.75 !important;
+}
+
+.blocklyScrollbarHandle:hover {
+  fill-opacity: 1 !important;
+}
+
+.blocklyScrollbarBackground {
+  fill: transparent !important;
+}
+
+.blocklyToolboxDiv::-webkit-scrollbar {
+  width: 5px;
+}
+
+.blocklyToolboxDiv::-webkit-scrollbar-thumb {
+  background: var(--prism-scrollbar);
+  border-radius: 10px;
+}
+
+.blocklyToolboxDiv::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Context menus */
+
+.blocklyWidgetDiv .blocklyMenu,
+[data-theme="light"] .blocklyWidgetDiv .blocklyMenu {
+  background: var(--prism-panel) !important;
+  border: 1px solid var(--prism-line) !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-shadow: 0 8px 24px #00000030 !important;
+}
+
+.blocklyMenuItem,
+[data-theme="light"] .blocklyMenuItem {
+  color: var(--prism-ink) !important;
+  border-radius: 7px !important;
+}
+
+.blocklyMenuItemHighlight,
+[data-theme="light"] .blocklyMenuItemHighlight {
+  background: var(--prism-selected) !important;
+}
+
+.blocklyMenuItemDisabled {
+  opacity: 0.4;
+}
+
+/* Preserve readable dropdown field text */
+
+.blocklyDropDownDiv .blocklyMenuItem,
+.blocklyDropDownDiv .blocklyMenuItemContent {
+  color: #000000 !important;
+}
+
+/* Tooltips */
+
+.blocklyTooltipDiv,
+[data-theme="light"] .blocklyTooltipDiv {
+  background: var(--prism-panel) !important;
+  color: var(--prism-ink) !important;
+  border: 1px solid var(--prism-line) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 5px 16px #00000020 !important;
+}
+
+/* Text inputs */
+
+.blocklyHtmlInput {
+  border-radius: 6px !important;
+  color: #202a3a !important;
+  background: #ffffff !important;
+}
+
+.blocklyEditableText > rect {
+  rx: 6px;
+  ry: 6px;
+}

@@ -1159,3 +1159,289 @@ header {
     display: none;
   }
 }
+/* =========================================
+   PLUGCode Prism — Visual Upgrade
+========================================= */
+
+:root {
+  --prism-panel: #20242c;
+  --prism-canvas: #181b22;
+  --prism-hover: #303744;
+  --prism-line: #383f4b;
+  --prism-ink: #edf0f6;
+  --prism-muted: #aab4c5;
+  --prism-blue: #8baaff;
+  --prism-selected: #34466b;
+
+  --bg: var(--prism-canvas);
+  --surface: var(--prism-panel);
+  --surface-raised: var(--prism-hover);
+  --border: var(--prism-line);
+  --text: var(--prism-ink);
+  --accent: var(--prism-blue);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --prism-panel: #ffffff;
+  --prism-canvas: #f5f6f9;
+  --prism-hover: #edf0f6;
+  --prism-line: #dce1e9;
+  --prism-ink: #202a3a;
+  --prism-muted: #56647a;
+  --prism-blue: #345fc4;
+  --prism-selected: #e1e9ff;
+}
+
+body {
+  background: var(--prism-canvas);
+  color: var(--prism-ink);
+}
+
+/* Header */
+
+header,
+[data-theme="light"] header {
+  background: var(--prism-panel);
+  border-color: var(--prism-line);
+}
+
+header strong,
+[data-theme="light"] header strong {
+  color: var(--prism-ink);
+  font-weight: 750;
+  letter-spacing: -0.65px;
+}
+
+/* Toolbar */
+
+.controls {
+  gap: 6px;
+}
+
+.controls button {
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.controls #connect,
+.controls #toggleOutput,
+.controls #toggleConsole,
+.controls #openController {
+  background-color: var(--prism-hover);
+  border-color: var(--prism-line);
+  color: var(--prism-ink);
+}
+
+.controls #connect:hover:not(:disabled),
+.controls #toggleOutput:hover:not(:disabled),
+.controls #toggleConsole:hover:not(:disabled),
+.controls #openController:hover:not(:disabled) {
+  background-color: var(--prism-selected);
+  border-color: var(--prism-blue);
+}
+
+.controls #run {
+  background-color: #16804b;
+  border-color: #16804b;
+  color: #ffffff;
+}
+
+.controls #run:hover:not(:disabled) {
+  background-color: #11683d;
+  border-color: #11683d;
+  box-shadow: none;
+}
+
+.controls #stop {
+  background-color: #c53d4d;
+  border-color: #c53d4d;
+  color: #ffffff;
+}
+
+.controls #stop:hover:not(:disabled) {
+  background-color: #aa3040;
+  border-color: #aa3040;
+  box-shadow: none;
+}
+
+.controls #toggleOutput.active,
+.controls #toggleConsole[aria-expanded="true"] {
+  background-color: var(--prism-selected);
+  border-color: var(--prism-blue);
+  color: var(--prism-ink);
+}
+
+/* File menu */
+
+.menubar,
+[data-theme="light"] .menubar {
+  background: var(--prism-panel);
+  border-color: var(--prism-line);
+}
+
+.menu-trigger,
+[data-theme="light"] .menu-trigger {
+  color: var(--prism-ink);
+  font-weight: 550;
+  border-radius: 6px;
+}
+
+.menu-trigger:hover:not(:disabled),
+.menu-trigger[aria-expanded="true"] {
+  background: var(--prism-hover);
+  color: var(--prism-ink);
+}
+
+.menu-dropdown,
+[data-theme="light"] .menu-dropdown {
+  background: var(--prism-panel);
+  border-color: var(--prism-line);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 24px #00000024;
+}
+
+.menu-dropdown a,
+[data-theme="light"] .menu-dropdown a {
+  color: var(--prism-ink);
+  border-radius: 7px;
+}
+
+.menu-dropdown a:hover,
+[data-theme="light"] .menu-dropdown a:hover {
+  background: var(--prism-selected);
+  color: var(--prism-ink);
+}
+
+/* File tab */
+
+.tab,
+[data-theme="light"] .tab {
+  background: var(--prism-canvas);
+  color: var(--prism-ink);
+  border-color: var(--prism-line);
+  border-left-color: var(--prism-blue);
+  font-weight: 650;
+}
+
+/* Workspace */
+
+.workspace {
+  background: var(--prism-canvas);
+}
+
+#simuFrame {
+  background: var(--prism-panel);
+  border-color: var(--prism-line);
+}
+
+.monaco-editor .scrollbar .slider {
+  border-radius: 5px;
+}
+
+/* Output */
+
+#outputWindow,
+.output-popout,
+[data-theme="light"] #outputWindow {
+  background: var(--prism-panel);
+  border-color: var(--prism-line);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px #00000030;
+}
+
+#outputTitle,
+.console-title,
+[data-theme="light"] #outputTitle,
+[data-theme="light"] .console-title {
+  background: var(--prism-panel);
+  color: var(--prism-ink);
+  border-color: var(--prism-line);
+}
+
+#outputLabel,
+[data-theme="light"] #outputLabel {
+  color: var(--prism-ink);
+  font-weight: 650;
+}
+
+#output,
+[data-theme="light"] #output {
+  background: var(--prism-canvas);
+  color: var(--prism-ink);
+  scrollbar-color: var(--prism-line) transparent;
+}
+
+.terminal-time,
+.terminal-source {
+  color: var(--prism-muted);
+}
+
+.terminal-message,
+.terminal-stdout {
+  color: var(--prism-ink);
+}
+
+.terminal-divider {
+  background: var(--prism-line);
+}
+
+/* Error Explainer */
+
+#explainerDialog,
+[data-theme="light"] #explainerDialog {
+  background: var(--prism-panel);
+  color: var(--prism-ink);
+  border-color: var(--prism-line);
+  border-radius: 16px;
+}
+
+.explainer-header,
+.explainer-footer,
+[data-theme="light"] .explainer-header,
+[data-theme="light"] .explainer-footer {
+  background: var(--prism-canvas);
+  border-color: var(--prism-line);
+}
+
+/* Status bar */
+
+footer,
+[data-theme="light"] footer {
+  background: var(--prism-panel);
+  color: var(--prism-muted);
+  border-color: var(--prism-line);
+}
+
+/* Keyboard focus */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--prism-blue);
+  outline-offset: 2px;
+}
+
+/* Desktop refinements */
+
+@media (min-width: 901px) and (pointer: fine) {
+  .tab,
+  [data-theme="light"] .tab {
+    min-height: 36px;
+    padding-block: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}
