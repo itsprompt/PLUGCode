@@ -753,6 +753,86 @@
   starterBlock.render();
   starterBlock.moveBy(60, 60);
 
+  const pendingBlocks = sessionStorage.getItem("plugcode.pending.blocks");
+  if (pendingBlocks !== null) {
+    try {
+      const pending = JSON.parse(pendingBlocks);
+      const starter = pending.starter || "";
+      workspace.clear();
+
+      const hat = workspace.newBlock("plug_when_started");
+      hat.initSvg();
+      hat.render();
+      hat.moveBy(60, 60);
+      let previous = hat;
+
+      function numberBlock(value) {
+        const block = workspace.newBlock("math_number");
+        block.setFieldValue(String(value), "NUM");
+        block.initSvg();
+        block.render();
+        return block;
+      }
+
+      function textBlock(value) {
+        const block = workspace.newBlock("text");
+        block.setFieldValue(value, "TEXT");
+        block.initSvg();
+        block.render();
+        return block;
+      }
+
+      function attachCodeBlock(type) {
+        const block = workspace.newBlock(type);
+        block.initSvg();
+        block.render();
+        previous.nextConnection?.connect(block.previousConnection);
+        previous = block;
+        return block;
+      }
+
+      starter.split("\n").forEach((line) => {
+        const trimmed = line.trim();
+        let serial = trimmed.match(/^Serial\(["'](.+)["']\)$/);
+        if (serial) {
+          const block = attachCodeBlock("plug_serial");
+          block.getInput("MESSAGE").connection.connect(textBlock(serial[1]).outputConnection);
+        } else if (/^Motor\(1\)\.stop/.test(trimmed) || /^Motor\(1\)\.stop/.test(trimmed)) {
+          const block = attachCodeBlock("plug_motor_stop");
+          block.setFieldValue("1", "PORT");
+        } else if (/^Motor\(2\)\.stop/.test(trimmed)) {
+          const block = attachCodeBlock("plug_motor_stop");
+          block.setFieldValue("2", "PORT");
+        } else {
+          let motor = trimmed.match(/^Motor\((\d)\)\.spin\((-?\d+(?:\.\d+)?)\)/);
+          if (motor) {
+            const block = attachCodeBlock("plug_motor_spin");
+            block.setFieldValue(motor[1], "PORT");
+            block.getInput("SPEED").connection.connect(numberBlock(motor[2]).outputConnection);
+          } else if (/LED\(2\)\.on/.test(trimmed)) {
+            const block = attachCodeBlock("plug_led_on");
+            block.setFieldValue("2", "PORT");
+          } else if (/LED\(2\)\.off/.test(trimmed)) {
+            const block = attachCodeBlock("plug_led_off");
+            block.setFieldValue("2", "PORT");
+          } else {
+            let wait = trimmed.match(/^wait\(([\d.]+)\)$/);
+            if (wait) {
+              const block = attachCodeBlock("plug_wait");
+              block.getInput("SECONDS").connection.connect(numberBlock(wait[1]).outputConnection);
+            }
+          }
+        }
+      });
+
+      Blockly.svgResize(workspace);
+    } catch (error) {
+      console.warn("[PLUGCode Learn] Could not import block starter.", error);
+    } finally {
+      sessionStorage.removeItem("plugcode.pending.blocks");
+    }
+  }
+
   // ==================================================
   // WORKSPACE RESIZING
   // ==================================================

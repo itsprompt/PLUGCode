@@ -1087,6 +1087,28 @@ plug.scriptDetails(
     editor.updateOptions({
       contextmenu: false,
     });
+    const pendingPython = sessionStorage.getItem("plugcode.pending.python");
+    if (pendingPython !== null) {
+      editor.setValue(
+        `from plug import *
+import plug
+
+plug.scriptDetails(
+    scriptTitle = "PLUGCode Learn",
+    scriptAuthor = "Student",
+    scriptVersion = "1.0.0",
+    scriptDescription = "Learning project",
+    scriptOrganization = "PLUGCode",
+    scriptLicense = "Private",
+    scriptCategory = "Robotics",
+    scriptFirmware = "1.0.0",
+)
+
+${pendingPython}
+`
+      );
+      sessionStorage.removeItem("plugcode.pending.python");
+    }
     editor.addCommand(monaco.KeyCode.F1, () => {});
 
     editor.onDidChangeModelContent(() => {
@@ -1152,6 +1174,63 @@ let activeCode = "";
 let activeModelVersion = null;
 let validationStarted = 0;
 let connectionStarted = 0;
+let challengeEvents = [];
+let challengeExecutionStarted = false;
+
+function challengeIdForExecution() {
+  return sessionStorage.getItem("plugcode.activeChallenge") || "";
+}
+
+function validateChallengeEvents(challengeId, succeeded) {
+  if (!challengeId) return;
+  const challenges = window.PLUGChallenges;
+  const challenge = Array.isArray(challenges)
+    ? challenges.find((item) => item.id === challengeId)
+    : null;
+  if (!challenge) return;
+
+  let passed = succeeded;
+  const criteria = challenge.criteria || {};
+  const serial = challengeEvents.filter((event) => event.event === "serial").map((event) => String(event.message));
+  const motors = challengeEvents.filter((event) => event.event === "motor");
+  const leds = challengeEvents.filter((event) => event.event === "led");
+
+  if (criteria.serialContains) passed = passed && serial.some((message) => message.includes(criteria.serialContains));
+  if (criteria.serialCount) passed = passed && serial.filter((message) => message === criteria.serialCount.text).length >= criteria.serialCount.count;
+  if (criteria.motorSequence) {
+    passed = passed && motors.some((event) => event.port === criteria.motorSequence[0] && event.speed === criteria.motorSequence[1])
+      && motors.some((event) => event.port === criteria.motorSequence[0] && event.speed === criteria.motorSequence[2]);
+  }
+  if (criteria.motorDirections) {
+    const values = motors.filter((event) => event.port === criteria.motorDirections.port).map((event) => event.speed);
+    passed = passed && values.some((value) => value > 0) && values.some((value) => value < 0);
+  }
+  if (criteria.ledOn) passed = passed && leds.some((event) => event.enabled === true);
+  if (Array.isArray(criteria.ledSequence)) {
+    const states = leds.map((event) => event.enabled);
+    passed = passed && JSON.stringify(states.slice(0, criteria.ledSequence.length)) === JSON.stringify(criteria.ledSequence);
+  }
+  if (criteria.ledEventCount) passed = passed && leds.length >= criteria.ledEventCount;
+  if (criteria.bothMotorsStopped) passed = passed && [1, 2].every((port) => motors.some((event) => event.port === port && event.speed !== 0) && motors.some((event) => event.port === port && event.speed === 0));
+  if (criteria.controllerButton) passed = passed && window.PLUGController?.getState()[criteria.controllerButton] === true;
+  if (criteria.controllerMotor) passed = passed && window.PLUGController?.getState()[criteria.controllerMotor.button] === true && motors.some((event) => event.port === criteria.controllerMotor.port);
+  if (criteria.remoteControl) passed = passed && window.PLUGController?.getState().UP === true && motors.some((event) => event.port === 1 && event.speed !== 0) && motors.some((event) => event.port === 2 && event.speed !== 0);
+  if (criteria.coordination) passed = passed && motors.some((event) => event.port === 1) && motors.some((event) => event.port === 2) && leds.some((event) => event.enabled) && leds.some((event) => event.enabled === false);
+  if (criteria.cleanupFunction) passed = passed && motors.filter((event) => event.speed === 0).length >= 2 && leds.some((event) => event.enabled === false);
+  if (criteria.controllerButtons) passed = passed && criteria.controllerButtons.every((button) => window.PLUGController?.getState()[button] === true);
+  if (criteria.problemSolver) passed = passed && window.PLUGController?.getState().A === true && leds.length >= 1 && serial.some((message) => message.includes("Problem solved"));
+  if (criteria.master) passed = passed && window.PLUGController?.getState().A === true && motors.some((event) => event.port === 1) && leds.some((event) => event.enabled) && serial.some((message) => message.includes("Robotics Master"));
+
+  window.PLUGProgress?.recordChallengeAttempt(challengeId, passed);
+  if (passed) window.PLUGProgress?.complete("challenges", challengeId);
+  const detail = {
+    challengeId,
+    success: passed,
+    message: passed ? "Challenge passed. Your robot behavior matched the validation criteria." : "Challenge not passed yet. Check the task requirements and run an updated program.",
+  };
+  localStorage.setItem("plugcode.challengeResult", JSON.stringify(detail));
+  window.dispatchEvent(new CustomEvent("plug:challenge-result", { detail }));
+}
 
 function finishExecution(message, state = "ready") {
   PLUG.running = false;
@@ -1297,6 +1376,7 @@ function handleWorkerMessage(event) {
         log(`Build terminated after ${elapsed} ms.`, "error", "BUILD");
 
         finishExecution("Validation failed", "error");
+        if (challengeExecutionStarted) validateChallengeEvents(challengeIdForExecution(), false);
 
         const firstError = result.errors[0];
 
@@ -1370,6 +1450,7 @@ function handleWorkerMessage(event) {
         log(`Execution time: ${elapsed} ms.`, "info", "PROCESS");
 
         finishExecution("Local runtime ready");
+        if (challengeExecutionStarted) validateChallengeEvents(challengeIdForExecution(), true);
       } else {
         terminalWrite(data.result.traceback, true);
 
@@ -1398,6 +1479,7 @@ function handleWorkerMessage(event) {
         }
 
         finishExecution("Execution failed", "error");
+        if (challengeExecutionStarted) validateChallengeEvents(challengeIdForExecution(), false);
 
         window.PLUGExplainer?.show({
           type: data.result.type,
@@ -1421,6 +1503,7 @@ function handleWorkerMessage(event) {
         setStatus("Initialization failed", "error");
       } else {
         finishExecution("Runtime error", "error");
+        if (challengeExecutionStarted) validateChallengeEvents(challengeIdForExecution(), false);
       }
 
       window.PLUGExplainer?.show({
@@ -1431,6 +1514,9 @@ function handleWorkerMessage(event) {
       break;
     }
     case "simu": {
+      if (challengeExecutionStarted && data.payload) {
+        challengeEvents.push(data.payload);
+      }
       sendToSimu(data.payload);
       break;
     }
@@ -1502,6 +1588,8 @@ runButton.addEventListener("click", () => {
 
   executionId++;
   PLUG.running = true;
+  challengeExecutionStarted = Boolean(challengeIdForExecution());
+  challengeEvents = [];
   playAudio("run");
 
   updateControls();
