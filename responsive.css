@@ -123,8 +123,8 @@
   }
 
   .mobile-nav button[aria-pressed="true"] span {
-    background: #405779;
-    color: #ffffff;
+    background: #eaf1ff;
+    color: #1d4ed8;
   }
 
   .mobile-nav svg {
@@ -364,10 +364,10 @@ body[data-view="console"] #outputWindow {
     height: 48px;
     padding: 0;
 
-    background: #263449;
-    border: 1px solid #40516a;
+    background: #ffffff;
+    border: 1px solid #dce3ed;
     border-radius: 14px;
-    color: #e8edf5;
+    color: #1e293b;
 
     touch-action: manipulation;
   }
@@ -383,7 +383,7 @@ body[data-view="console"] #outputWindow {
   }
 
   .blockly-toolbox-toggle[aria-expanded="true"] {
-    background: #405779;
+    background: #eaf1ff;
   }
 }
 @media (max-width: 900px), (max-width: 1366px) and (pointer: coarse) {
@@ -629,17 +629,17 @@ body[data-view="console"] #outputWindow {
 
   .blockly-toolbox-toggle,
   [data-theme="light"] .blockly-toolbox-toggle {
-    background: var(--prism-panel, #263449);
+    background: var(--prism-panel, #ffffff);
 
-    color: var(--prism-ink, #e8edf5);
+    color: var(--prism-ink, #1e293b);
 
-    border-color: var(--prism-line, #40516a);
+    border-color: var(--prism-line, #dce3ed);
 
     border-radius: 10px;
   }
 
   .blockly-toolbox-toggle[aria-expanded="true"] {
-    background: var(--prism-selected, #405779);
+    background: var(--prism-selected, #eaf1ff);
   }
 
   /* Output */

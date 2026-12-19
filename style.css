@@ -1,35 +1,35 @@
-/* PLUGCode Prism Stylesheet */
+/* PLUGCode IDE Stylesheet */
 
 /* Font Imports */
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 /* End Font Imports */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg: #171a21;
-  --surface: #1d222c;
-  --surface-raised: #252c38;
-  --surface-hover: #303b4c;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-raised: #f1f5f9;
+  --surface-hover: #e8eef7;
 
-  --border: #343d4b;
-  --border-hover: #40516a;
+  --border: #dce3ed;
+  --border-hover: #c5cfdd;
 
-  --accent: #6685b5;
-  --accent-hover: #7c9bcb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
 
-  --text: #e8edf5;
-  --text-secondary: #b6c2d4;
-  --text-muted: #8493aa;
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
 
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --error: #f87171;
-  --info: #82aaff;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #dc2626;
+  --info: #2563eb;
 
-  --radius: 6px;
-  --radius-lg: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
 
-  --font-ui: "Segoe UI", Arial, sans-serif;
+  --font-ui: Inter, "Segoe UI", Arial, sans-serif;
   --font-code: "Cascadia Code", Consolas, monospace;
 }
 
@@ -64,8 +64,8 @@ body {
 }
 
 ::selection {
-  background: #6685b550;
-  color: #ffffff;
+  background: #bfdbfe;
+  color: #1e293b;
 }
 
 /* =========================================
@@ -116,10 +116,10 @@ button {
   min-height: 34px;
   padding: 7px 18px;
 
-  background: #253246;
+  background: var(--surface-raised);
   color: var(--text);
 
-  border: 1px solid #35445b;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
 
   font-family: inherit;
@@ -136,12 +136,12 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: #304159;
-  border-color: #465b78;
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
 button:active:not(:disabled) {
-  background: #1c293b;
+  background: #dbeafe;
 }
 
 button:focus-visible {
@@ -155,24 +155,26 @@ button:focus-visible {
 
 #run {
   min-width: 66px;
-  background: #17603b;
-  border-color: #21784b;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+  color: #166534;
 }
 
 #run:hover:not(:disabled) {
-  background: #21794b;
-  border-color: #2b965e;
+  background: #bbf7d0;
+  border-color: #86efac;
 }
 
 #stop {
   min-width: 66px;
-  background: #842c35;
-  border-color: #a23b46;
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #b91c1c;
 }
 
 #stop:hover:not(:disabled) {
-  background: #a43843;
-  border-color: #c44854;
+  background: #fecaca;
+  border-color: #fca5a5;
 }
 
 #run:disabled,
@@ -195,7 +197,7 @@ button:disabled {
   height: 34px;
   padding: 0 8px;
 
-  background: #1b2331;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 
   position: relative;
@@ -262,8 +264,8 @@ button:disabled {
 }
 
 .menu-dropdown a:hover {
-  background: #30425c;
-  color: #ffffff;
+  background: #eaf1ff;
+  color: var(--text);
 }
 
 /* =========================================
@@ -414,8 +416,8 @@ button:disabled {
   margin: 0;
   padding: 12px 16px;
 
-  background: #151920;
-  color: #cbd5e1;
+  background: #f8fafc;
+  color: var(--text-secondary);
 
   font-family: var(--font-code);
   font-size: 12px;
@@ -431,7 +433,7 @@ button:disabled {
   overflow: auto;
 
   scrollbar-width: thin;
-  scrollbar-color: #354258 transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 /* Terminal log structure */
@@ -452,7 +454,7 @@ button:disabled {
 }
 
 .terminal-time {
-  color: #64748b;
+  color: var(--text-muted);
   user-select: none;
 }
 
@@ -462,11 +464,11 @@ button:disabled {
 }
 
 .terminal-source {
-  color: #8da0bb;
+  color: var(--text-muted);
 }
 
 .terminal-message {
-  color: #cbd5e1;
+  color: var(--text);
 
   min-width: 0;
 
@@ -495,7 +497,7 @@ button:disabled {
 }
 
 .terminal-stdout {
-  color: #e2e8f0;
+  color: var(--text);
 
   min-height: 21px;
 
@@ -524,12 +526,12 @@ button:disabled {
 }
 
 #output::-webkit-scrollbar-thumb {
-  background: #354258;
+  background: #cbd5e1;
   border-radius: 8px;
 }
 
 #output::-webkit-scrollbar-thumb:hover {
-  background: #4b5e79;
+  background: #94a3b8;
 }
 
 #output::-webkit-scrollbar-track {
@@ -562,12 +564,12 @@ button:disabled {
   max-width: 95vw;
   max-height: 85vh;
 
-  background: #151920;
+  background: var(--surface);
 
-  border: 1px solid #40516a;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 
-  box-shadow: 0 16px 48px #00000060;
+  box-shadow: 0 18px 48px #0f172a24;
 
   resize: both;
   overflow: hidden;
@@ -617,8 +619,8 @@ button:disabled {
 }
 
 #closeOutput:hover:not(:disabled) {
-  background: #a43843;
-  color: #ffffff;
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .output-popout #output {
@@ -640,10 +642,10 @@ footer {
   height: 26px;
   padding: 0 12px;
 
-  background: #1d3656;
-  border-top: 1px solid #2c4769;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 
-  color: #cbd9ed;
+  color: var(--text-muted);
 
   font-size: 12px;
 
@@ -869,7 +871,7 @@ footer {
 
 #explainerDialog {
   scrollbar-width: thin;
-  scrollbar-color: #40516a transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 #explainerDialog::-webkit-scrollbar {
@@ -881,16 +883,16 @@ footer {
 }
 
 #explainerDialog::-webkit-scrollbar-thumb {
-  background: #40516a;
+  background: #cbd5e1;
   border-radius: 8px;
 }
 
 #explainerDialog::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #94a3b8;
 }
 
 #explainerDialog::-webkit-scrollbar-thumb:active {
-  background: #6685b5;
+  background: #2563eb;
 }
 
 #explainerDialog::-webkit-scrollbar-corner {
@@ -917,7 +919,7 @@ footer {
 :root {
   --radius: 10px;
   --radius-lg: 16px;
-  --font-ui: "Segoe UI", Arial, sans-serif;
+  --font-ui: Inter, "Segoe UI", Arial, sans-serif;
 }
 header {
   background: var(--surface);
@@ -950,11 +952,11 @@ header {
   border-radius: 12px;
 }
 #dismissExplainer {
-  background: #405f8e;
-  border-color: #405f8e;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 #dismissExplainer:hover {
-  background: #4d6e9e;
+  background: var(--accent-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1164,14 +1166,14 @@ header {
 ========================================= */
 
 :root {
-  --prism-panel: #20242c;
-  --prism-canvas: #181b22;
-  --prism-hover: #303744;
-  --prism-line: #383f4b;
-  --prism-ink: #edf0f6;
-  --prism-muted: #aab4c5;
-  --prism-blue: #8baaff;
-  --prism-selected: #34466b;
+  --prism-panel: #ffffff;
+  --prism-canvas: #f5f7fb;
+  --prism-hover: #e8eef7;
+  --prism-line: #dce3ed;
+  --prism-ink: #1e293b;
+  --prism-muted: #64748b;
+  --prism-blue: #2563eb;
+  --prism-selected: #eaf1ff;
 
   --bg: var(--prism-canvas);
   --surface: var(--prism-panel);
@@ -1187,13 +1189,13 @@ header {
   color-scheme: light;
 
   --prism-panel: #ffffff;
-  --prism-canvas: #f5f6f9;
-  --prism-hover: #edf0f6;
-  --prism-line: #dce1e9;
-  --prism-ink: #202a3a;
-  --prism-muted: #56647a;
-  --prism-blue: #345fc4;
-  --prism-selected: #e1e9ff;
+  --prism-canvas: #f5f7fb;
+  --prism-hover: #e8eef7;
+  --prism-line: #dce3ed;
+  --prism-ink: #1e293b;
+  --prism-muted: #64748b;
+  --prism-blue: #2563eb;
+  --prism-selected: #eaf1ff;
 }
 
 body {
@@ -1250,26 +1252,26 @@ header strong,
 }
 
 .controls #run {
-  background-color: #16804b;
-  border-color: #16804b;
-  color: #ffffff;
+  background-color: #dcfce7;
+  border-color: #bbf7d0;
+  color: #166534;
 }
 
 .controls #run:hover:not(:disabled) {
-  background-color: #11683d;
-  border-color: #11683d;
+  background-color: #bbf7d0;
+  border-color: #86efac;
   box-shadow: none;
 }
 
 .controls #stop {
-  background-color: #c53d4d;
-  border-color: #c53d4d;
-  color: #ffffff;
+  background-color: #fee2e2;
+  border-color: #fecaca;
+  color: #b91c1c;
 }
 
 .controls #stop:hover:not(:disabled) {
-  background-color: #aa3040;
-  border-color: #aa3040;
+  background-color: #fecaca;
+  border-color: #fca5a5;
   box-shadow: none;
 }
 

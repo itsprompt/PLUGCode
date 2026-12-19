@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PLUGcode Simu</title>
+    <title>PLUGCode Simulator</title>
     <link rel="stylesheet" href="simu.css" />
   </head>
 
   <body>
     <header>
-      <strong>PLUGcode Simu</strong>
+      <strong>PLUGCode Simulator</strong>
       <button id="reset">Reset</button>
     </header>
 
@@ -24,24 +24,14 @@
         </clipPath>
       </defs>
 
-      <!-- Background -->
-      <image
-        href="assets/bg.png"
-        x="0"
-        y="0"
-        width="600"
-        height="450"
-        preserveAspectRatio="xMidYMid slice"
-      />
-
       <!-- Robot -->
       <g id="robot" transform="translate(300 225)">
         <!-- Left motor -->
         <g id="leftMotor">
-          <rect x="64" y="-30" width="24" height="60" rx="6" fill="#222222" />
+          <rect x="64" y="-30" width="24" height="60" rx="6" fill="#475569" />
 
           <g clip-path="url(#leftMotorClip)">
-            <g id="leftMotorTreads" stroke="#555555" stroke-width="4">
+            <g id="leftMotorTreads" stroke="#cbd5e1" stroke-width="4">
               <path d="M64 -42 H88" />
               <path d="M64 -30 H88" />
               <path d="M64 -18 H88" />
@@ -56,10 +46,10 @@
 
         <!-- Right motor -->
         <g id="rightMotor">
-          <rect x="-88" y="-30" width="24" height="60" rx="6" fill="#222222" />
+          <rect x="-88" y="-30" width="24" height="60" rx="6" fill="#475569" />
 
           <g clip-path="url(#rightMotorClip)">
-            <g id="rightMotorTreads" stroke="#555555" stroke-width="4">
+            <g id="rightMotorTreads" stroke="#cbd5e1" stroke-width="4">
               <path d="M-88 -42 H-64" />
               <path d="M-88 -30 H-64" />
               <path d="M-88 -18 H-64" />

@@ -21,6 +21,28 @@
     return courses.reduce((sum, course) => sum + course.lessons.length, 0);
   }
 
+  function completedLessons() {
+    return courses.reduce(
+      (sum, course) =>
+        sum +
+        course.lessons.filter((lesson) => P.isCompleted("lessons", lesson.id))
+          .length,
+      0,
+    );
+  }
+
+  function completedTutorials() {
+    return tutorials.filter((tutorial) =>
+      P.isCompleted("tutorials", tutorial.id),
+    ).length;
+  }
+
+  function completedChallenges() {
+    return challenges.filter((challenge) =>
+      P.isCompleted("challenges", challenge.id),
+    ).length;
+  }
+
   function findLesson(id) {
     for (const course of courses) {
       const lesson = course.lessons.find((item) => item.id === id);
@@ -72,12 +94,10 @@
       search:"<circle cx='11' cy='11' r='6'/><path d='M16 16l5 5'/>",
       compass:"<circle cx='12' cy='12' r='9'/><path d='M15 9l-2 4-4 2 2-4 4-2z'/>",
       book:"<path d='M4 5h6a3 3 0 012 1 3 3 0 012-1h6v14h-6a3 3 0 00-2 1 3 3 0 00-2-1H4V5z'/>",
-      blocks:"<rect x='4' y='4' width='7' height='7'/><rect x='13' y='13' width='7' height='7'/><path d='M13 7h4v6M7 13v4h6'/>",
       graduate:"<path d='M3 9l9-5 9 5-9 5-9-5z'/><path d='M7 12v5c3 2 7 2 10 0v-5'/>",
       code:"<path d='M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/>",
       terminal:"<rect x='3' y='5' width='18' height='14' rx='2'/><path d='M7 10l3 3-3 3M12 16h5'/>",
       motor:"<circle cx='12' cy='12' r='7'/><path d='M12 5v14M5 12h14'/>",
-      controller:"<rect x='3' y='7' width='18' height='11' rx='5'/><path d='M8 10v5M5.5 12.5h5M16 11h.01M18 14h.01'/>",
       gear:"<circle cx='12' cy='12' r='3'/><path d='M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1'/>",
       flag:"<path d='M5 21V4M5 5h11l-2 4 2 4H5'/>",
       puzzle:"<path d='M4 12h4a3 3 0 106-0 3 3 0 106 0h-4v8H4v-8z'/>",
@@ -98,7 +118,7 @@
 
   function renderOverview() {
     const state = P.load();
-    const lessonCount = P.count("lessons");
+    const lessonCount = completedLessons();
     const overall = totalLessons() ? Math.round(lessonCount / totalLessons() * 100) : 0;
     const completedCourses = courses.filter((course) => course.lessons.every((lesson) => P.isCompleted("lessons", lesson.id))).length;
     let recent = state.lastAccess?.lessonId ? findLesson(state.lastAccess.lessonId) : null;
@@ -113,17 +133,17 @@
 
     page.innerHTML = `
       <section class="welcome">
-        <div><span class="eyebrow">PLUGCODE LEARN</span><h1>Build your robotics skills.</h1><p>Continue your curriculum, complete tutorials, and test what you know with real robot challenges.</p></div>
-        ${next ? `<button class="button primary" data-open-lesson="${escapeHTML(next.id)}">Continue learning</button>` : `<button class="button primary" data-open="courses">Review courses</button>`}
+        <div class="welcome-copy"><span class="eyebrow">LEARN BY BUILDING</span><h1>Make code move.</h1><p>Build practical Python skills, control virtual hardware, and bring your robotics ideas to life in the simulator.</p></div>
+        <div class="welcome-action"><span class="welcome-note">${courses.length} guided courses · made for curious builders</span>${next ? `<button class="button primary" data-open-lesson="${escapeHTML(next.id)}">Continue learning <span aria-hidden="true">→</span></button>` : `<button class="button primary" data-open="courses">Explore courses <span aria-hidden="true">→</span></button>`}</div>
       </section>
-      ${next ? `<section class="recommended"><div><span class="section-label">Recommended next lesson</span><h2>${escapeHTML(next.title)}</h2><p>${escapeHTML(recent.course.title)} · ${escapeHTML(next.duration)} · ${escapeHTML(next.mode === "blocks" ? "Blockly" : "Python")}</p></div><button class="button secondary" data-open-lesson="${escapeHTML(next.id)}">Open lesson</button></section>` : ""}
+      ${next ? `<section class="recommended"><div><span class="section-label">PICK UP WHERE YOU LEFT OFF</span><h2>${escapeHTML(next.title)}</h2><p>${escapeHTML(recent.course.title)} <span aria-hidden="true">·</span> ${escapeHTML(next.duration)} <span aria-hidden="true">·</span> Python</p></div><button class="button secondary" data-open-lesson="${escapeHTML(next.id)}">Resume lesson <span aria-hidden="true">→</span></button></section>` : ""}
       <section class="overview-grid">
         <article class="panel progress-panel"><div class="panel-heading"><h2>Overall progress</h2><strong>${overall}%</strong></div>${progressBar(overall,"Overall learning progress")}
           <div class="metric-grid">
             <div><strong>${lessonCount}/${totalLessons()}</strong><span>Lessons</span></div>
             <div><strong>${completedCourses}</strong><span>Courses</span></div>
-            <div><strong>${P.count("tutorials")}</strong><span>Tutorials</span></div>
-            <div><strong>${P.count("challenges")}</strong><span>Challenges</span></div>
+            <div><strong>${completedTutorials()}</strong><span>Tutorials</span></div>
+            <div><strong>${completedChallenges()}</strong><span>Challenges</span></div>
           </div>
         </article>
         <article class="panel"><div class="panel-heading"><h2>Recent achievements</h2><button class="text-button" data-open="achievements">View all</button></div>
@@ -140,7 +160,7 @@
   function courseCard(course) {
     const ids = course.lessons.map((lesson) => lesson.id);
     const percentage = P.courseProgress(ids);
-    return `<article class="course-card"><div class="course-mark ${course.id}">${escapeHTML(course.category.slice(0,2).toUpperCase())}</div><span class="course-category">${escapeHTML(course.category)}</span><h3>${escapeHTML(course.title)}</h3><p>${escapeHTML(course.description)}</p>${progressBar(percentage,course.title)}<div class="course-meta"><span>${course.lessons.length} lessons</span><span>${percentage}%</span></div><button class="button secondary" data-course="${course.id}">${percentage ? "Continue course" : "Explore course"}</button></article>`;
+    return `<article class="course-card"><div class="course-card-top"><div class="course-mark ${course.id}">${escapeHTML(course.category.slice(0,2).toUpperCase())}</div><span class="course-category">${escapeHTML(course.category)}</span></div><h3>${escapeHTML(course.title)}</h3><p>${escapeHTML(course.description)}</p><div class="course-progress-label"><span>Your progress</span><strong>${percentage}%</strong></div>${progressBar(percentage,course.title)}<div class="course-meta"><span>${course.lessons.length} lessons</span><button class="course-link" data-course="${course.id}">${percentage ? "Continue" : "Explore"} <span aria-hidden="true">→</span></button></div></article>`;
   }
 
   function renderCourses() {
@@ -151,7 +171,7 @@
     route = {type:"course",course};
     const completed = course.lessons.filter((lesson) => P.isCompleted("lessons",lesson.id)).length;
     const percentage = course.lessons.length ? Math.round(completed/course.lessons.length*100) : 0;
-    page.innerHTML = `<button class="back-button" data-open="courses">Back to courses</button><header class="course-header"><div><span class="eyebrow">${escapeHTML(course.category)} · ${escapeHTML(course.difficulty)}</span><h1>${escapeHTML(course.title)}</h1><p>${escapeHTML(course.description)}</p></div><div class="course-summary"><strong>${percentage}%</strong><span>${completed} of ${course.lessons.length} complete</span>${progressBar(percentage,course.title)}</div></header><div class="lesson-list">${course.lessons.map((lesson,index)=>`<button class="lesson-row" data-open-lesson="${lesson.id}"><span class="lesson-number">${P.isCompleted("lessons",lesson.id)?"✓":String(index+1).padStart(2,"0")}</span><span class="lesson-copy"><strong>${escapeHTML(lesson.title)}</strong><small>${escapeHTML(lesson.duration)} · ${lesson.mode==="blocks"?"Blockly":"Python"}</small></span><span class="lesson-status">${P.isCompleted("lessons",lesson.id)?"Completed":"Open"}</span></button>`).join("")}</div>`;
+    page.innerHTML = `<button class="back-button" data-open="courses">← All courses</button><header class="course-header"><div><span class="eyebrow">${escapeHTML(course.category)} · ${escapeHTML(course.difficulty)}</span><h1>${escapeHTML(course.title)}</h1><p>${escapeHTML(course.description)}</p></div><div class="course-summary"><strong>${percentage}%</strong><span>${completed} of ${course.lessons.length} complete</span>${progressBar(percentage,course.title)}</div></header><div class="lesson-list">${course.lessons.map((lesson,index)=>`<button class="lesson-row" data-open-lesson="${lesson.id}"><span class="lesson-number">${P.isCompleted("lessons",lesson.id)?"✓":String(index+1).padStart(2,"0")}</span><span class="lesson-copy"><strong>${escapeHTML(lesson.title)}</strong><small>${escapeHTML(lesson.duration)} · Python</small></span><span class="lesson-status">${P.isCompleted("lessons",lesson.id)?"Completed":"Open"} <span aria-hidden="true">→</span></span></button>`).join("")}</div>`;
   }
 
   function codeBlock(code, language) {
@@ -170,9 +190,9 @@
       <section><h2>Introduction</h2><p>${escapeHTML(lesson.introduction)}</p></section>
       <section><h2>Learning objectives</h2><ul>${lesson.objectives.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul></section>
       <section><h2>Key concepts</h2>${lesson.concepts.map((item)=>`<p>${escapeHTML(item)}</p>`).join("")}</section>
-      <section><h2>Working example</h2>${lesson.mode==="blocks"?`<div class="block-example"><strong>Blockly sequence</strong><div class="block-flow">${escapeHTML(lesson.example).replace(/\n/g,"<br>")}</div></div>`:codeBlock(lesson.example,"Python")}</section>
+      <section><h2>Working example</h2>${codeBlock(lesson.example,"Python")}</section>
       <section><h2>Step by step</h2><ol>${lesson.steps.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ol></section>
-      <section><h2>Try it</h2><p>${escapeHTML(lesson.exercise)}</p><button class="button" data-transfer-mode="${lesson.mode}" data-transfer-code="${encodeURIComponent(lesson.example)}">${lesson.mode==="blocks"?"Open in Blocks Editor":"Open in Python Editor"}</button></section>
+      <section><h2>Try it</h2><p>${escapeHTML(lesson.exercise)}</p><button class="button" data-transfer-mode="python" data-transfer-code="${encodeURIComponent(lesson.example)}">Open in Python IDE <span aria-hidden="true">→</span></button></section>
       <section><h2>Common mistakes</h2><ul>${lesson.mistakes.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul></section>
       <section class="knowledge-check"><h2>Knowledge check</h2><p>${escapeHTML(lesson.quiz.question)}</p><div class="quiz-options">${lesson.quiz.options.map((option)=>`<button data-quiz-option="${encodeURIComponent(option)}" data-quiz-answer="${encodeURIComponent(lesson.quiz.answer)}">${escapeHTML(option)}</button>`).join("")}</div><p class="quiz-feedback" aria-live="polite"></p></section>
       <section><h2>Summary</h2><p>${escapeHTML(lesson.summary)}</p></section>
@@ -193,12 +213,12 @@
     if(!tutorial) return renderTutorials();
     route={type:"tutorial",tutorial};
     const complete=P.isCompleted("tutorials",id);
-    page.innerHTML=`<button class="back-button" data-open="tutorials">Back to tutorials</button><article class="detail-page"><span class="eyebrow">${escapeHTML(tutorial.category)} · ${escapeHTML(tutorial.mode==="both"?"Python / Blocks":tutorial.mode)}</span><h1>${escapeHTML(tutorial.title)}</h1><p>${escapeHTML(tutorial.description)}</p><h2>Steps</h2><ol>${tutorial.steps.map((step)=>`<li>${escapeHTML(step)}</li>`).join("")}</ol><h2>Example</h2>${tutorial.mode==="blocks"?`<div class="block-example"><div class="block-flow">${escapeHTML(tutorial.example)}</div></div>`:codeBlock(tutorial.example,tutorial.mode==="both"?"Example":"Python")}<h2>Expected result</h2><p>${escapeHTML(tutorial.expected)}</p><h2>Troubleshooting</h2><ul>${tutorial.troubleshoot.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><div class="detail-actions"><button class="button" data-transfer-mode="${tutorial.mode==="blocks"?"blocks":"python"}" data-transfer-code="${encodeURIComponent(tutorial.example)}">Open in Editor</button><button class="button ${complete?"secondary":"primary"}" id="completeTutorial">${complete?"Completed":"Mark tutorial complete"}</button></div></article>`;
+    page.innerHTML=`<button class="back-button" data-open="tutorials">← All tutorials</button><article class="detail-page"><span class="eyebrow">${escapeHTML(tutorial.category)} · Python</span><h1>${escapeHTML(tutorial.title)}</h1><p>${escapeHTML(tutorial.description)}</p><h2>Steps</h2><ol>${tutorial.steps.map((step)=>`<li>${escapeHTML(step)}</li>`).join("")}</ol><h2>Example</h2>${codeBlock(tutorial.example,"Python")}<h2>Expected result</h2><p>${escapeHTML(tutorial.expected)}</p><h2>Troubleshooting</h2><ul>${tutorial.troubleshoot.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><div class="detail-actions"><button class="button" data-transfer-mode="python" data-transfer-code="${encodeURIComponent(tutorial.example)}">Open in Python IDE <span aria-hidden="true">→</span></button><button class="button ${complete?"secondary":"primary"}" id="completeTutorial">${complete?"Completed":"Mark tutorial complete"}</button></div></article>`;
   }
 
   function challengeCard(challenge) {
     const complete=P.isCompleted("challenges",challenge.id);
-    return `<article class="challenge-card"><div class="challenge-top"><span class="difficulty ${challenge.difficulty.toLowerCase()}">${escapeHTML(challenge.difficulty)}</span><span class="challenge-status ${complete?"complete":""}">${complete?"Completed":"Ready"}</span></div><h3>${escapeHTML(challenge.title)}</h3><p>${escapeHTML(challenge.description)}</p><button class="button secondary" data-challenge="${challenge.id}">Open challenge</button></article>`;
+    return `<article class="challenge-card"><div class="challenge-top"><span class="difficulty ${challenge.difficulty.toLowerCase()}">${escapeHTML(challenge.difficulty)}</span>${complete?'<span class="challenge-status complete">Completed</span>':""}</div><h3>${escapeHTML(challenge.title)}</h3><p>${escapeHTML(challenge.description)}</p><button class="button secondary" data-challenge="${challenge.id}">Open challenge</button></article>`;
   }
 
   function renderChallenges() {
@@ -211,7 +231,7 @@
     route={type:"challenge",challenge};
     const complete=P.isCompleted("challenges",id);
     const attempts=P.load().challengeAttempts[id]?.attempts||0;
-    page.innerHTML=`<button class="back-button" data-open="challenges">Back to challenges</button><article class="detail-page challenge-detail"><div class="challenge-top"><span class="difficulty ${challenge.difficulty.toLowerCase()}">${escapeHTML(challenge.difficulty)}</span><span class="challenge-status ${complete?"complete":""}">${complete?"Completed":"Unfinished"}</span></div><h1>${escapeHTML(challenge.title)}</h1><p>${escapeHTML(challenge.description)}</p><h2>Learning objectives</h2><ul>${challenge.objectives.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><h2>Task requirements</h2><ul>${challenge.requirements.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><h2>Supported modes</h2><p>${challenge.modes.map((mode)=>mode==="blocks"?"Blockly":"Python").join(" or ")}</p><h2>Starter program</h2>${codeBlock(challenge.starter,challenge.modes.includes("blocks")?"Python / generated from Blockly":"Python")}<h2>Hints</h2><ul>${challenge.hints.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><h2>Expected behavior</h2><p>${escapeHTML(challenge.expected)}</p><div class="challenge-validation"><strong>Validation status</strong><span id="challengeStatus">${attempts?`${attempts} attempt${attempts===1?"":"s"} · Run your program to validate`:"Not attempted yet"}</span></div><div class="detail-actions">${challenge.modes.map((mode)=>`<button class="button" data-transfer-mode="${mode}" data-transfer-code="${encodeURIComponent(challenge.starter)}" data-challenge-id="${challenge.id}">Open in ${mode==="blocks"?"Blockly":"Python"} Editor</button>`).join("")}<button class="button secondary" data-open="challenges">Return to Learn</button></div></article>`;
+    page.innerHTML=`<button class="back-button" data-open="challenges">← All challenges</button><article class="detail-page challenge-detail"><div class="challenge-top"><span class="difficulty ${challenge.difficulty.toLowerCase()}">${escapeHTML(challenge.difficulty)}</span><span class="challenge-status ${complete?"complete":""}">${complete?"Completed":"Unfinished"}</span></div><h1>${escapeHTML(challenge.title)}</h1><p>${escapeHTML(challenge.description)}</p><h2>Learning objectives</h2><ul>${challenge.objectives.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><h2>Task requirements</h2><ul>${challenge.requirements.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><h2>Starter program</h2>${codeBlock(challenge.starter,"Python")}<h2>Hints</h2><ul>${challenge.hints.map((item)=>`<li>${escapeHTML(item)}</li>`).join("")}</ul><h2>Expected behavior</h2><p>${escapeHTML(challenge.expected)}</p><div class="challenge-validation"><strong>Validation status</strong><span id="challengeStatus">${attempts?`${attempts} attempt${attempts===1?"":"s"} · Run your program to validate`:"Not attempted yet"}</span></div><div class="detail-actions"><button class="button" data-transfer-mode="python" data-transfer-code="${encodeURIComponent(challenge.starter)}" data-challenge-id="${challenge.id}">Try in Python IDE <span aria-hidden="true">→</span></button><button class="button secondary" data-open="challenges">Return to Learn</button></div></article>`;
   }
 
   function achievementTile(achievement, unlocked) {
@@ -221,7 +241,7 @@
 
   function renderAchievements() {
     const earned=achievements.filter((item)=>P.isCompleted("achievements",item.id)).length;
-    page.innerHTML=`<div class="page-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h1>Achievements</h1><p>${earned} of ${achievements.length} unlocked.</p></div></div>${progressBar(achievements.length?Math.round(earned/achievements.length*100):0,"Achievement progress")}<div class="achievement-grid">${achievements.map((item)=>achievementTile(item,P.isCompleted("achievements",item.id))).join("")}</div><button class="button danger" id="resetProgress">Reset learning progress</button>`;
+    page.innerHTML=`<div class="achievement-page"><div class="page-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h1>Achievements</h1><p>${earned} of ${achievements.length} unlocked.</p></div></div><div class="achievement-progress">${progressBar(achievements.length?Math.round(earned/achievements.length*100):0,"Achievement progress")}<span>${earned} earned <span aria-hidden="true">·</span> ${achievements.length-earned} to go</span></div><div class="achievement-grid">${achievements.map((item)=>achievementTile(item,P.isCompleted("achievements",item.id))).join("")}</div><button class="button danger" id="resetProgress">Reset learning progress</button></div>`;
   }
 
   function navigate(name) {
@@ -241,12 +261,10 @@
     if(button.dataset.challenge){renderChallenge(button.dataset.challenge);return;}
     if(button.dataset.transferMode){
       const code=decodeURIComponent(button.dataset.transferCode);
-      const isBlocks=button.dataset.transferMode==="blocks";
-      if(isBlocks) sessionStorage.setItem("plugcode.pending.blocks",JSON.stringify({code:null,starter:code}));
-      else sessionStorage.setItem("plugcode.pending.python",code);
+      sessionStorage.setItem("plugcode.pending.python",code);
       if(button.dataset.challengeId) sessionStorage.setItem("plugcode.activeChallenge",button.dataset.challengeId);
       if(confirm("Open the editor and replace the current workspace with this example? Unsaved existing work will be replaced.")){
-        window.location.href=isBlocks?"../blocks.html":"../python.html";
+        window.location.href="../python.html";
       }
       return;
     }

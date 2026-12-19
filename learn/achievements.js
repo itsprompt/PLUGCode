@@ -1,10 +1,29 @@
+const hasCompletedAllCourses = () => {
+  const completedCourses = window.PLUGProgress.load().courses;
+  return window.PLUGCourses.every((course) =>
+    Boolean(completedCourses[course.id]),
+  );
+};
+const activeLessonCount = () =>
+  window.PLUGCourses.flatMap((course) => course.lessons).filter((lesson) =>
+    window.PLUGProgress.isCompleted("lessons", lesson.id),
+  ).length;
+const activeTutorialCount = () =>
+  window.PLUGTutorials.filter((tutorial) =>
+    window.PLUGProgress.isCompleted("tutorials", tutorial.id),
+  ).length;
+const activeChallengeCount = () =>
+  window.PLUGChallenges.filter((challenge) =>
+    window.PLUGProgress.isCompleted("challenges", challenge.id),
+  ).length;
+
 window.PLUGAchievements = [
   {
     id: "first-steps",
     name: "First Steps",
     description: "Complete the first lesson",
     icon: "steps",
-    unlock: () => window.PLUGProgress.count("lessons") >= 1,
+    unlock: () => activeLessonCount() >= 1,
   },
   {
     id: "getting-started",
@@ -18,49 +37,22 @@ window.PLUGAchievements = [
     name: "Curious Mind",
     description: "Complete the first tutorial",
     icon: "search",
-    unlock: () => window.PLUGProgress.count("tutorials") >= 1,
+    unlock: () => activeTutorialCount() >= 1,
   },
   {
     id: "explorer",
     name: "Explorer",
     description: "Complete five tutorials",
     icon: "compass",
-    unlock: () => window.PLUGProgress.count("tutorials") >= 5,
+    unlock: () => activeTutorialCount() >= 5,
   },
   {
     id: "tutorial-master",
     name: "Tutorial Master",
     description: "Complete all tutorials",
     icon: "book",
-    unlock: () => window.PLUGProgress.count("tutorials") >= 15,
-  },
-  {
-    id: "block-builder",
-    name: "Block Builder",
-    description: "Complete five Blockly lessons",
-    icon: "blocks",
     unlock: () =>
-      [
-        "blocks-1",
-        "blocks-2",
-        "blocks-3",
-        "blocks-4",
-        "blocks-5",
-        "blocks-6",
-        "blocks-7",
-        "blocks-8",
-        "blocks-9",
-        "blocks-10",
-      ].filter((id) => window.PLUGProgress.isCompleted("lessons", id)).length >=
-      5,
-  },
-  {
-    id: "blockly-graduate",
-    name: "Blockly Graduate",
-    description: "Complete the Blockly course",
-    icon: "graduate",
-    unlock: () =>
-      Boolean(window.PLUGProgress.load().courses["robotics-blocks"]),
+      activeTutorialCount() >= window.PLUGTutorials.length,
   },
   {
     id: "python-programmer",
@@ -98,13 +90,6 @@ window.PLUGAchievements = [
     unlock: () => Boolean(window.PLUGProgress.load().courses["motors-leds"]),
   },
   {
-    id: "controller-pro",
-    name: "Controller Pro",
-    description: "Complete the Controller Programming course",
-    icon: "controller",
-    unlock: () => Boolean(window.PLUGProgress.load().courses.controller),
-  },
-  {
     id: "robotics-engineer",
     name: "Robotics Engineer",
     description: "Complete Advanced Robotics",
@@ -116,49 +101,49 @@ window.PLUGAchievements = [
     name: "First Victory",
     description: "Complete the first challenge",
     icon: "flag",
-    unlock: () => window.PLUGProgress.count("challenges") >= 1,
+    unlock: () => activeChallengeCount() >= 1,
   },
   {
     id: "problem-solver",
     name: "Problem Solver",
     description: "Complete five challenges",
     icon: "puzzle",
-    unlock: () => window.PLUGProgress.count("challenges") >= 5,
+    unlock: () => activeChallengeCount() >= 5,
   },
   {
     id: "challenge-master",
     name: "Challenge Master",
     description: "Complete ten challenges",
     icon: "target",
-    unlock: () => window.PLUGProgress.count("challenges") >= 10,
+    unlock: () => activeChallengeCount() >= 10,
   },
   {
     id: "robotics-champion",
     name: "Robotics Champion",
     description: "Complete all challenges",
     icon: "trophy",
-    unlock: () => window.PLUGProgress.count("challenges") >= 18,
+    unlock: () => activeChallengeCount() >= window.PLUGChallenges.length,
   },
   {
     id: "dedicated-learner",
     name: "Dedicated Learner",
     description: "Complete ten lessons",
     icon: "calendar",
-    unlock: () => window.PLUGProgress.count("lessons") >= 10,
+    unlock: () => activeLessonCount() >= 10,
   },
   {
     id: "knowledge-builder",
     name: "Knowledge Builder",
     description: "Complete twenty lessons",
     icon: "library",
-    unlock: () => window.PLUGProgress.count("lessons") >= 20,
+    unlock: () => activeLessonCount() >= 20,
   },
   {
     id: "graduate",
     name: "Graduate",
     description: "Complete all courses",
     icon: "cap",
-    unlock: () => Object.keys(window.PLUGProgress.load().courses).length >= 6,
+    unlock: hasCompletedAllCourses,
   },
   {
     id: "plug-champion",
@@ -166,8 +151,8 @@ window.PLUGAchievements = [
     description: "Complete all courses, tutorials and challenges",
     icon: "shield",
     unlock: () =>
-      Object.keys(window.PLUGProgress.load().courses).length >= 6 &&
-      window.PLUGProgress.count("tutorials") >= 15 &&
-      window.PLUGProgress.count("challenges") >= 18,
+      hasCompletedAllCourses() &&
+      activeTutorialCount() >= window.PLUGTutorials.length &&
+      activeChallengeCount() >= window.PLUGChallenges.length,
   },
 ];

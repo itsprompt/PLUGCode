@@ -15,17 +15,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>PLUGCode Creative Player</title>
+    <title>PLUGCode Creative Player - Discontinued Beta</title>
     <link rel="icon" href="/newFavicon.png" type="image/png" />
     <meta
       name="description"
-      content="Open and play PLUGCode Creative projects directly in your browser."
+      content="Open and play existing PLUGCode Creative beta projects in your browser. Creative is discontinued."
     />
 
     <link rel="stylesheet" href="player.css" />
   </head>
 
   <body>
+    <div class="discontinued-banner" role="status">
+      <strong>BETA - DISCONTINUED</strong>
+      <span>
+        PLUGCode Creative is no longer maintained. This read-only player can
+        still open and play existing projects.
+      </span>
+    </div>
+
     <main>
       <section id="welcome" class="welcome">
         <span class="eyebrow">PLUGCODE CREATIVE</span>
@@ -100,7 +108,9 @@
             <span id="gameWatermark"></span>
           </div>
           <div class="contain">
-            <a class="button editor-link" href="../"> Create a Project </a>
+            <a class="button editor-link" href="../">
+              Open the read-only editor
+            </a>
           </div>
         </div>
 

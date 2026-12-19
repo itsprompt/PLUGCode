@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <script
       async
@@ -14,27 +14,28 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PLUGcode Editor</title>
+    <title>PLUGCode Python IDE</title>
     <link rel="icon" type="image/png" href="newFavicon.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="responsive.css" />
     <link rel="stylesheet" href="controller.css" />
+    <link rel="stylesheet" href="explorer.css" />
     <link rel="manifest" href="manifest.json" />
 
-    <meta name="theme-color" content="#161c28" />
+    <meta name="theme-color" content="#f5f7fb" />
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
 
     <meta
       name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
+      content="default"
     />
 
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
   </head>
   <body>
     <header>
-      <strong>PLUGcode</strong>
+      <strong>PLUGCode</strong>
 
       <div class="controls">
         <button id="connect">Connect</button>
@@ -52,7 +53,6 @@
 
         <div class="menu-dropdown" id="fileMenu" hidden>
           <a href="python.html">New Python</a>
-          <a href="blocks.html">New Blocks</a>
           <hr />
           <a href="#" id="openProject">Open Project...</a>
           <a href="#" id="saveProject">Save Project</a>
@@ -67,7 +67,7 @@
     <div class="workspace python-workspace">
       <div id="editor"></div>
 
-      <iframe id="simuFrame" src="simu.html" title="PLUGcode Simu"> </iframe>
+      <iframe id="simuFrame" src="simu.html" title="PLUGCode Simulator"> </iframe>
       <section class="console">
         <div class="console-title">
           <span>OUTPUT</span>
@@ -85,7 +85,7 @@
 
     <footer>
       <span id="status">Disconnected</span>
-      <span>PLUG83242 | UTF-8</span>
+      <span>UTF-8</span>
     </footer>
     <!-- PLUGCODE EXPLAINER -->
 
@@ -149,6 +149,8 @@
     <script src="plug.js"></script>
     <script src="audio.js"></script>
     <script src="explainer.js"></script>
+    <script src="project-store.js"></script>
+    <script src="explorer.js"></script>
     <script src="script.js"></script>
     <script src="responsive.js"></script>
     <script src="controller.js"></script>

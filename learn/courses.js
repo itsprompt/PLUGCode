@@ -1,20 +1,6 @@
 (() => {
   "use strict";
 
-  const pythonHeader = `from plug import *
-import plug
-
-plug.scriptDetails(
-    scriptTitle = "PLUGCode Lesson",
-    scriptAuthor = "Student",
-    scriptVersion = "1.0.0",
-    scriptDescription = "A robotics programming example",
-    scriptOrganization = "PLUGCode Learn",
-    scriptLicense = "Private",
-    scriptCategory = "Robotics",
-    scriptFirmware = "1.0.0",
-)`;
-
   function lesson(
     id,
     title,
@@ -45,7 +31,7 @@ plug.scriptDetails(
     };
   }
 
-  function course(id, title, category, difficulty, description, mode, lessons) {
+  function course(id, title, category, difficulty, description, lessons) {
     return {
       id,
       title,
@@ -55,7 +41,7 @@ plug.scriptDetails(
       lessons: lessons.map((item, index) => ({
         ...item,
 
-        mode,
+        mode: "python",
 
         duration: `${12 + (index % 3) * 3} min`,
 
@@ -64,14 +50,11 @@ plug.scriptDetails(
           `Complete the exercise: ${item.exercise}`,
         ],
 
-        example:
-          mode === "python"
-            ? `${pythonHeader}\n\n${item.example}`
-            : item.example,
+        example: item.example,
 
         steps: [
           "Read the explanation and learning objectives.",
-          `Open the ${mode === "python" ? "Python" : "Blocks"} editor.`,
+          "Open the Python IDE.",
           "Connect to the virtual robot.",
           "Create and run the example program.",
           "Observe the simulator and output panel.",
@@ -81,9 +64,7 @@ plug.scriptDetails(
 
         mistakes: [
           ...item.mistakes,
-          mode === "python"
-            ? "Check capitalization, parentheses and indentation."
-            : "Ensure all required blocks are connected correctly.",
+          "Check capitalization, parentheses and indentation.",
         ],
 
         summary: item.quiz.explanation,
@@ -101,7 +82,7 @@ plug.scriptDetails(
     "Getting started",
     "Beginner",
     "Discover virtual robotics and create your first programs.",
-    "python",
+
     [
       lesson(
         "intro-1",
@@ -152,7 +133,7 @@ motor.stop()`,
       lesson(
         "intro-3",
         "Exploring the programming environment",
-        "The PLUGCode editor contains a programming area, simulator, output panel and execution controls. The editor is where you create instructions. The simulator displays component behavior, while the output panel displays messages and errors.",
+        "The PLUGCode editor contains a programming area, simulator, output panel and execution controls. The editor is where you create instructions. The simulator displays motor and LED behavior, while the output panel displays messages and errors.",
         [
           "Identify the programming editor.",
           "Observe component behavior in the simulator.",
@@ -211,250 +192,7 @@ Serial("Finished")`,
   );
 
   // ==========================================
-  // COURSE 2: ROBOTICS WITH BLOCKS
-  // ==========================================
-
-  const blocks = course(
-    "robotics-blocks",
-    "Robotics with Blocks",
-    "Visual programming",
-    "Beginner",
-    "Learn robotics programming using visual Blockly blocks.",
-    "blocks",
-    [
-      lesson(
-        "blocks-1",
-        "Introduction to block programming",
-        "Block programming allows you to construct programs by connecting visual instructions. Each block represents a programming operation. Connected statement blocks form a sequence that executes in order.",
-        [
-          "Understand visual programming.",
-          "Connect statement blocks.",
-          "Create a Serial output sequence.",
-        ],
-        `[Serial: "Hello PLUGCode"]`,
-        "Create a block program that displays a welcome message.",
-        "What does a programming block represent?",
-        ["A programming instruction", "A physical motor", "A saved image"],
-        0,
-        "A block represents a programming instruction or expression.",
-      ),
-
-      lesson(
-        "blocks-2",
-        "Understanding program sequences",
-        "A sequence is an ordered collection of instructions. Changing the order of connected blocks changes when their actions occur. Predicting execution order is an essential programming skill.",
-        [
-          "Understand sequential execution.",
-          "Predict the order of output.",
-          "Arrange connected blocks correctly.",
-        ],
-        `[Serial: "First"]
-        ↓
-[Serial: "Second"]
-        ↓
-[Serial: "Third"]`,
-        "Reverse the order of the three messages.",
-        "Which message appears first?",
-        ["Third", "First", "Second"],
-        1,
-        "Connected statement blocks execute from the beginning of the sequence.",
-      ),
-
-      lesson(
-        "blocks-3",
-        "Serial output",
-        "Serial output helps programmers understand what their programs are doing. You can display messages before and after important actions to identify which parts of a program have executed.",
-        [
-          "Display diagnostic messages.",
-          "Understand program feedback.",
-          "Use multiple Serial instructions.",
-        ],
-        `[Serial: "System starting"]
-        ↓
-[Wait: 1 second]
-        ↓
-[Serial: "System ready"]`,
-        "Create three status messages separated by delays.",
-        "Why is Serial output useful?",
-        [
-          "It increases motor power",
-          "It provides information about execution",
-          "It changes the website theme",
-        ],
-        1,
-        "Serial output provides feedback that helps you understand and debug program execution.",
-      ),
-
-      lesson(
-        "blocks-4",
-        "Controlling motors",
-        "Motors convert programming instructions into movement. A motor command specifies a port and speed. A separate stop command ends the movement.",
-        [
-          "Select a motor port.",
-          "Set motor speed.",
-          "Stop a motor after a delay.",
-        ],
-        `[Spin motor: Port 1, Speed 50]
-        ↓
-[Wait: 2 seconds]
-        ↓
-[Stop motor: Port 1]`,
-        "Run motor 1 at speed 75 for three seconds.",
-        "Which value controls motor movement intensity?",
-        ["Speed", "Serial text", "LED state"],
-        0,
-        "The speed value controls the motor's commanded speed.",
-      ),
-
-      lesson(
-        "blocks-5",
-        "Controlling LEDs",
-        "An LED is an output component that can communicate information using light. LEDs are useful for displaying status, warnings and completion signals.",
-        ["Turn an LED on.", "Turn an LED off.", "Create a timed light signal."],
-        `[LED on: Port 2]
-        ↓
-[Wait: 1 second]
-        ↓
-[LED off: Port 2]`,
-        "Create an LED signal lasting three seconds.",
-        "Which action disables the LED?",
-        ["Motor stop", "LED off", "Serial"],
-        1,
-        "The LED off instruction disables the light.",
-      ),
-
-      lesson(
-        "blocks-6",
-        "Waiting and timing",
-        "Programs normally execute instructions rapidly. A wait instruction introduces a delay, allowing a component to remain in its current state for a specified duration.",
-        [
-          "Understand execution timing.",
-          "Insert delays between actions.",
-          "Use fractional seconds.",
-        ],
-        `[LED on: Port 2]
-        ↓
-[Wait: 0.5 seconds]
-        ↓
-[LED off: Port 2]`,
-        "Compare a half-second flash with a two-second flash.",
-        "What does a wait instruction do?",
-        [
-          "Pauses program execution",
-          "Deletes connected blocks",
-          "Changes motor direction",
-        ],
-        0,
-        "Wait pauses the execution sequence before the next instruction.",
-      ),
-
-      lesson(
-        "blocks-7",
-        "Variables",
-        "Variables store information that can be reused throughout a program. Instead of repeating a number in several places, you can assign it to a variable and refer to that variable later.",
-        [
-          "Create a variable.",
-          "Assign a numeric value.",
-          "Reuse a stored value.",
-        ],
-        `[Set speed to 60]
-        ↓
-[Serial: speed]
-        ↓
-[Set speed to 80]
-        ↓
-[Serial: speed]`,
-        "Create a variable named duration and display its value.",
-        "What is a variable used for?",
-        [
-          "Storing information",
-          "Connecting physical wires",
-          "Deleting the simulator",
-        ],
-        0,
-        "A variable stores a value that can be read or changed during execution.",
-      ),
-
-      lesson(
-        "blocks-8",
-        "Loops and repetition",
-        "A loop repeats a group of instructions. Loops reduce duplication and make programs easier to modify. A repeat loop is useful when the number of repetitions is known.",
-        [
-          "Understand repeated execution.",
-          "Create a repeat loop.",
-          "Place multiple instructions inside a loop.",
-        ],
-        `[Repeat 3 times]
-    [LED on: Port 2]
-    [Wait: 0.5 seconds]
-    [LED off: Port 2]
-    [Wait: 0.5 seconds]`,
-        "Change the program to blink five times.",
-        "How many times does a repeat-3 loop execute?",
-        ["2", "3", "Forever"],
-        1,
-        "A repeat loop executes its contents the specified number of times.",
-      ),
-
-      lesson(
-        "blocks-9",
-        "Conditions and logic",
-        "Conditions allow a program to make decisions. An if statement executes its enclosed instructions only when its condition is true.",
-        [
-          "Understand true and false conditions.",
-          "Use an if statement.",
-          "Compare stored values.",
-        ],
-        `[Set speed to 60]
-
-[If speed > 50]
-    [Serial: "High speed"]
-[Else]
-    [Serial: "Low speed"]`,
-        "Change speed to 30 and observe which message appears.",
-        "When does an if statement execute its body?",
-        [
-          "When its condition is true",
-          "Only when a motor stops",
-          "Every time regardless of the condition",
-        ],
-        0,
-        "An if statement executes its body when the associated condition evaluates to true.",
-      ),
-
-      lesson(
-        "blocks-10",
-        "Building your first complete robot program",
-        "Complete robot programs combine sequences, component control, timing and feedback. Designing a predictable beginning and ending state makes a program easier to understand and debug.",
-        [
-          "Combine motor and LED instructions.",
-          "Use timing and Serial feedback.",
-          "Create a complete execution sequence.",
-        ],
-        `[Serial: "Starting"]
-        ↓
-[Spin motor: Port 1, Speed 40]
-        ↓
-[LED on: Port 2]
-        ↓
-[Wait: 2 seconds]
-        ↓
-[Stop motor: Port 1]
-        ↓
-[LED off: Port 2]
-        ↓
-[Serial: "Complete"]`,
-        "Extend the sequence with three LED flashes after stopping the motor.",
-        "What should a completed timed movement program do?",
-        ["Leave the motor running", "Stop the motor", "Remove all blocks"],
-        1,
-        "Stopping the motor establishes a predictable final state.",
-      ),
-    ],
-  );
-
-  // ==========================================
-  // COURSE 3: ROBOTICS WITH PYTHON
+  // COURSE 2: ROBOTICS WITH PYTHON
   // ==========================================
 
   const python = course(
@@ -463,18 +201,18 @@ Serial("Finished")`,
     "Text programming",
     "Beginner to Intermediate",
     "Learn Python programming and control virtual robotics components.",
-    "python",
+
     [
       lesson(
         "python-1",
         "Introduction to Python",
-        "Python is a text-based programming language. Instead of connecting visual blocks, you write instructions using keywords, expressions and function calls. PLUGCode provides the plug module for robotics programming.",
+        "Python programs use readable instructions, expressions and function calls. PLUGCode provides robotics commands for controlling simulated motors and LEDs.",
         [
           "Understand text-based programming.",
           "Recognize function calls.",
           "Use the PLUG runtime.",
         ],
-        `Serial("Python is ready")
+        `Serial("Python is running")
 Serial("Starting robotics")`,
         "Display three different messages.",
         "Which module provides PLUGCode robotics commands?",
@@ -515,7 +253,7 @@ Serial("Finished")`,
         ],
         `speed = 50
 
-Serial("System ready")
+Serial("System started")
 Serial("Speed: " + str(speed))
 
 wait(1)
@@ -572,7 +310,7 @@ wait(2)
 motor.stop()`,
         "Run the motor at speed 25 for one second, then at speed 75 for another second.",
         "Which method changes the motor speed?",
-        ["stop()", "spin()", "pressed()"],
+        ["stop()", "spin()", "run()"],
         1,
         "The spin() method applies the requested motor speed.",
       ),
@@ -708,7 +446,7 @@ blink(0.25)`,
   );
 
   // ==========================================
-  // COURSE 4: MOTORS AND LEDS
+  // COURSE 3: MOTORS AND LEDS
   // ==========================================
 
   const motorsAndLeds = course(
@@ -717,7 +455,7 @@ blink(0.25)`,
     "Hardware output",
     "Intermediate",
     "Develop precise control over virtual motors and lighting.",
-    "python",
+
     [
       lesson(
         "motors-leds-1",
@@ -901,229 +639,7 @@ Serial("Operation complete")`,
   );
 
   // ==========================================
-  // COURSE 5: CONTROLLER PROGRAMMING
-  // ==========================================
-
-  const controller = course(
-    "controller",
-    "Controller Programming",
-    "Controller",
-    "Intermediate",
-    "Create interactive robot programs using the virtual PLUG Controller.",
-    "python",
-    [
-      lesson(
-        "controller-1",
-        "Introduction to the PLUG Controller",
-        "The virtual PLUG Controller provides input buttons that a program can inspect. Controller buttons do not automatically control motors. Your program decides what each button does.",
-        [
-          "Create a Controller object.",
-          "Understand programmable input.",
-          "Detect a button state.",
-        ],
-        `controller = Controller()
-
-Serial("Hold A to activate")
-
-for count in range(100):
-    if controller.pressed("A"):
-        Serial("A pressed")
-        break
-
-    await controllerWait()`,
-        "Change the program to detect button B.",
-        "Do controller buttons automatically move the robot?",
-        ["Yes", "No, the program defines their behavior", "Only button A does"],
-        1,
-        "Controller buttons provide input. Your program determines the actions associated with those inputs.",
-      ),
-
-      lesson(
-        "controller-2",
-        "Understanding controller buttons",
-        "The controller provides directional buttons and letter buttons A through F. Programs refer to these buttons using their supported names.",
-        [
-          "Identify directional buttons.",
-          "Identify letter buttons.",
-          "Check several input states.",
-        ],
-        `controller = Controller()
-
-buttons = [
-    "UP", "DOWN", "LEFT", "RIGHT",
-    "A", "B", "C", "D", "E", "F"
-]
-
-for count in range(100):
-    for button in buttons:
-        if controller.pressed(button):
-            Serial(button)
-
-    await controllerWait()`,
-        "Modify the program to display only directional button names.",
-        "Which is a supported directional button name?",
-        ["NORTH", "TOP", "UP"],
-        2,
-        "UP is the supported name for the upward directional button.",
-      ),
-
-      lesson(
-        "controller-3",
-        "Detecting button presses",
-        "A single pressed() call checks the current button state. To respond continuously, a program must check the controller repeatedly. controllerWait allows the asynchronous runtime to process controller updates between checks.",
-        [
-          "Understand controller polling.",
-          "Use asynchronous controller waits.",
-          "Detect changes in input state.",
-        ],
-        `controller = Controller()
-previous = False
-
-for count in range(300):
-    current = controller.pressed("A")
-
-    if current and not previous:
-        Serial("A was pressed")
-
-    previous = current
-
-    await controllerWait()`,
-        "Detect a new press of button B without repeatedly printing while it is held.",
-        "Why should a controller polling loop use controllerWait?",
-        [
-          "To allow controller updates to be processed",
-          "To increase motor speed",
-          "To erase the previous input state",
-        ],
-        0,
-        "The asynchronous controller wait allows input updates to be processed between polling iterations.",
-      ),
-
-      lesson(
-        "controller-4",
-        "Programming directional controls",
-        "Directional controls can be mapped to motor commands. The program should also define what happens when no direction is pressed, preventing unintended continued movement.",
-        [
-          "Map direction buttons to motor actions.",
-          "Handle positive and negative movement.",
-          "Define an idle state.",
-        ],
-        `controller = Controller()
-motor = Motor(1)
-
-while True:
-    if controller.pressed("UP"):
-        motor.spin(50)
-
-    elif controller.pressed("DOWN"):
-        motor.spin(-50)
-
-    else:
-        motor.stop()
-
-    await controllerWait()`,
-        "Assign LEFT and RIGHT to different motor speeds.",
-        "What should happen when neither direction is pressed?",
-        [
-          "The motor stops",
-          "The motor runs at full speed",
-          "The controller is deleted",
-        ],
-        0,
-        "An explicit idle state prevents the motor from continuing its previous action.",
-        [
-          "Use the editor's Stop control to end the continuous program.",
-          "Do not omit await controllerWait() from the polling loop.",
-        ],
-      ),
-
-      lesson(
-        "controller-5",
-        "Assigning actions to buttons A–F",
-        "Letter buttons can control independent robot features. Separate conditions allow multiple inputs to be processed during the same polling iteration.",
-        [
-          "Assign custom button actions.",
-          "Control independent components.",
-          "Handle simultaneous input.",
-        ],
-        `controller = Controller()
-motor = Motor(1)
-led = LED(2)
-
-while True:
-    if controller.pressed("A"):
-        led.on()
-    else:
-        led.off()
-
-    if controller.pressed("B"):
-        motor.spin(60)
-    else:
-        motor.stop()
-
-    await controllerWait()`,
-        "Assign button C to reverse the motor while keeping A responsible for the LED.",
-        "Why are separate if statements useful here?",
-        [
-          "They allow independent actions",
-          "They prevent every button from working",
-          "They change component ports",
-        ],
-        0,
-        "Independent conditions allow the LED and motor to respond to separate inputs.",
-      ),
-
-      lesson(
-        "controller-6",
-        "Building a remote-controlled robot",
-        "A remote-control program repeatedly reads user input and translates it into component actions. Clear input priorities and a default stopped state make remote-control behavior predictable.",
-        [
-          "Combine controller inputs.",
-          "Coordinate two motors.",
-          "Implement directional priorities.",
-        ],
-        `controller = Controller()
-
-left = Motor(1)
-right = Motor(2)
-
-while True:
-    if controller.pressed("UP"):
-        left.spin(50)
-        right.spin(50)
-
-    elif controller.pressed("DOWN"):
-        left.spin(-50)
-        right.spin(-50)
-
-    elif controller.pressed("LEFT"):
-        left.spin(-30)
-        right.spin(30)
-
-    elif controller.pressed("RIGHT"):
-        left.spin(30)
-        right.spin(-30)
-
-    else:
-        left.stop()
-        right.stop()
-
-    await controllerWait()`,
-        "Add a button that changes the commanded movement speed.",
-        "Why is the final else branch important?",
-        [
-          "It provides an idle state",
-          "It creates another controller",
-          "It disables Python",
-        ],
-        0,
-        "The final else branch stops both motors when no recognized movement input is active.",
-      ),
-    ],
-  );
-
-  // ==========================================
-  // COURSE 6: ADVANCED ROBOTICS
+  // COURSE 4: ADVANCED ROBOTICS
   // ==========================================
 
   const advanced = course(
@@ -1132,7 +648,7 @@ while True:
     "Engineering",
     "Advanced",
     "Develop organized, reusable and predictable robotics algorithms.",
-    "python",
+
     [
       lesson(
         "advanced-1",
@@ -1167,33 +683,32 @@ move(-40, 1)`,
       lesson(
         "advanced-2",
         "Combining conditions and loops",
-        "Loops provide repeated execution, while conditions determine which actions occur during each iteration. Together, they allow a robot to respond continuously to changing inputs.",
+        "Loops repeat a sequence of instructions, while conditions select which actions run. Use both together to create a timed pattern in the simulator.",
         [
           "Combine repeated execution with decisions.",
-          "Process controller input.",
-          "Maintain predictable component states.",
+          "Use a remainder condition to alternate outputs.",
+          "Return components to a predictable final state.",
         ],
-        `controller = Controller()
-led = LED(2)
+        `led = LED(2)
 
-for count in range(300):
-    if controller.pressed("A"):
+for count in range(6):
+    if count % 2 == 0:
         led.on()
     else:
         led.off()
 
-    await controllerWait()
+    wait(0.3)
 
 led.off()`,
-        "Modify the program so that either A or B activates the LED.",
-        "Which structure enables repeated decisions?",
+        "Change the loop so the LED alternates for eight steps.",
+        "What does count % 2 == 0 select?",
         [
-          "A loop containing a condition",
-          "A single variable",
-          "A metadata declaration",
+          "Even count values",
+          "Every two seconds",
+          "Motor port 2",
         ],
         0,
-        "A condition inside a loop is evaluated repeatedly as execution progresses.",
+        "The remainder is zero for even values, so the condition selects every other iteration.",
       ),
 
       lesson(
@@ -1239,37 +754,32 @@ stop_all()`,
       lesson(
         "advanced-4",
         "Understanding program state",
-        "Program state describes information that changes during execution. State variables can represent whether a robot is active, which mode is selected or whether an input was previously pressed.",
+        "Program state describes information that changes as a program runs. A Boolean variable can track whether an output should be active and help keep its behavior predictable.",
         [
           "Represent behavior using Boolean state.",
-          "Detect input transitions.",
-          "Toggle an output state.",
+          "Update state during a sequence.",
+          "Set an output from the current state.",
         ],
-        `controller = Controller()
-led = LED(2)
+        `led = LED(2)
 
 active = False
-previous = False
 
-while True:
-    current = controller.pressed("A")
+for count in range(4):
+    active = not active
 
-    if current and not previous:
-        active = not active
+    if active:
+        led.on()
+    else:
+        led.off()
 
-        if active:
-            led.on()
-        else:
-            led.off()
+    wait(0.5)
 
-    previous = current
-
-    await controllerWait()`,
-        "Use button B to reset the active state to False.",
+led.off()`,
+        "Change the sequence so the LED finishes in the off state.",
         "What does active represent?",
         ["The current program state", "A component port", "A Python import"],
         0,
-        "The active variable records whether the program's controlled feature is enabled.",
+        "The active variable records whether the LED should currently be on.",
       ),
 
       lesson(
@@ -1382,46 +892,33 @@ Serial("Automation complete")`,
       lesson(
         "advanced-8",
         "Final robotics engineering project",
-        "The final project combines the skills developed throughout PLUGCode Learn. Design a robot program with clear behavior, reusable functions, component coordination, input handling and diagnostic feedback.",
+        "Bring together clear behavior, reusable functions, timed movement and component coordination in a complete robotics program.",
         [
           "Apply multiple programming concepts.",
           "Organize a complete robotics project.",
           "Test normal operation and final component states.",
         ],
-        `controller = Controller()
-motor = Motor(1)
+        `motor = Motor(1)
 led = LED(2)
 
 def stop_all():
     motor.stop()
     led.off()
 
-def operate(speed):
+def operate(speed, duration):
     motor.spin(speed)
     led.on()
+    wait(duration)
+    stop_all()
 
-Serial("Robot ready")
+Serial("Project starting")
 
-for count in range(500):
-    if controller.pressed("A"):
-        operate(60)
-
-    elif controller.pressed("B"):
-        operate(-60)
-
-    else:
-        stop_all()
-
-    if controller.pressed("F"):
-        Serial("Exit requested")
-        break
-
-    await controllerWait()
+operate(60, 1)
+operate(-60, 1)
 
 stop_all()
-
 Serial("Project complete")`,
-        "Extend the project with adjustable speed, additional status messages and a distinct LED warning sequence. Document how each controller button works and test every behavior.",
+        "Add a third movement stage at a different speed and make sure all components finish in a safe state.",
         "What makes a complete robotics project reliable?",
         [
           "Predictable behavior, testing and cleanup",
@@ -1440,10 +937,8 @@ Serial("Project complete")`,
 
   window.PLUGCourses = [
     introduction,
-    blocks,
     python,
     motorsAndLeds,
-    controller,
     advanced,
   ];
 

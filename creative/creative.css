@@ -36,6 +36,26 @@ body {
   font-size: 13px;
 }
 
+.discontinued-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  background: #fff7ed;
+  border-bottom: 1px solid #fed7aa;
+  color: #7c2d12;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.discontinued-banner strong {
+  flex: 0 0 auto;
+  color: #9a3412;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
 button,
 input,
 select {
@@ -76,6 +96,12 @@ button:hover,
 
 button:disabled {
   opacity: 0.45;
+  cursor: not-allowed;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
@@ -452,6 +478,13 @@ input[type="checkbox"] {
 
   .toolbar {
     gap: 10px;
+  }
+
+  .discontinued-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 12px;
   }
 
   .project-controls {

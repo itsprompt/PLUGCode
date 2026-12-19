@@ -2,13 +2,13 @@
   "id": "./",
   "name": "PLUGcode",
   "short_name": "PLUGcode",
-  "description": "Robotics coding for kids without physical hardware.",
+  "description": "A browser-based Python IDE with an interactive simulator.",
   "start_url": "./python.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#161c28",
-  "theme_color": "#161c28",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
   "icons": [
     {
       "src": "./icons/icon-192.png",

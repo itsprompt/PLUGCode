@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
 
+  const EDITOR_READ_ONLY = true;
   let project = CreativeProject.create();
   let selectedId = project.sprites[0].id;
   let loadingWorkspace = false;
@@ -8,12 +9,12 @@
   const canvas = $("stage");
 
   const workspace = Blockly.inject("blocklyDiv", {
-    toolbox: CreativeToolbox,
     theme: CreativeTheme,
     renderer: "zelos",
     media: "https://cdn.jsdelivr.net/npm/blockly@11.2.2/media/",
 
-    trashcan: true,
+    readOnly: true,
+    trashcan: false,
     sounds: false,
 
     grid: {
@@ -62,7 +63,7 @@
   }
 
   function saveWorkspace() {
-    if (loadingWorkspace) return;
+    if (EDITOR_READ_ONLY || loadingWorkspace) return;
 
     const sprite = selectedSprite();
 
@@ -357,21 +358,6 @@
     }
   });
 
-  function saveProject() {
-    try {
-      saveWorkspace();
-
-      CreativeProject.save(project);
-
-      setStatus("Project exported");
-    } catch (error) {
-      alert(error.message);
-      setStatus("Unable to save project");
-    }
-  }
-
-  $("saveProject").addEventListener("click", saveProject);
-
   $("runProject").addEventListener("click", () => {
     try {
       saveWorkspace();
@@ -408,20 +394,13 @@
   });
 
   workspace.addChangeListener((event) => {
-    if (loadingWorkspace || event.isUiEvent) {
+    if (EDITOR_READ_ONLY || loadingWorkspace || event.isUiEvent) {
       return;
     }
 
     saveWorkspace();
 
     setStatus("Project modified");
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
-      event.preventDefault();
-      saveProject();
-    }
   });
 
   const observer = new ResizeObserver(() => {

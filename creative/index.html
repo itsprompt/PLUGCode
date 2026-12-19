@@ -15,7 +15,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>PLUGCode Creative</title>
+    <title>PLUGCode Creative - Discontinued Beta</title>
 
     <link rel="stylesheet" href="creative.css" />
     <link rel="icon" href="../newFavicon.png" type="image/png" />
@@ -26,6 +26,14 @@
   </head>
 
   <body>
+    <div class="discontinued-banner" role="status">
+      <strong>BETA - DISCONTINUED</strong>
+      <span>
+        PLUGCode Creative is no longer maintained. The editor is read-only;
+        existing projects can still be opened and played.
+      </span>
+    </div>
+
     <header class="toolbar">
       <div class="brand">
         <a href="../">PLUGCode</a>
@@ -41,11 +49,12 @@
           value="Untitled Project"
           maxlength="80"
           aria-label="Project name"
+          readonly
         />
 
-        <button id="newProject">New</button>
+        <button id="newProject" disabled>New</button>
         <button id="openProject">Open</button>
-        <button id="saveProject">Save</button>
+        <button id="saveProject" disabled>Save</button>
 
         <input id="projectFile" type="file" accept=".plugcreative" hidden />
       </div>
@@ -89,37 +98,37 @@
           <div class="properties">
             <label class="wide">
               Name
-              <input id="spriteName" type="text" maxlength="60" />
+              <input id="spriteName" type="text" maxlength="60" readonly />
             </label>
 
             <label>
               X
-              <input id="spriteX" type="number" />
+              <input id="spriteX" type="number" readonly />
             </label>
 
             <label>
               Y
-              <input id="spriteY" type="number" />
+              <input id="spriteY" type="number" readonly />
             </label>
 
             <label>
               Direction
-              <input id="spriteDirection" type="number" />
+              <input id="spriteDirection" type="number" readonly />
             </label>
 
             <label>
               Size (%)
-              <input id="spriteSize" type="number" min="1" max="500" />
+              <input id="spriteSize" type="number" min="1" max="500" readonly />
             </label>
 
             <label>
               Color
-              <input id="spriteColor" type="color" />
+              <input id="spriteColor" type="color" disabled />
             </label>
 
             <label>
               Shape
-              <select id="spriteShape">
+              <select id="spriteShape" disabled>
                 <option value="flower">Flower</option>
                 <option value="circle">Circle</option>
                 <option value="square">Square</option>
@@ -128,7 +137,7 @@
             </label>
 
             <label class="checkbox-label wide">
-              <input id="spriteVisible" type="checkbox" />
+              <input id="spriteVisible" type="checkbox" disabled />
               Visible
             </label>
           </div>
@@ -139,8 +148,8 @@
             <span>Sprites</span>
 
             <div class="panel-actions">
-              <button id="addSprite">Add</button>
-              <button id="deleteSprite">Delete</button>
+              <button id="addSprite" disabled>Add</button>
+              <button id="deleteSprite" disabled>Delete</button>
             </div>
           </div>
 
@@ -154,7 +163,12 @@
 
           <div class="background-controls">
             <label for="backgroundColor">Stage color</label>
-            <input id="backgroundColor" type="color" value="#ffffff" />
+            <input
+              id="backgroundColor"
+              type="color"
+              value="#ffffff"
+              disabled
+            />
           </div>
         </section>
       </aside>

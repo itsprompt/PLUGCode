@@ -15,25 +15,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="newFavicon.png" type="image/png" />
-    <title>PLUGCode - Create, Program and Play</title>
-
+    <title>PLUGCode - Robotics Coding in Your Browser</title>
     <meta
       name="description"
-      content="PLUGCode is a free browser-based programming platform for robotics, games, animations and interactive projects. Learn, create and share with Python and visual programming."
+      content="Learn robotics programming with Python. Control virtual motors and LEDs, run your code, and watch a robot respond in the browser."
     />
-
     <meta name="robots" content="index, follow" />
-
     <link rel="canonical" href="https://itsprompt.github.io/PLUGcode/" />
     <link rel="stylesheet" href="landing.css" />
 
-    <meta property="og:title" content="PLUGCode - Create, Program and Play" />
-
+    <meta property="og:title" content="PLUGCode - Robotics Coding in Your Browser" />
     <meta
       property="og:description"
-      content="One platform. Endless possibilities. Program robots, create games and share your ideas."
+      content="Program a virtual robot with Python and see your code come to life."
     />
-
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://itsprompt.github.io/PLUGcode/" />
 
@@ -41,9 +36,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "PLUGCode",
+        "name": "PLUGCode Robotics",
         "url": "https://itsprompt.github.io/PLUGcode/",
-        "description": "A free browser-based programming platform for robotics, creative coding, games, animations and interactive projects.",
+        "description": "A browser-based robotics programming environment with Python, virtual motors and LEDs, and an interactive robot simulator.",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
@@ -64,86 +59,75 @@
 
         <div class="nav-links">
           <a href="#robotics">Robotics</a>
-          <a href="#creative">Creative</a>
-          <a href="creative/play/">Play</a>
-          <a href="#education">Education</a>
-          <a href="learn/">Learn</a>
+          <a href="#features">Features</a>
+          <a href="#learn">Learn</a>
           <a href="#faq">FAQ</a>
         </div>
 
-        <a class="button primary" href="#environments"> Get Started </a>
+        <a class="button primary" href="python.html">Start coding</a>
       </nav>
     </header>
 
     <main>
-      <!-- Hero -->
-
       <section class="hero">
-        <span class="eyebrow">THE CREATIVE PROGRAMMING PLATFORM</span>
+        <span class="eyebrow">ROBOTICS CODING FOR EVERYONE</span>
 
         <h1>
-          Your ideas. Your code.<br />
-          <span>Endless possibilities.</span>
+          Program a robot.<br />
+          <span>Watch it move.</span>
         </h1>
 
         <p>
-          Program virtual robots, build interactive games, explore your
-          creativity and bring your ideas to life with PLUGCode.
+          Learn robotics by writing Python code and running it against a
+          virtual robot, right in your browser.
         </p>
 
         <div class="hero-actions">
-          <a class="button primary" href="#environments"> Start Creating </a>
-
-          <a class="button secondary" href="creative/play/"> Play a Project </a>
+          <a class="button primary" href="python.html">Start coding</a>
+          <a class="button secondary" href="learn/">Explore lessons</a>
         </div>
 
-        <p class="hero-note">Free to use. No installation required.</p>
+        <p class="hero-note">Free to use. No physical robot required.</p>
       </section>
 
-      <!-- Programming Environments -->
-
-      <section class="section" id="environments">
+      <section class="section" id="robotics">
         <div class="section-heading">
-          <span class="eyebrow">EXPLORE PLUGCODE</span>
-
-          <h2>Two environments. One platform.</h2>
-
-          <p>Choose what you want to create and start programming.</p>
+          <span class="eyebrow">PLUGCODE ROBOTICS</span>
+          <h2>Real code. Virtual robot. Immediate feedback.</h2>
+          <p>
+            Practice robotics programming with Python commands for motors and
+            LEDs, then see the virtual robot respond as your program runs.
+          </p>
         </div>
 
         <div class="environment-grid">
-          <!-- Robotics -->
-
-          <article class="environment-card" id="robotics">
+          <article class="environment-card">
             <div class="environment-label">
-              <span class="eyebrow">ROBOTICS</span>
+              <span class="eyebrow">ROBOTICS PROGRAMMING</span>
             </div>
 
-            <h2>PLUGCode Robotics</h2>
-
+            <h2>Build your first robot program</h2>
             <p>
-              Learn real robotics programming using virtual motors, LEDs,
-              programmable controllers and Python or visual blocks.
+              Write Python in the editor, press Run, and watch your code
+              control the robot simulator alongside your workspace.
             </p>
 
-            <div class="environment-preview robotics-preview">
+            <div class="environment-preview ide-preview">
               <div class="editor-window">
                 <div class="editor-header">
-                  <span>PLUGCode Robotics</span>
-                  <span>Python</span>
+                  <span>main.py</span>
+                  <span>Robot program</span>
                 </div>
 
                 <div class="editor-content">
-                  <pre><code><span class="comment"># Your first robot</span>
+                  <pre><code><span class="comment"># Move a motor and light an LED</span>
 
 motor = <span class="function">Motor</span>(1)
 led = <span class="function">LED</span>(2)
 
-motor.spin(100)
 led.on()
-
+motor.spin(60)
 <span class="function">wait</span>(2)
-
 motor.stop()
 led.off()</code></pre>
                 </div>
@@ -151,400 +135,151 @@ led.off()</code></pre>
             </div>
 
             <div class="environment-actions">
-              <a class="button primary" href="python.html">
-                Start with Python
-              </a>
-
-              <a class="button secondary" href="blocks.html">
-                Start with Blocks
-              </a>
-            </div>
-          </article>
-
-          <!-- Creative -->
-
-          <article class="environment-card" id="creative">
-            <div class="environment-label">
-              <span class="eyebrow">CREATIVE</span>
-              <span class="new-badge">BETA</span>
-            </div>
-
-            <h2>PLUGCode Creative</h2>
-
-            <p>
-              Build your own games, animations and interactive stories. Turn
-              your imagination into playable projects and share them with your
-              friends.
-            </p>
-
-            <div class="environment-preview creative-preview">
-              <div class="creative-stage">
-                <svg
-                  viewBox="0 0 480 240"
-                  xmlns="http://www.w3.org/2000/svg"
-                  role="img"
-                  aria-label="Illustration of a platform game"
-                >
-                  <rect width="480" height="240" fill="#e8efff" />
-
-                  <circle cx="400" cy="45" r="23" fill="#f8ce69" />
-
-                  <rect
-                    x="40"
-                    y="65"
-                    width="85"
-                    height="22"
-                    rx="11"
-                    fill="#ffffff"
-                  />
-
-                  <rect
-                    x="280"
-                    y="90"
-                    width="100"
-                    height="22"
-                    rx="11"
-                    fill="#ffffff"
-                  />
-
-                  <rect x="0" y="208" width="480" height="32" fill="#69b88a" />
-
-                  <rect
-                    x="125"
-                    y="155"
-                    width="105"
-                    height="16"
-                    rx="4"
-                    fill="#4268c7"
-                  />
-
-                  <rect
-                    x="285"
-                    y="115"
-                    width="100"
-                    height="16"
-                    rx="4"
-                    fill="#4268c7"
-                  />
-
-                  <rect
-                    x="155"
-                    y="115"
-                    width="36"
-                    height="40"
-                    rx="10"
-                    fill="#f59e0b"
-                  />
-
-                  <circle cx="165" cy="129" r="3" fill="#182230" />
-                  <circle cx="181" cy="129" r="3" fill="#182230" />
-
-                  <circle cx="305" cy="92" r="9" fill="#f8ce69" />
-                  <circle cx="335" cy="92" r="9" fill="#f8ce69" />
-                  <circle cx="365" cy="92" r="9" fill="#f8ce69" />
-                </svg>
-              </div>
-            </div>
-
-            <div class="environment-actions">
-              <a class="button primary" href="creative/"> Try Creative </a>
-
-              <a class="button secondary" href="creative/play/">
-                Play a Project
-              </a>
+              <a class="button primary" href="python.html">Open the robotics editor</a>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- Features -->
-
       <section class="section" id="features">
         <div class="section-heading">
-          <span class="eyebrow">FEATURES</span>
-
-          <h2>Everything you need to bring ideas to life.</h2>
-
-          <p>
-            Explore programming through robotics, creativity and interactive
-            experiences.
-          </p>
+          <span class="eyebrow">LEARN BY BUILDING</span>
+          <h2>Robotics concepts you can try yourself.</h2>
         </div>
 
         <div class="feature-grid">
           <article class="feature">
             <span class="feature-number">01</span>
-
-            <h3>Python Programming</h3>
-
+            <h3>Program in Python</h3>
             <p>
-              Write real Python programs using a professional code editor and
-              dedicated robotics programming commands.
+              Use real Python syntax with robotics commands for motors, LEDs,
+              timing, and output.
             </p>
           </article>
 
           <article class="feature">
             <span class="feature-number">02</span>
-
-            <h3>Visual Programming</h3>
-
+            <h3>Control virtual hardware</h3>
             <p>
-              Build programs using drag-and-drop blocks without needing to
-              memorize programming syntax.
+              Experiment with motor speed, direction, LEDs, and controller
+              inputs without connecting a physical robot.
             </p>
           </article>
 
           <article class="feature">
             <span class="feature-number">03</span>
-
-            <h3>Virtual Robotics</h3>
-
+            <h3>See the robot respond</h3>
             <p>
-              Experiment with virtual motors, LEDs and programmable controllers
-              without physical hardware.
+              Run a program and follow the robot's movement and LED state in
+              the built-in simulator.
             </p>
           </article>
 
           <article class="feature">
             <span class="feature-number">04</span>
-
-            <h3>Creative Projects</h3>
-
+            <h3>Organize your programs</h3>
             <p>
-              Design games, animations and interactive experiences using
-              PLUGCode Creative.
+              Keep scripts and project files together, and choose which Python
+              file to run.
             </p>
           </article>
 
           <article class="feature">
             <span class="feature-number">05</span>
-
-            <h3>Programming Explainer</h3>
-
+            <h3>Get useful feedback</h3>
             <p>
-              Understand common Python errors through beginner-friendly
-              explanations in PLUGCode Robotics.
+              Review program output and clear error messages as you test and
+              improve your code.
             </p>
           </article>
 
           <article class="feature">
             <span class="feature-number">06</span>
-
-            <h3>Browser-Based Programming</h3>
-
+            <h3>Learn at your own pace</h3>
             <p>
-              Open PLUGCode directly in your browser without installing
-              additional programming software.
+              Follow guided lessons and practice core programming ideas
+              through robotics activities.
             </p>
           </article>
         </div>
       </section>
 
-      <!-- Creative Project Sharing -->
-
-      <section class="section" id="sharing">
-        <div class="section-heading">
-          <span class="eyebrow">CREATE AND SHARE</span>
-
-          <h2>Your creations are meant to be played.</h2>
-
-          <p>
-            Share your Creative projects with friends using PLUGCode Creative
-            project files.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature">
-            <span class="feature-number">STEP 01</span>
-
-            <h3>Create</h3>
-
-            <p>
-              Build your own game, animation or interactive project using the
-              PLUGCode Creative editor.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-number">STEP 02</span>
-
-            <h3>Save and Share</h3>
-
-            <p>
-              Save your project as a .plugcreative file and send it to your
-              friends using your preferred sharing method.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-number">STEP 03</span>
-
-            <h3>Play</h3>
-
-            <p>
-              Open the Creative Player, select a .plugcreative file and play the
-              project directly in your browser.
-            </p>
-          </article>
-        </div>
-
+      <section class="education" id="learn">
+        <span class="eyebrow">START LEARNING</span>
+        <h2>From your first command to your own robot logic.</h2>
+        <p>
+          Explore lessons, practice Python, and build up your robotics
+          programming skills one step at a time.
+        </p>
         <div class="hero-actions">
-          <a class="button primary" href="creative/"> Create a Project </a>
-
-          <a class="button secondary" href="creative/play/">
-            Open Creative Player
-          </a>
+          <a class="button primary" href="learn/">Explore robotics lessons</a>
+          <a class="button secondary" href="python.html">Open the editor</a>
         </div>
       </section>
-
-      <!-- Education -->
-
-      <section class="education" id="education">
-        <span class="eyebrow">BUILT FOR EDUCATION</span>
-
-        <h2>Learning through programming and creativity.</h2>
-
-        <p>
-          PLUGCode helps students explore programming, computational thinking,
-          robotics and creative problem-solving.
-        </p>
-
-        <p>
-          Teachers can introduce programming concepts through visual blocks,
-          robotics activities and creative projects before transitioning
-          students to text-based programming.
-        </p>
-
-        <a class="button primary" href="#environments"> Explore PLUGCode </a>
-      </section>
-
-      <!-- Frequently Asked Questions -->
 
       <section class="section faq" id="faq">
         <div class="section-heading">
           <span class="eyebrow">FAQ</span>
-
           <h2>Frequently asked questions</h2>
         </div>
 
         <details>
           <summary>What is PLUGCode?</summary>
-
           <p>
-            PLUGCode is a free browser-based programming platform with dedicated
-            environments for robotics and creative programming.
+            PLUGCode is a browser-based robotics coding environment. Write
+            Python programs for virtual robot hardware and see them run in an
+            interactive simulator.
           </p>
         </details>
 
         <details>
-          <summary>What is PLUGCode Robotics?</summary>
-
+          <summary>Do I need a physical robot?</summary>
           <p>
-            PLUGCode Robotics is a virtual robotics programming environment that
-            supports Python, visual blocks, virtual motors, LEDs and
-            programmable controllers.
+            No. The built-in simulator lets you experiment with virtual motors
+            and LEDs using only a web browser.
           </p>
         </details>
 
         <details>
-          <summary>What is PLUGCode Creative?</summary>
-
+          <summary>What programming language does it use?</summary>
           <p>
-            PLUGCode Creative is an environment for building games, animations
-            and interactive projects through visual programming.
+            PLUGCode uses Python with robotics commands for controlling motors,
+            LEDs, and other virtual hardware.
           </p>
         </details>
 
         <details>
           <summary>Is PLUGCode free?</summary>
-
-          <p>Yes. PLUGCode is free to use.</p>
-        </details>
-
-        <details>
-          <summary>Do I need a physical robot?</summary>
-
-          <p>
-            No. PLUGCode Robotics provides a virtual environment for robotics
-            programming and experimentation.
-          </p>
-        </details>
-
-        <details>
-          <summary>How do I share a Creative project?</summary>
-
-          <p>
-            Save your project as a .plugcreative file and send it to your
-            friends. They can open the file using the PLUGCode Creative Player.
-          </p>
-        </details>
-
-        <details>
-          <summary>How do I play a Creative project?</summary>
-
-          <p>
-            Visit the
-            <a href="creative/play/">Creative Player</a>, select a .plugcreative
-            file and start playing.
-          </p>
-        </details>
-
-        <details>
-          <summary>Do I need an account to share projects?</summary>
-
-          <p>
-            No. Creative projects can be shared directly as files without
-            requiring an account.
-          </p>
+          <p>Yes. PLUGCode is free to use in your browser.</p>
         </details>
 
         <details>
           <summary>Can beginners use PLUGCode?</summary>
-
           <p>
-            Yes. Beginners can learn through visual programming blocks and
-            explore Python as their skills develop.
-          </p>
-        </details>
-
-        <details>
-          <summary>Can I use PLUGCode on a tablet?</summary>
-
-          <p>
-            PLUGCode Robotics supports computers, tablets and mobile devices
-            through a web browser.
+            Yes. Guided lessons and immediate simulator feedback help beginners
+            learn programming and robotics concepts.
           </p>
         </details>
       </section>
 
-      <!-- Final Call to Action -->
-
       <section class="cta">
-        <h2>What will you create?</h2>
-
-        <p>Build a robot. Create a game. Bring your ideas to life.</p>
-
+        <h2>Ready to make a robot move?</h2>
+        <p>Write your first program and see what it can do.</p>
         <div class="hero-actions">
-          <a class="button primary" href="python.html"> Start Robotics </a>
-
-          <a class="button secondary" href="creative/"> Try Creative </a>
+          <a class="button primary" href="python.html">Start robotics coding</a>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-
     <footer>
       <div>
         <strong>PLUGCode</strong>
-        <p>Create. Program. Play.</p>
+        <p>Robotics coding in your browser.</p>
       </div>
 
       <div class="footer-links">
-        <a href="#robotics">Robotics</a>
-        <a href="#creative">Creative</a>
-        <a href="creative/play/">Creative Player</a>
+        <a href="python.html">Robotics editor</a>
+        <a href="learn/">Robotics lessons</a>
       </div>
 
       <span>Apache License 2.0</span>
