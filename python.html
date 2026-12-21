@@ -12,6 +12,7 @@
       }
       gtag("js", new Date());
     </script>
+    <script src="/PLUGCode/updater.js" defer></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PLUGCode Python IDE</title>
@@ -26,10 +27,7 @@
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
 
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="default"
-    />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
   </head>
@@ -67,7 +65,8 @@
     <div class="workspace python-workspace">
       <div id="editor"></div>
 
-      <iframe id="simuFrame" src="simu.html" title="PLUGCode Simulator"> </iframe>
+      <iframe id="simuFrame" src="simu.html" title="PLUGCode Simulator">
+      </iframe>
       <section class="console">
         <div class="console-title">
           <span>OUTPUT</span>
