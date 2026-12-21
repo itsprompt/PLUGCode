@@ -38,6 +38,7 @@
       <div class="controls">
         <button id="connect">Connect</button>
         <button id="run">Run</button>
+        <button id="debugStep" title="Debug / Step">Debug</button>
         <button id="stop">Stop</button>
         <button id="openController">Controller</button>
         <button id="toggleConsole" aria-expanded="true">Output</button>
@@ -77,6 +78,10 @@
           >
             &times;
           </button>
+        </div>
+        <div id="varWatcher" class="var-watcher" hidden>
+          <div class="var-watcher-title">VARIABLES</div>
+          <div id="varWatcherList" class="var-watcher-list"></div>
         </div>
         <pre id="output"></pre>
       </section>

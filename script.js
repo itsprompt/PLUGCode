@@ -9,7 +9,63 @@ const output = document.getElementById("output");
 const status = document.getElementById("status");
 const connectButton = document.getElementById("connect");
 const runButton = document.getElementById("run");
+const debugStepButton = document.getElementById("debugStep");
 const stopButton = document.getElementById("stop");
+const varWatcher = document.getElementById("varWatcher");
+const varWatcherList = document.getElementById("varWatcherList");
+
+let debugMode = false;
+let debugPaused = false;
+let startingDebug = false;
+let debugDecorations = [];
+
+function highlightDebugLine(line) {
+  if (!editor || typeof monaco === "undefined") return;
+  if (!line) {
+    debugDecorations = editor.deltaDecorations(debugDecorations, []);
+    return;
+  }
+  debugDecorations = editor.deltaDecorations(debugDecorations, [
+    {
+      range: new monaco.Range(line, 1, line, 1),
+      options: {
+        isWholeLine: true,
+        className: "debug-active-line",
+      },
+    },
+  ]);
+  editor.revealLineInCenterIfOutsideViewport(line);
+}
+
+function renderVarWatcher(vars) {
+  if (!varWatcher || !varWatcherList) return;
+  varWatcher.hidden = false;
+  const entries = Object.entries(vars || {});
+  if (entries.length === 0) {
+    varWatcherList.innerHTML = `<div class="var-watcher-empty">No local variables</div>`;
+    return;
+  }
+  varWatcherList.innerHTML = entries
+    .map(
+      () =>
+        `<div class="var-watcher-row"><span class="var-watcher-name"></span><span class="var-watcher-val"></span></div>`,
+    )
+    .join("");
+  const rows = varWatcherList.querySelectorAll(".var-watcher-row");
+  entries.forEach(([k, v], i) => {
+    rows[i].querySelector(".var-watcher-name").textContent = k;
+    rows[i].querySelector(".var-watcher-val").textContent = v;
+  });
+}
+
+function resetDebugUI() {
+  debugMode = false;
+  debugPaused = false;
+  startingDebug = false;
+  highlightDebugLine(null);
+  if (varWatcher) varWatcher.hidden = true;
+  if (varWatcherList) varWatcherList.innerHTML = "";
+}
 function playAudio(method, ...args) {
   try {
     const result = window.PLUGAudio?.[method]?.(...args);
@@ -98,6 +154,11 @@ function setStatus(message, state = "idle") {
 function updateControls() {
   connectButton.disabled = connecting;
   runButton.disabled = !PLUG.connected || PLUG.running || connecting;
+  if (debugStepButton) {
+    debugStepButton.disabled =
+      !PLUG.connected || connecting || (PLUG.running && !(debugMode && debugPaused));
+    debugStepButton.textContent = PLUG.running && debugMode ? "Step" : "Debug";
+  }
 
   stopButton.disabled = !PLUG.running;
 }
@@ -540,6 +601,144 @@ async def execute_script(source, filename="main.py"):
             "line": line,
             "traceback": traceback.format_exc(),
         })
+
+from js import waitForDebugStep
+
+class _StepTransformer(ast.NodeTransformer):
+    def _wrap_body(self, stmts):
+        out = []
+        for stmt in stmts:
+            stmt = self.visit(stmt)
+            lineno = getattr(stmt, "lineno", 1)
+            step_call = ast.Expr(
+                value=ast.Await(
+                    value=ast.Call(
+                        func=ast.Name(id="__plug_step__", ctx=ast.Load()),
+                        args=[
+                            ast.Constant(value=lineno),
+                            ast.Call(
+                                func=ast.Name(id="locals", ctx=ast.Load()),
+                                args=[],
+                                keywords=[],
+                            ),
+                        ],
+                        keywords=[],
+                    )
+                )
+            )
+            ast.copy_location(step_call, stmt)
+            out.append(step_call)
+            out.append(stmt)
+        return out
+
+    def visit_Module(self, node):
+        node.body = self._wrap_body(node.body)
+        return node
+
+    def visit_If(self, node):
+        node.body = self._wrap_body(node.body)
+        node.orelse = self._wrap_body(node.orelse)
+        return node
+
+    def visit_For(self, node):
+        node.body = self._wrap_body(node.body)
+        node.orelse = self._wrap_body(node.orelse)
+        return node
+
+    def visit_AsyncFor(self, node):
+        node.body = self._wrap_body(node.body)
+        node.orelse = self._wrap_body(node.orelse)
+        return node
+
+    def visit_While(self, node):
+        node.body = self._wrap_body(node.body)
+        node.orelse = self._wrap_body(node.orelse)
+        return node
+
+    def visit_With(self, node):
+        node.body = self._wrap_body(node.body)
+        return node
+
+    def visit_AsyncWith(self, node):
+        node.body = self._wrap_body(node.body)
+        return node
+
+    def visit_Try(self, node):
+        node.body = self._wrap_body(node.body)
+        node.orelse = self._wrap_body(node.orelse)
+        node.finalbody = self._wrap_body(node.finalbody)
+        for handler in node.handlers:
+            handler.body = self._wrap_body(handler.body)
+        return node
+
+async def __plug_step__(line, local_vars):
+    filtered = {}
+    for k, v in local_vars.items():
+        if k.startswith("_") or k in ("plug", "json", "sys", "ast", "asyncio"):
+            continue
+        if callable(v) and not hasattr(v, "__dict__"):
+            continue
+        if type(v).__name__ in ("module", "function", "coroutine"):
+            continue
+        try:
+            r = repr(v)
+            if len(r) > 80:
+                r = r[:77] + "..."
+            filtered[k] = r
+        except Exception:
+            filtered[k] = "<unprintable>"
+    await waitForDebugStep(line, json.dumps(filtered))
+
+async def debug_script(source, filename="main.py"):
+    device_ports.clear()
+    emit_simu("reset")
+
+    namespace = {
+        "__name__": "__main__",
+        "__file__": filename,
+        "__plug_step__": __plug_step__,
+    }
+
+    try:
+        tree = ast.parse(source, filename=filename)
+        tree = _StepTransformer().visit(tree)
+        ast.fix_missing_locations(tree)
+        compiled = compile(
+            tree,
+            filename,
+            "exec",
+            flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT
+        )
+
+        result = eval(compiled, namespace)
+
+        if asyncio.iscoroutine(result):
+            await result
+
+        return json.dumps({
+            "success": True,
+            "exitCode": 0,
+        })
+
+    except BaseException as error:
+        frames = traceback.extract_tb(error.__traceback__)
+        user_frames = [
+            frame for frame in frames
+            if frame.filename == filename
+        ]
+        line = (
+            user_frames[-1].lineno
+            if user_frames
+            else getattr(error, "lineno", 1)
+        )
+        return json.dumps({
+            "success": False,
+            "exitCode": 1,
+            "message": str(error),
+            "type": type(error).__name__,
+            "line": line,
+            "traceback": traceback.format_exc(),
+        })
 `;
 
 // ==================================================
@@ -557,6 +756,19 @@ const workerSource = `
 let python = null;
 let activeExecution = null;
 let controllerState = {};
+let debugStepResolve = null;
+
+self.waitForDebugStep = function(line, varsJson) {
+  self.postMessage({
+    type: "debug_pause",
+    id: activeExecution,
+    line,
+    vars: JSON.parse(varsJson),
+  });
+  return new Promise((resolve) => {
+    debugStepResolve = resolve;
+  });
+};
 
 self.isControllerPressed = function(button) {
   return controllerState[button] === true;
@@ -632,6 +844,15 @@ self.onmessage = async function(event) {
 
     activeExecution = data.id;
 
+    if (data.type === "debug_step") {
+      if (debugStepResolve) {
+        const resolve = debugStepResolve;
+        debugStepResolve = null;
+        resolve();
+      }
+      return;
+    }
+
     if (data.type === "validate") {
       const validate = python.globals.get("validate_script");
 
@@ -695,7 +916,7 @@ self.onmessage = async function(event) {
         }
       }
 
-      const execute = python.globals.get("execute_script");
+      const execute = python.globals.get(data.debug ? "debug_script" : "execute_script");
 
       try {
         const task = execute(data.code, data.filename || "main.py");
@@ -1405,6 +1626,7 @@ function validateChallengeEvents(challengeId, succeeded) {
 
 function finishExecution(message, state = "ready") {
   PLUG.running = false;
+  resetDebugUI();
 
   setStatus(message, state);
   updateControls();
@@ -1416,6 +1638,7 @@ function finishExecution(message, state = "ready") {
 
 function disconnectRuntime() {
   executionId++;
+  resetDebugUI();
 
   if (worker) {
     worker.terminate();
@@ -1606,10 +1829,19 @@ function handleWorkerMessage(event) {
         code: activeCode,
         filename: activeSourcePath,
         files: activeProjectFiles,
+        debug: debugMode,
       });
 
       break;
     }
+
+    case "debug_pause":
+      debugPaused = true;
+      setStatus(`Paused at line ${data.line}`, "busy");
+      updateControls();
+      highlightDebugLine(data.line);
+      renderVarWatcher(data.vars);
+      break;
 
     case "stdout":
       terminalWrite(data.message);
@@ -1746,6 +1978,9 @@ runButton.addEventListener("click", async () => {
   }
 
   if (PLUG.running) return;
+  debugMode = startingDebug;
+  startingDebug = false;
+  debugPaused = false;
 
   clearTerminal();
   clearDiagnostics();
@@ -1844,6 +2079,23 @@ runButton.addEventListener("click", async () => {
 // ==================================================
 // STOP BUTTON
 // ==================================================
+
+if (debugStepButton) {
+  debugStepButton.addEventListener("click", () => {
+    if (!PLUG.connected || connecting) return;
+    if (PLUG.running && debugMode && debugPaused && worker) {
+      debugPaused = false;
+      setStatus("Stepping...", "busy");
+      updateControls();
+      worker.postMessage({ type: "debug_step" });
+      return;
+    }
+    if (!PLUG.running) {
+      startingDebug = true;
+      runButton.click();
+    }
+  });
+}
 
 stopButton.addEventListener("click", () => {
   if (!PLUG.running) return;
