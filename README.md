@@ -1,4 +1,4 @@
-# PLUGcode
+# PLUGCode
 
 **Real robotics programming. No robot required.**
 
