@@ -1,0 +1,271 @@
+/* PLUGCode Unified Editor */
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-link {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.lang-tabs {
+  display: inline-flex;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-tab {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.lang-tab.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.stage-panel {
+  box-shadow: inset 4px 0 0 #059669;
+}
+
+.header-nav-link,
+.project-switcher {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.btn-run {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+}
+
+.controls #toggleCodePreview[aria-expanded="true"] {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.controls #toggleCodePreview {
+  flex: 0 0 auto;
+  min-width: 84px;
+  padding-inline: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.editor-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  background: var(--bg);
+}
+
+.stage-panel {
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  min-height: 0;
+  display: flex;
+}
+
+.stage-panel #simuFrame {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  border: none;
+}
+
+.editor-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane-host {
+  position: absolute;
+  inset: 0;
+}
+
+.pane-host[hidden] {
+  display: none !important;
+}
+
+/* Floating Output */
+.floating-console {
+  position: fixed;
+  left: 16px;
+  bottom: 44px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: 300px;
+  z-index: 60;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-console[hidden] {
+  display: none !important;
+}
+
+.console-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Colorful Kid-Friendly Blockly Toolbox */
+.blocklyToolbox,
+.blocklyToolboxDiv {
+  background-color: #ffffff !important;
+  border-right: 1px solid var(--border) !important;
+  padding: 12px 10px !important;
+  min-width: 185px !important;
+}
+
+.blocklyToolboxCategory,
+.blocklyTreeRow {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  padding: 5px 12px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-left: 6px solid var(--category-color) !important;
+  cursor: pointer;
+}
+
+.blocklyToolboxCategory:hover,
+.blocklyTreeRow:hover {
+  background-color: #eff6ff !important;
+}
+
+.blocklyToolboxCategoryLabel,
+.blocklyTreeLabel {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: var(--font-ui) !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  color: var(--category-color) !important;
+}
+
+.plugcode-category-icon {
+  display: inline-grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  background: transparent;
+  color: var(--category-color);
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.blocklyToolboxCategorySelected,
+.blocklyTreeSelected {
+  background-color: #eaf1ff !important;
+}
+
+.floating-code-preview {
+  position: fixed;
+  right: 16px;
+  bottom: 42px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(48vh, 420px);
+  overflow: hidden;
+  border: 1px solid #93c5fd;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24);
+}
+
+.floating-code-preview[hidden] {
+  display: none !important;
+}
+
+.code-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.code-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.code-preview-actions button {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.code-preview-actions button[aria-pressed="true"] {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+#closeCodePreview {
+  min-width: 28px;
+  padding: 0;
+  font-size: 19px;
+}
+
+#liveCodeOutput {
+  min-height: 72px;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  font: 12px/1.7 var(--font-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+body .blocklyFlyoutBackground {
+  fill: #f8fafc !important;
+  fill-opacity: 0.96 !important;
+}

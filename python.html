@@ -33,9 +33,18 @@
   </head>
   <body>
     <header>
-      <strong>PLUGCode</strong>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <strong>PLUGCode</strong>
+        <div class="lang-tabs" role="tablist" aria-label="Programming Language" style="display:inline-flex;background:var(--surface-raised);border:1px solid var(--border);border-radius:999px;padding:2px;gap:2px;">
+          <a href="blocks.html" style="padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--text-secondary);text-decoration:none;">Blocks</a>
+          <a href="javascript.html" style="padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--text-secondary);text-decoration:none;">JavaScript</a>
+          <a href="python.html" style="padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--accent);color:#fff;text-decoration:none;">Python</a>
+        </div>
+      </div>
 
       <div class="controls">
+        <a class="header-nav-link" href="projects.html" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);text-decoration:none;font-size:12.5px;font-weight:600;">Projects</a>
+        <button id="boardPickerBtn" title="Choose Robotics Board">Board: PLUG Robot</button>
         <button id="connect">Connect</button>
         <button id="run">Run</button>
         <button id="debugStep" title="Debug / Step">Debug</button>
@@ -91,6 +100,35 @@
       <span id="status">Disconnected</span>
       <span>UTF-8</span>
     </footer>
+    <dialog id="boardPickerDialog" aria-labelledby="boardPickerTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 id="boardPickerTitle" style="margin:0;">Choose Robotics Board</h3>
+        <button id="closeBoardPicker" aria-label="Close" style="border:none;background:transparent;font-size:20px;cursor:pointer;">&times;</button>
+      </div>
+      <div id="boardPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+        <button type="button" class="board-card-btn" data-board="plug">
+          <img src="assets/robot-led-on.png" alt="PLUG Robot" class="board-card-thumb" />
+          <strong>PLUG Robot</strong><small>Motors, LEDs, Serial</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="microbit">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="8" y="6" width="64" height="48" rx="8" fill="#1e293b"/><rect x="28" y="16" width="24" height="22" rx="2" fill="#ef4444" opacity="0.85"/><circle cx="18" cy="28" r="5" fill="#94a3b8"/><circle cx="62" cy="28" r="5" fill="#94a3b8"/></svg>
+          <strong>BBC micro:bit</strong><small>5x5 LED Matrix, Pins</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="arduino">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="6" y="8" width="68" height="44" rx="6" fill="#0284c7"/><rect x="10" y="16" width="12" height="16" rx="2" fill="#cbd5e1"/><rect x="30" y="24" width="28" height="12" rx="2" fill="#1e293b"/><circle cx="62" cy="18" r="4" fill="#facc15"/></svg>
+          <strong>Arduino Uno</strong><small>Digital/PWM, Serial</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="esp32">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="14" y="6" width="52" height="48" rx="6" fill="#334155"/><rect x="24" y="10" width="32" height="18" rx="3" fill="#cbd5e1"/><rect x="20" y="34" width="40" height="8" rx="2" fill="#8b5cf6"/></svg>
+          <strong>ESP32</strong><small>GPIO, PWM, Wi-Fi/BLE</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="pico">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="16" y="6" width="48" height="48" rx="5" fill="#15803d"/><rect x="30" y="22" width="20" height="16" rx="2" fill="#1e293b"/><circle cx="26" cy="15" r="4" fill="#4ade80"/></svg>
+          <strong>Raspberry Pi Pico</strong><small>RP2040 GPIO &amp; LED</small>
+        </button>
+      </div>
+    </dialog>
+
     <!-- PLUGCODE EXPLAINER -->
 
     <dialog
@@ -149,7 +187,6 @@
     <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
 
     <script src="progress.js"></script>
-    <script src="learn/challenges.js"></script>
     <script src="plug.js"></script>
     <script src="audio.js"></script>
     <script src="explainer.js"></script>
@@ -158,5 +195,61 @@
     <script src="script.js"></script>
     <script src="responsive.js"></script>
     <script src="controller.js"></script>
+    <script>
+      (() => {
+        const BOARD_NAMES = {
+          plug: "PLUG Robot",
+          microbit: "BBC micro:bit",
+          arduino: "Arduino Uno",
+          esp32: "ESP32",
+          pico: "Raspberry Pi Pico",
+        };
+        const btn = document.getElementById("boardPickerBtn");
+        const dlg = document.getElementById("boardPickerDialog");
+        const closeBtn = document.getElementById("closeBoardPicker");
+        const simuFrame = document.getElementById("simuFrame");
+        let currentBoard = localStorage.getItem("plugcode.python.board.v1") || "plug";
+        if (!BOARD_NAMES[currentBoard]) currentBoard = "plug";
+
+        function applyBoard(board) {
+          currentBoard = board;
+          localStorage.setItem("plugcode.python.board.v1", board);
+          if (btn) btn.textContent = `Board: ${BOARD_NAMES[board]}`;
+          if (simuFrame && simuFrame.contentWindow) {
+            simuFrame.contentWindow.postMessage(
+              { type: "plug-simu", event: "setBoard", board },
+              window.location.origin
+            );
+          }
+        }
+
+        if (btn && dlg) {
+          btn.textContent = `Board: ${BOARD_NAMES[currentBoard]}`;
+          btn.addEventListener("click", () => dlg.showModal());
+          closeBtn?.addEventListener("click", () => dlg.close());
+          dlg.querySelectorAll("[data-board]").forEach((card) => {
+            card.addEventListener("click", () => {
+              applyBoard(card.getAttribute("data-board"));
+              dlg.close();
+            });
+          });
+          simuFrame?.addEventListener("load", () => applyBoard(currentBoard));
+        }
+
+        const convertedTarget = sessionStorage.getItem("plugcode.convertedTarget");
+        const convertedCode = sessionStorage.getItem("plugcode.convertedCode");
+        if (convertedTarget === "python" && convertedCode) {
+          sessionStorage.removeItem("plugcode.convertedTarget");
+          sessionStorage.removeItem("plugcode.convertedCode");
+          const waitForEditor = setInterval(() => {
+            if (typeof editor !== "undefined" && editor && typeof editor.setValue === "function") {
+              editor.setValue(convertedCode);
+              clearInterval(waitForEditor);
+            }
+          }, 100);
+          setTimeout(() => clearInterval(waitForEditor), 5000);
+        }
+      })();
+    </script>
   </body>
 </html>

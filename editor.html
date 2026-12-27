@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLUGCode Editor</title>
+    <link rel="icon" type="image/png" href="newFavicon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="editor.css" />
+    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-brand">
+        <a class="brand-link" href="index.html">PLUGCode</a>
+        <div class="lang-tabs" role="tablist" aria-label="Programming Language">
+          <button type="button" class="lang-tab active" data-lang="blocks">Blocks</button>
+          <button type="button" class="lang-tab" data-lang="javascript">JavaScript</button>
+          <button type="button" class="lang-tab" data-lang="python">Python</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <a class="header-nav-link" href="projects.html">Projects</a>
+        <select id="projectSwitcher" class="project-switcher" title="Switch Project"></select>
+        <button id="boardPickerBtn" title="Choose Robotics Board">Board: PLUG Robot</button>
+        <button id="runBtn" class="btn-run">Run</button>
+        <button id="stopBtn">Stop</button>
+        <button id="toggleConsole" aria-expanded="false">Output</button>
+        <button id="toggleCodePreview" aria-expanded="false">Live code</button>
+      </div>
+    </header>
+
+    <div class="editor-layout">
+      <section class="stage-panel">
+        <iframe id="simuFrame" src="simu.html" title="PLUGCode Simulator"></iframe>
+      </section>
+
+      <main class="editor-pane">
+        <div id="blocklyHost" class="pane-host"></div>
+        <div id="monacoHost" class="pane-host" hidden></div>
+      </main>
+    </div>
+
+    <section class="floating-code-preview" id="liveCodePanel" aria-label="Live code preview" hidden>
+      <div class="code-preview-header">
+        <strong>Live code</strong>
+        <div class="code-preview-actions">
+          <button type="button" data-preview-language="javascript" aria-pressed="true">JavaScript</button>
+          <button type="button" data-preview-language="python" aria-pressed="false">Python</button>
+          <button type="button" id="closeCodePreview" aria-label="Close live code">&times;</button>
+        </div>
+      </div>
+      <pre id="liveCodeOutput" aria-live="polite"></pre>
+    </section>
+
+    <section class="console floating-console" id="consolePanel" hidden>
+      <div class="console-title">
+        <span>SERIAL / OUTPUT</span>
+        <div class="console-actions">
+          <button id="clearConsole" title="Clear Output">Clear</button>
+          <button id="hideConsole" title="Close Output" aria-label="Close Output">&times;</button>
+        </div>
+      </div>
+      <pre id="output"></pre>
+    </section>
+
+    <footer>
+      <span id="status">Ready</span>
+      <span id="footerInfo">Blocks (Zelos) &bull; PLUG Robot</span>
+    </footer>
+
+    <dialog id="boardPickerDialog" aria-labelledby="boardPickerTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 id="boardPickerTitle" style="margin:0;">Choose Robotics Board</h3>
+        <button id="closeBoardPicker" aria-label="Close" style="border:none;background:transparent;font-size:20px;cursor:pointer;">&times;</button>
+      </div>
+      <div id="boardPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+        <button type="button" class="board-card-btn" data-board="plug">
+          <img src="assets/robot-led-on.png" alt="PLUG Robot" class="board-card-thumb" />
+          <strong>PLUG Robot</strong><small>Motors, LEDs, Serial</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="microbit">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="8" y="6" width="64" height="48" rx="8" fill="#1e293b"/><rect x="28" y="16" width="24" height="22" rx="2" fill="#ef4444" opacity="0.85"/><circle cx="18" cy="28" r="5" fill="#94a3b8"/><circle cx="62" cy="28" r="5" fill="#94a3b8"/></svg>
+          <strong>BBC micro:bit</strong><small>5x5 LED Matrix, Pins</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="arduino">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="6" y="8" width="68" height="44" rx="6" fill="#0284c7"/><rect x="10" y="16" width="12" height="16" rx="2" fill="#cbd5e1"/><rect x="30" y="24" width="28" height="12" rx="2" fill="#1e293b"/><circle cx="62" cy="18" r="4" fill="#facc15"/></svg>
+          <strong>Arduino Uno</strong><small>Digital/PWM, Serial</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="esp32">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="14" y="6" width="52" height="48" rx="6" fill="#334155"/><rect x="24" y="10" width="32" height="18" rx="3" fill="#cbd5e1"/><rect x="20" y="34" width="40" height="8" rx="2" fill="#8b5cf6"/></svg>
+          <strong>ESP32</strong><small>GPIO, PWM, Wi-Fi/BLE</small>
+        </button>
+        <button type="button" class="board-card-btn" data-board="pico">
+          <svg class="board-card-thumb" viewBox="0 0 80 60"><rect x="16" y="6" width="48" height="48" rx="5" fill="#15803d"/><rect x="30" y="22" width="20" height="16" rx="2" fill="#1e293b"/><circle cx="26" cy="15" r="4" fill="#4ade80"/></svg>
+          <strong>Raspberry Pi Pico</strong><small>RP2040 GPIO &amp; LED</small>
+        </button>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

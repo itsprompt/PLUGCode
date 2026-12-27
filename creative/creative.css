@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
 
-  --background: #f4f6fa;
+  --background: #eff6ff;
   --surface: #ffffff;
-  --surface-hover: #eef2f8;
-  --border: #dce2eb;
+  --surface-hover: #dbeafe;
+  --border: #c7d7ef;
   --text: #182230;
   --muted: #64748b;
 
@@ -146,6 +146,7 @@ input[type="checkbox"] {
 
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 3px 0 #7c3aed;
 }
 
 .brand {

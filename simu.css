@@ -26,11 +26,18 @@ body {
   flex-direction: column;
   gap: 12px;
   padding: 14px;
-  background: var(--background);
+  background: #dbeafe;
   color: var(--text);
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
+}
+
+#world {
+  background-color: #ffffff;
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #2563eb20, inset 0 0 0 8px #eff6ff;
 }
 
 header {
@@ -43,6 +50,10 @@ header {
 }
 
 header strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 8px;
   color: var(--text);
   font-size: 13px;
   font-weight: 700;
@@ -90,13 +101,9 @@ button:focus-visible {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 3px solid #38bdf8;
   border-radius: var(--radius);
   background-color: #ffffff;
-  background-image:
-    linear-gradient(#e8eef6 1px, transparent 1px),
-    linear-gradient(90deg, #e8eef6 1px, transparent 1px);
-  background-size: 24px 24px;
   box-shadow: 0 8px 24px #0f172a0d;
   user-select: none;
   -webkit-user-select: none;

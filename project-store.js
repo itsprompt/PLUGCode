@@ -496,7 +496,6 @@ Describe your robot program, wiring, and notes here.
       const projectId = generateId();
 
       const mainPyId = generateId();
-      const configId = generateId();
 
       const starterNodes = [
         {
@@ -506,31 +505,6 @@ Describe your robot program, wiring, and notes here.
           name: "main.py",
           type: "file",
           content: DEFAULT_PYTHON,
-          createdAt: now,
-          updatedAt: now,
-        },
-        {
-          id: configId,
-          projectId,
-          parentId: null,
-          name: "config.json",
-          type: "file",
-          content: JSON.stringify(
-            {
-              project: "My Robot Project",
-              version: "1.0.0",
-              ports: {
-                driveMotor: 1,
-                statusLed: 2,
-              },
-              speed: {
-                normal: 60,
-                turbo: 100,
-              },
-            },
-            null,
-            2,
-          ),
           createdAt: now,
           updatedAt: now,
         },

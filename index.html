@@ -64,11 +64,10 @@
         <div class="nav-links">
           <a href="#robotics">Robotics</a>
           <a href="#features">Features</a>
-          <a href="#learn">Learn</a>
           <a href="#faq">FAQ</a>
         </div>
 
-        <a class="button primary" href="python.html">Start coding</a>
+        <a class="button primary" href="projects.html">Start creating</a>
       </nav>
     </header>
 
@@ -87,8 +86,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="button primary" href="python.html">Start coding</a>
-          <a class="button secondary" href="learn/">Explore lessons</a>
+          <a class="button primary" href="projects.html">Start creating</a>
         </div>
 
         <p class="hero-note">Free to use. No physical robot required.</p>
@@ -140,7 +138,80 @@ led.off()</code></pre>
 
             <div class="environment-actions">
               <a class="button primary" href="python.html"
-                >Open the robotics editor</a
+                >Open Python editor</a
+              >
+            </div>
+          </article>
+
+          <article class="environment-card">
+            <div class="environment-label">
+              <span class="eyebrow">VISUAL PROGRAMMING</span>
+            </div>
+
+            <h2>Blocks</h2>
+            <p>
+              Drag and drop blocks, snap them together, and build programs
+              visually with variables, loops, conditions, functions, and
+              operations.
+            </p>
+
+            <div class="environment-preview ide-preview">
+              <div class="editor-window">
+                <div class="editor-header">
+                  <span>workspace.blocks</span>
+                  <span>Visual blocks</span>
+                </div>
+
+                <div class="editor-content">
+                  <pre><code><span class="keyword">when</span> <span class="function">Run</span> clicked
+  <span class="keyword">set</span> <span class="variable">count</span> <span class="keyword">to</span> 1
+  <span class="keyword">repeat</span> 3 <span class="keyword">times</span>
+    <span class="function">print</span> <span class="variable">count</span>
+    <span class="keyword">change</span> <span class="variable">count</span> <span class="keyword">by</span> 1</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="environment-actions">
+              <a class="button primary" href="blocks.html"
+                >Open Blocks editor</a
+              >
+            </div>
+          </article>
+
+          <article class="environment-card">
+            <div class="environment-label">
+              <span class="eyebrow">MONACO JAVASCRIPT IDE</span>
+            </div>
+
+            <h2>JavaScript</h2>
+            <p>
+              Write modern JavaScript in a dedicated Monaco editor with syntax
+              highlighting, autocomplete, live console output, and error
+              reporting.
+            </p>
+
+            <div class="environment-preview ide-preview">
+              <div class="editor-window">
+                <div class="editor-header">
+                  <span>main.js</span>
+                  <span>JavaScript</span>
+                </div>
+
+                <div class="editor-content">
+                  <pre><code><span class="comment">// Run JavaScript in the browser</span>
+
+<span class="keyword">const</span> <span class="variable">greeting</span> = <span class="string">"Hello, PLUGCode!"</span>;
+<span class="keyword">for</span> (<span class="keyword">let</span> i = 1; i &lt;= 3; i++) {
+  console.<span class="function">log</span>(<span class="string">`</span><span class="variable">${greeting}</span><span class="string"> #</span><span class="variable">${i}</span><span class="string">`</span>);
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="environment-actions">
+              <a class="button primary" href="javascript.html"
+                >Open JavaScript editor</a
               >
             </div>
           </article>
@@ -210,19 +281,6 @@ led.off()</code></pre>
         </div>
       </section>
 
-      <section class="education" id="learn">
-        <span class="eyebrow">START LEARNING</span>
-        <h2>From your first command to your own robot logic.</h2>
-        <p>
-          Explore lessons, practice Python, and build up your robotics
-          programming skills one step at a time.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="learn/">Explore robotics lessons</a>
-          <a class="button secondary" href="python.html">Open the editor</a>
-        </div>
-      </section>
-
       <section class="section faq" id="faq">
         <div class="section-heading">
           <span class="eyebrow">FAQ</span>
@@ -285,7 +343,9 @@ led.off()</code></pre>
 
       <div class="footer-links">
         <a href="python.html">Robotics editor</a>
-        <a href="learn/">Robotics lessons</a>
+        <a href="python.html">Python IDE</a>
+        <a href="blocks.html">Blocks</a>
+        <a href="javascript.html">JavaScript</a>
       </div>
 
       <span>Apache License 2.0</span>

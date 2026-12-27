@@ -1,4 +1,4 @@
-const CACHE_NAME = "plugcode-v1";
+const CACHE_NAME = "plugcode-v2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
